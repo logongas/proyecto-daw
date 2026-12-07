@@ -1,0 +1,21 @@
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mArranqueConfigModule dependencies initialized[39m[38;5;3m +9ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSeguridadModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSpecModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPeticionModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFrontModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mVistaModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSpecController {/api}:[39m[38;5;3m +4ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/spec.json, GET} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/spec/version, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mVistaController {/api}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/vista, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPeticionController {/api}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/Peticion, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAgenteController {/api}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/Agente, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mFrontController {/api}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/{*ruta}, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +1ms[39m
+[32m[Nest] 2942432  - [39m07/12/2026, 16:39:34 [32m    LOG[39m [38;5;3m[main] [39m[32mEscuchando en http://127.0.0.1:3000[39m

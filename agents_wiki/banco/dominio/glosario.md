@@ -1,0 +1,47 @@
+---
+description: "Las palabras del banco y qué significan"
+---
+
+# Glosario
+
+- **Abono**: ingreso que manda VISA en la cuenta de un comercio por un cobro con tarjeta. Es también el movimiento que deja.
+- **API key**: clave que un trabajador crea para una empresa para que su aplicación use el banco.
+- **API key de VISA**: la clave con la que VISA llama al banco. Es una sola y pública para todo el proyecto, la misma en todos los bancos, y es uno de los datos del banco propio. VISA no es un cliente.
+- **Banca online**: la parte de la aplicación que usa el cliente. Es la «tienda» del banco.
+- **Banco**: cualquiera de los bancos de la clase que están en la lista de bancos, incluido el propio.
+- **Banco propio**: el banco de esta instalación, Banco Mislata en los ejemplos, con código `1234`. Todos los clientes y trabajadores son suyos, y guarda los datos propios del banco.
+- **BIN**: los 6 primeros dígitos de una tarjeta, que dicen de qué banco es. Los de Banco Mislata están en los datos del banco propio (`411111` en los ejemplos).
+- **Bloqueo del acceso**: lo que le pasa a un cliente al cuarto intento fallido seguido de entrar; solo lo quita un trabajador.
+- **Caducidad**: mes y año (`MM/AA`, como `12/28`) hasta el que vale una tarjeta: 5 años desde que se crea.
+- **Cargo**: salida de dinero de la cuenta de la tarjeta por un cobro con tarjeta ya retenido, que manda VISA. Es también el movimiento que deja.
+- **Cliente**: el titular de las cuentas. Puede ser un particular o una empresa.
+- **Cobro con tarjeta**: el proceso completo de un pago con tarjeta en una tienda: comprobación del comercio, retención, cargo y abono.
+- **Código de banco**: los 4 dígitos que identifican a un banco de la clase. Van en el IBAN de sus cuentas y al principio del FUC de sus comercios.
+- **Comercio**: lo que da de alta una empresa para cobrar con tarjeta, asociado a la cuenta en la que cobra.
+- **Concepto**: texto que describe un movimiento o una transferencia. En una transferencia lo escribe quien la ordena, y el banco no lo interpreta salvo `DEVOLUCION …`.
+- **Cuenta**: donde está el dinero del cliente. Está abierta o cerrada.
+- **Cuenta en la que cobra**: la cuenta de la empresa en la que entran los abonos de un comercio.
+- **CVV**: los 3 dígitos de seguridad de una tarjeta.
+- **Datos propios del banco**: el código, el nombre, el BIN y la API key de VISA del banco propio. Van en los datos iniciales: cada grupo pone su código, su nombre y su BIN, y la clave de VISA es la común del proyecto.
+- **Destinatario**: a quien va una transferencia: un nombre y el IBAN de destino.
+- **Devolución**: transferencia con la que un banco devuelve otra que no pudo abonar porque la cuenta no existe o está cerrada. Una devolución que no se puede abonar no se devuelve: se ignora.
+- **Disponible**: el saldo menos lo retenido. Es lo que se puede gastar.
+- **Empresa**: cliente con nombre y CIF, que puede tener comercios y una API key.
+- **FUC**: número de comercio, de 9 dígitos; los 4 primeros son el código del banco.
+- **IBAN**: el número de una cuenta, de 24 caracteres (`ES` y 22 dígitos, con control módulo 97), que lleva el código de su banco.
+- **IBAN de destino**: el IBAN de la cuenta a la que va una transferencia.
+- **Límite diario**: lo que se puede pagar con una tarjeta en un día natural, sumando lo retenido y lo cargado ese día. Un cargo cuenta en el día de su retención.
+- **Límite pedido**: límite diario de más de 5.000 € que está pendiente de que lo autorice un trabajador.
+- **Lista de bancos**: los bancos de la clase que conoce el banco, con su código y su nombre, incluido el propio.
+- **Movimiento**: cada entrada o salida de dinero de una cuenta.
+- **Operación de VISA**: un cobro con tarjeta tal como lo identifica VISA; la retención, el cargo y el abono de un mismo cobro llevan su identificador.
+- **Ordenante**: quien manda una transferencia.
+- **Panel**: la parte de la aplicación que usa el trabajador.
+- **Particular**: cliente con nombre y DNI.
+- **Referencia**: lo que identifica un movimiento para el cliente: el número de pedido de la tienda en un cobro con tarjeta (`MP-PED-2026-0012`) o el concepto original de una transferencia.
+- **Retención**: dinero que VISA aparta de una cuenta al autorizar un cobro con tarjeta, hasta que llega el cargo.
+- **Saldo**: el dinero que hay en una cuenta.
+- **Terminal**: como un datáfono; cada uno de los aparatos con los que un comercio cobra con tarjeta.
+- **Trabajador**: empleado de Banco Mislata.
+- **Transferencia**: orden de mandar dinero de una cuenta de este banco a un IBAN. Es la entidad central del banco.
+- **VISA**: la pasarela de cobro con tarjeta, que hacen los profesores.
