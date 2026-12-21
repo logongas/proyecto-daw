@@ -1,0 +1,25 @@
+<mat-nav-list aria-label="Menú del panel">
+  @for (opcion of antes; track opcion.texto) {
+    <a mat-list-item class="menu-lateral__opcion--desactivada" [disabled]="true">
+      <mat-icon matListItemIcon aria-hidden="true">{{ opcion.icono }}</mat-icon>
+      {{ opcion.texto }}
+    </a>
+  }
+
+  <a mat-list-item routerLink="/panel/trabajadores" routerLinkActive #activa="routerLinkActive" [activated]="activa.isActive">
+    <mat-icon matListItemIcon aria-hidden="true">badge</mat-icon>
+    Trabajadores
+  </a>
+
+  @for (opcion of despues; track opcion.texto) {
+    <a mat-list-item class="menu-lateral__opcion--desactivada" [disabled]="true">
+      <mat-icon matListItemIcon aria-hidden="true">{{ opcion.icono }}</mat-icon>
+      {{ opcion.texto }}
+    </a>
+  }
+
+  <button mat-list-item type="button" (click)="salir()">
+    <mat-icon matListItemIcon aria-hidden="true">logout</mat-icon>
+    Salir
+  </button>
+</mat-nav-list>

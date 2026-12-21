@@ -1,0 +1,10 @@
+<mlt-cabecera />
+<mat-sidenav-container class="main-layout__contenedor">
+  <mat-sidenav mode="side" opened disableClose class="main-layout__menu">
+    <mlt-menu-lateral />
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <router-outlet />
+    <mlt-mensajes [mensajes]="mensajes()" />
+  </mat-sidenav-content>
+</mat-sidenav-container>

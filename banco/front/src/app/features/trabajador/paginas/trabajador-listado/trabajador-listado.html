@@ -1,0 +1,8 @@
+<mlt-pagina>
+  <mlt-titulo tamanyo-xl titulo="Trabajadores" icono="badge" />
+  <button boton (click)="abrir()">Nuevo trabajador</button>
+
+  <mlt-recurso [recurso]="recursoListado">
+    <mlt-trabajador-tabla pulsable (filaPulsada)="abrir($event)" />
+  </mlt-recurso>
+</mlt-pagina>

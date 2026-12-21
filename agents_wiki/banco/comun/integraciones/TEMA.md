@@ -12,6 +12,8 @@ description: "Contrato con VISA, otros bancos y empresas: API HTTP, colas de Rab
 
 Es un contrato con aplicaciones de otros grupos: nombres de rutas, colas y campos son los de la [especificación](https://logongas.es/doku.php?id=clase:daw:daw-proyecto:aplicaciones:banco). Cómo se envían y leen los mensajes está en la página común de [RabbitMQ](https://logongas.es/doku.php?id=clase:daw:daw-proyecto:aplicaciones:rabbitmq).
 
+**Pendiente**: nada de este tema está hecho todavía. El back no tiene rutas `/api/visa/...` ni de empresas, ni dependencia ni configuración de RabbitMQ; lo que cuenta es el contrato que tendrá que cumplir.
+
 ## Con quién y para qué
 
 | Con | Sentido | Qué | Por |

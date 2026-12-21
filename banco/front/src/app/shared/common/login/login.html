@@ -1,0 +1,15 @@
+<mlt-pagina>
+  <mlt-titulo tamanyo-xl titulo="Entrar al panel" />
+
+  <form class="l-flex l-flex--columna" style="width: 100%; max-width: 28rem" novalidate (submit)="entrar($event)">
+    <mlt-campo-edicion etiqueta="Email" tipo="email" autocompletado="username" [formField]="formulario.email" />
+    <mlt-campo-edicion etiqueta="Contraseña" tipo="password" autocompletado="current-password" [formField]="formulario.contrasena" />
+
+    <div class="l-flex">
+      <button boton type="button" routerLink="/">Cancelar</button>
+      <button boton type="submit">Entrar</button>
+    </div>
+
+    <mlt-mensajes [mensajes]="mensajes()" />
+  </form>
+</mlt-pagina>

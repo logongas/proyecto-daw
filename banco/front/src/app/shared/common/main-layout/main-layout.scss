@@ -1,0 +1,13 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.main-layout__contenedor {
+  flex: 1;
+}
+
+.main-layout__menu {
+  width: 14rem;
+}

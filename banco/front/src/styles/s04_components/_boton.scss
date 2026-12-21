@@ -1,0 +1,36 @@
+@use '../s01_utilities/variables' as v;
+
+// Botón de la app (`<button boton>`), con las medidas y estados de Material 3.
+// Se estila por el atributo para que valga aunque la plantilla no importe la directiva `Boton`.
+.c-boton,
+button[boton] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 v.$espacio-6;
+  border: 0;
+  border-radius: 20px;
+  background-color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  font: var(--mat-sys-label-large);
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: var(--mat-sys-level1);
+    filter: brightness(1.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    background-color: color-mix(in srgb, var(--mat-sys-on-surface) 12%, transparent);
+    color: color-mix(in srgb, var(--mat-sys-on-surface) 38%, transparent);
+    cursor: default;
+    box-shadow: none;
+  }
+}

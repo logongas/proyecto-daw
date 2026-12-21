@@ -1,0 +1,15 @@
+<mlt-pagina>
+  <div class="l-flex l-flex--entre" style="width: 100%">
+    <mlt-titulo tamanyo-xl titulo="Banco Mislata" />
+    <a routerLink="/entrar">Acceso de trabajadores</a>
+  </div>
+
+  <mlt-texto>Qué ofrece el banco: cuentas sin comisiones, tarjetas y transferencias a otros bancos</mlt-texto>
+
+  <div class="l-flex">
+    <button boton type="button" disabled>Hazte cliente</button>
+    <button boton type="button" disabled>Entrar</button>
+  </div>
+
+  <mlt-mensajes [mensajes]="mensajes()" />
+</mlt-pagina>

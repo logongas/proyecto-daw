@@ -1,0 +1,5 @@
+@use '../s01_utilities/variables' as v;
+
+.g--padding-4 {
+  padding: v.$espacio-4;
+}

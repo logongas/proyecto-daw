@@ -1,0 +1,6 @@
+// Las opciones que aún no funcionan: en gris y sin reaccionar.
+.menu-lateral__opcion--desactivada {
+  opacity: 0.38;
+  cursor: default;
+  pointer-events: none;
+}

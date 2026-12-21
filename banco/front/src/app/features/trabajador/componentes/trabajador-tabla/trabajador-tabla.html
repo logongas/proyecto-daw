@@ -1,0 +1,7 @@
+<mlt-tabla [datos]="datos()" [pulsable]="pulsable()" (filaPulsada)="filaPulsada.emit($event)">
+  <mlt-columna campo="nombre" titulo="Nombre" destacada />
+  <mlt-columna campo="apellidos" titulo="Apellidos" />
+  <mlt-columna campo="dni" titulo="DNI" />
+  <mlt-columna campo="email" titulo="Email" />
+  <mlt-columna campo="fechaAlta" titulo="Fecha de alta" fecha />
+</mlt-tabla>

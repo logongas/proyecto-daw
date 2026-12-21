@@ -1,0 +1,19 @@
+<mlt-dialogo [titulo]="datos.titulo">
+  @if (modo === 'edit') {
+    <mlt-recurso [recurso]="recurso">
+      <mlt-trabajador-formulario [formulario]="formulario" [modo]="modo" />
+    </mlt-recurso>
+  } @else {
+    <mlt-trabajador-formulario [formulario]="formulario" [modo]="modo" />
+  }
+
+  <mlt-mensajes [mensajes]="mensajes()" />
+
+  <div class="l-flex">
+    <button boton type="button" (click)="cancelar()">Cancelar</button>
+    <button boton type="button" (click)="guardar()">Guardar</button>
+    @if (modo === 'edit') {
+      <button boton type="button" (click)="borrar()">Borrar</button>
+    }
+  </div>
+</mlt-dialogo>

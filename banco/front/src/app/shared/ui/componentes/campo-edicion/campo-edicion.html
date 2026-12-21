@@ -1,0 +1,24 @@
+<mat-form-field class="campo-edicion" subscriptSizing="dynamic">
+  <mat-label>{{ etiqueta() }}</mat-label>
+  <input
+    matInput
+    [type]="tipoActual()"
+    [attr.autocomplete]="autocompletado()"
+    [value]="value()"
+    [disabled]="disabled()"
+    (input)="escribir($event)"
+    (blur)="touch.emit()"
+  />
+  @if (tipo() === 'password') {
+    <button
+      type="button"
+      matIconButton
+      matSuffix
+      [attr.aria-label]="verContrasena() ? 'Ocultar la contraseña' : 'Ver la contraseña'"
+      [attr.aria-pressed]="verContrasena()"
+      (click)="alternarContrasena()"
+    >
+      <mat-icon aria-hidden="true">{{ verContrasena() ? 'visibility_off' : 'visibility' }}</mat-icon>
+    </button>
+  }
+</mat-form-field>

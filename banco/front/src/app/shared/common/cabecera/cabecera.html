@@ -1,0 +1,6 @@
+<mat-toolbar>
+  <h1 class="cabecera__titulo">Panel de Banco Mislata</h1>
+  @if (sesion(); as s) {
+    <span class="cabecera__usuario">{{ s.nombre }}</span>
+  }
+</mat-toolbar>

@@ -4,7 +4,9 @@ description: "Qué partes hay y cómo se comunican"
 
 # Arquitectura
 
-El banco es una aplicación independiente con un front en **Angular** y un back en **Spring Boot**. Con el resto del proyecto se comunica así:
+El banco es una aplicación independiente con un front en **Angular** (`banco/front`) y un back en **Spring Boot** (`banco/back`), con su base de datos MariaDB. El front llama a la API REST del back en `/api` desde el mismo origen (en desarrollo, con el proxy de `banco/front/proxy.conf.mjs`), y la sesión del panel va en una cookie `HttpOnly` ([API](api.md), [compilar y arrancar](compilar-y-arrancar.md#el-front-en-desarrollo), [seguridad](../back/seguridad.md#la-sesión-del-trabajador)).
+
+Con el resto del proyecto se comunicará así (**pendiente**: todavía no hay API para VISA ni para las empresas, ni RabbitMQ en el código):
 
 | Con | Cómo |
 |-----|------|
@@ -22,4 +24,4 @@ Los requisitos de contenedores, tecnologías, tests y despliegue son los comunes
 - El banco es el único que guarda el CVV de las tarjetas.
 - No retiene, carga ni abona dos veces la misma operación de VISA.
 
-El código de banco, el nombre, el BIN y la API key de VISA van en la fila del banco propio de la tabla de bancos, que crean los datos iniciales (ADR-05 de [ADR.md](ADR.md)). Ver [compilar y arrancar](compilar-y-arrancar.md#configuración).
+El código de banco, el nombre, el BIN y la API key de VISA irán en la fila del banco propio de la tabla de bancos, que crearán los datos iniciales (ADR-05 de [ADR.md](ADR.md)); esa tabla todavía no existe. Ver [compilar y arrancar](compilar-y-arrancar.md#configuración).

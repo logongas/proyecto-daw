@@ -1,0 +1,20 @@
+<div class="titulo" [class.titulo--xl]="tamanyoXl()">
+  @if (tamanyoXl()) {
+    <h1 class="titulo__texto">
+      @if (icono()) {
+        <mat-icon class="titulo__icono" aria-hidden="true">{{ icono() }}</mat-icon>
+      }
+      {{ titulo() }}
+    </h1>
+  } @else {
+    <h2 class="titulo__texto">
+      @if (icono()) {
+        <mat-icon class="titulo__icono" aria-hidden="true">{{ icono() }}</mat-icon>
+      }
+      {{ titulo() }}
+    </h2>
+  }
+  @if (descripcion()) {
+    <p class="titulo__descripcion">{{ descripcion() }}</p>
+  }
+</div>

@@ -1,16 +1,68 @@
 ---
-description: "Cómo se compila, se configura y se arranca la aplicación"
+description: "Carpetas del código, recetas de just, puertos y .env, MariaDB en Docker, cómo se lanzan y se paran los servicios, y la configuración: propiedades de Spring, datos propios del banco y RabbitMQ"
 ---
 
 # Compilar y arrancar
 
-Cómo se compila y se arranca está pendiente de documentar: todavía no hay código.
+El código del banco está en `banco/back` (Spring Boot, Maven) y `banco/front` (Angular) ([ADR-06](ADR.md)). Todo se lanza con `just` desde la raíz del repositorio, con el contrato del skill `k-just`: no se deducen órdenes del `pom.xml` ni del `package.json`. Lo que hace cada receta está en `scripts/<receta>.sh` y lo común, en `scripts/lib/comun.sh`.
+
+## Herramientas
+
+Java 21, Maven, Node con npm (Angular 22 y su CLI se instalan con `npm ci` y se lanzan con `npx ng`), Docker, `just`, `curl` y `ss` (si no está, como en Git Bash, los scripts prueban el puerto con `/dev/tcp`). Los scripts usan el cliente `mariadb` de dentro del contenedor (`docker exec`); el del ordenador solo hace falta para lanzar SQL a mano (ver [e2e](e2e.md#datos-de-partida)).
+
+## Recetas
+
+| Receta | Qué hace |
+|--------|----------|
+| `just` (sin receta) | `scripts/help.sh`: explica las variables del `.env`, enseña sus valores actuales y lista las recetas |
+| `just build` | `mvn -q -DskipTests package` en `banco/back` (deja `target/banco-<versión>.jar`) y `npm ci` (solo si falta `node_modules`) y `npx ng build` en `banco/front` |
+| `just start` | Arranca MariaDB, el back y el front, en este orden, y vuelve cuando responden. Si algún servicio ya está arrancado, no lo toca |
+| `just stop` | Para el front, el back y el contenedor de MariaDB (no lo borra: los datos se conservan) |
+| `just info` | JSON con la URL de cada servicio (`back`, `front` y `db`) y si está arrancado (`running`). Sale con 0 aunque estén parados |
+| `just test-offline-fast` | `mvn -q test` en `banco/back` y `npx ng test --watch=false` en `banco/front`; falla si falla cualquiera |
+| `just test-online-fast` | Smoke test con la app arrancada (falla si no lo está, no la arranca), solo con `curl` y `grep` (sin `jq`): `401` sin cookie, `GET /api/Sesion` sin cookie (`200` con `data: null`), entrar con el trabajador inicial, `GET /api/Sesion`, `GET /api/Trabajador` sin `contrasena`, salir y `401` otra vez. Es de solo lectura (no crea ni borra datos), guarda la cookie en `.run/` y sale con distinto de 0 si algo falla |
+| El resto de `test-*` (`test-offline-slow`, `test-offline-long-running`, `test-online-slow` y `test-online-long-running`) | `sin_implementar`: fallan a propósito. No hay tests de mutación, e2e ni exploratorios |
+
+Las recetas propias que no son del contrato van en `justfile.extension`, que el `justfile` importa; hoy no tiene ninguna.
+
+`start` espera a cada servicio con un límite: MariaDB 90 s, el back 120 s (hasta que responde `/v3/api-docs`) y el front 180 s. Exige haber hecho `build` antes: el back se arranca desde el jar (`java -jar banco/back/target/banco-*.jar`, descartando el `*.original`), no con `mvn spring-boot:run`, y **no compila**. Tras cambiar código del back, el orden es `just stop`, `just build` y `just start`: si no, sigue arrancado (o se arranca) el jar del último `build`, con el código viejo. El front se sirve con `ng serve` (desarrollo): el despliegue con nginx no está hecho.
+
+Los servicios se lanzan con `setsid ... >log 2>&1 </dev/null &` y su pid (que es también el de su grupo de procesos) queda en `.run/<servicio>.pid`; los logs, en `.run/back.log` y `.run/front.log`. `.run/` no se commitea. `stop` para cada grupo con `kill -- -pid` y, si no muere, con `kill -9`. Los scripts siguen estas reglas, que valen para cualquier `start.sh`:
+
+- Redirigir siempre stdout, stderr y stdin del servicio. Si no, hereda el stdout del script y `just start` no vuelve.
+- Lanzar con `setsid cmd &` en una línea suelta y guardar `$!` en la siguiente. Meter un `cd dir && setsid cmd &` en un `( ... )` pone en segundo plano toda la lista: `$!` es el de la subshell y `stop` no pararía nada. Para cambiar de carpeta, un `cd` en una subshell normal y el `setsid` dentro.
+- Poner tiempo máximo en cada espera (`curl -m 3`, bucle con límite de segundos), para que un servicio a medio arrancar no cuelgue el script.
+
+### Puertos y `.env`
+
+Los puertos por defecto del contrato son 8080 (back), 4200 (front) y 3306 (MariaDB). Si están ocupados en la máquina, se cambian en un `.env` de la raíz, que no se commitea y que solo lee `just` (`set dotenv-load`; `set export` pasa las variables a los scripts):
+
+```
+BACK_PORT=8180
+FRONT_PORT=4280
+DB_PORT=3307
+```
+
+`start.sh` exporta `BACK_PORT`, `FRONT_PORT` y `DB_PORT` explícitamente a los servicios: el back las lee en `application.properties` y el proxy del front, en `process.env.BACK_PORT`.
+
+### MariaDB en Docker
+
+La base de datos es el contenedor `proyecto-daw-banco-db` (`mariadb:11`), con base `banco`, usuario `banco` y contraseña `banco`, y el puerto `${DB_PORT}:3306`:
+
+- La primera vez, `docker run -d --name proyecto-daw-banco-db -p ${DB_PORT}:3306 -e MARIADB_RANDOM_ROOT_PASSWORD=1 -e MARIADB_DATABASE=banco -e MARIADB_USER=banco -e MARIADB_PASSWORD=banco mariadb:11`; después, `docker start`. Así los datos se conservan entre arranques; para empezar de cero se borra el contenedor con `docker rm`.
+- Se sabe que acepta conexiones con una consulta real (`docker exec ... mariadb -ubanco -pbanco banco -e 'select 1'`, en bucle). Un `ping` no vale: responde durante la inicialización temporal del contenedor, antes de crear el usuario.
+
+### El front en desarrollo
+
+`ng serve` sirve `http://localhost:${FRONT_PORT}` y, con `banco/front/proxy.conf.mjs` (`serve.options.proxyConfig` de `angular.json`), manda `/api` al back de `http://localhost:${BACK_PORT}`. El navegador ve un solo origen, así que la cookie de sesión funciona sin CORS, igual que con nginx en el despliegue. Con el back parado, el proxy responde `502`.
 
 ## Configuración
 
 ### Datos propios del banco
 
-El código del banco, su nombre, el BIN de sus tarjetas y la API key de VISA no son propiedades de Spring: van en la fila del banco propio de la tabla de bancos (ADR-05 de [ADR.md](ADR.md)). Los crean los **datos iniciales** que carga Flyway al crear el esquema, junto con el trabajador `admin@bancomislata.es` (ADR-02). Cada grupo pone ahí los suyos:
+**Pendiente**: todavía no hay tabla de bancos; lo que sigue es cómo se hará.
+
+El código del banco, su nombre, el BIN de sus tarjetas y la API key de VISA no son propiedades de Spring: van en la fila del banco propio de la tabla de bancos (ADR-05 de [ADR.md](ADR.md)). Los crearán los **datos iniciales** que carga Flyway al crear el esquema (las migraciones están en `banco/back/src/main/resources/db/migration/`), junto con el trabajador `admin@bancomislata.es` (ADR-02). Cada grupo pone ahí los suyos:
 
 | Dato | Qué es | Ejemplo |
 |------|--------|---------|
@@ -21,9 +73,22 @@ El código del banco, su nombre, el BIN de sus tarjetas y la API key de VISA no 
 
 El código y el BIN no se cambian una vez desplegado el banco: con ellos le conocen VISA y los demás bancos. Los nombres de las colas que lee el banco se forman al arrancar con el código leído de esa fila.
 
+Hoy los datos iniciales (`V2__trabajador_inicial.sql`) solo crean el trabajador inicial.
+
 ### Propiedades de Spring
 
-Lo de RabbitMQ sí va en `application.properties`, o en las variables de entorno del `compose.yaml` en el despliegue, porque cambia entre el ordenador local y el servidor:
+Las del back están en `banco/back/src/main/resources/application.properties`. Cada una se puede sobrescribir con una variable de entorno (la sintaxis `${VARIABLE:valor}` del propio fichero):
+
+| Propiedad | Qué es | Valor por defecto |
+|-----------|--------|-------------------|
+| `spring.application.name` | Nombre de la aplicación | `banco` |
+| `server.port` | Puerto del back (`BACK_PORT`) | `8080` |
+| `spring.datasource.url` | Conexión a MariaDB (`SPRING_DATASOURCE_URL`), con el puerto de `DB_PORT` | `jdbc:mariadb://localhost:3306/banco` |
+| `spring.datasource.username` y `spring.datasource.password` | Usuario y contraseña de la base (`SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD`) | `banco` y `banco` |
+| `spring.flyway.enabled` | Flyway crea y migra el esquema al arrancar | `true` |
+| `banco.jwt.clave` | Clave con la que se firman los JWT de la sesión (HS256, al menos 32 caracteres) (`BANCO_JWT_CLAVE`). En producción hay que cambiarla | un valor de desarrollo |
+
+Lo de RabbitMQ (todavía no está configurado en el código) irá en `application.properties`, o en las variables de entorno del `compose.yaml` en el despliegue, porque cambia entre el ordenador local y el servidor:
 
 | Propiedad | Qué es | Ejemplo |
 |-----------|--------|---------|
