@@ -6,21 +6,6 @@ Mientras no haya código, lo que cuentan estas páginas sale de la especificaci�
 
 [Especificación del banco](https://logongas.es/doku.php?id=clase:daw:daw-proyecto:aplicaciones:banco)
 
-## Dominio
-
-- [Glosario](dominio/glosario.md) — Las palabras del banco y qué significan
-- [Usuarios](dominio/usuarios.md) — Roles del banco, cliente y trabajador, y qué puede hacer cada uno
-- [Cliente](dominio/cliente.md) — Qué es un cliente, particular o empresa, y cómo se registra, entra y se bloquea
-- [Cuenta](dominio/cuenta.md) — Qué es una cuenta, su IBAN, su saldo y su disponible, su estado y cómo se abre y se cierra
-- [Movimiento](dominio/movimiento.md) — Qué es un movimiento, de dónde sale y qué datos guarda cada clase
-- [Retención](dominio/retencion.md) — Qué es una retención, cuándo se crea y cuándo se convierte en cargo
-- [Transferencia](dominio/transferencia.md) — Qué es una transferencia, cuándo se acepta, cómo va a otro banco y cómo se devuelve
-- [Tarjeta](dominio/tarjeta.md) — Qué es una tarjeta, sus estados y su límite diario
-- [Comercio](dominio/comercio.md) — Qué es un comercio, su FUC, sus terminales y su estado
-- [Banco](dominio/banco.md) — La lista de bancos, el banco propio y los códigos de banco
-- [Cobro con tarjeta](dominio/cobro-con-tarjeta.md) — El proceso de un cobro con tarjeta: comprobación del comercio, retención, cargo y abono
-- [Pantallas](dominio/pantallas/TEMA.md) — Qué pantallas tiene la aplicación, qué hay en cada una, a dónde lleva cada botón y sus wireframes
-
 ## Común
 
 - [Decisiones comunes](comun/ADR.md) — Decisiones que afectan a front y back
@@ -45,7 +30,6 @@ Mientras no haya código, lo que cuentan estas páginas sale de la especificaci�
 
 - [Decisiones del back](back/ADR.md) — Decisiones que afectan solo al back
 - [Arquitectura del back](back/arquitectura.md) — Paquetes del back y reglas de dependencia
-- [Modelo de datos](back/modelo-de-datos.md) — Tablas de la base de datos, sus campos como se llaman en Java y sus relaciones
 - [Glosario del back](back/glosario.md) — Las palabras propias del back y qué significan
 - [Seguridad](back/seguridad.md) — Autenticación, permisos y API key
 - [Repositorios](back/repository/TEMA.md) — Cómo se crea un repositorio y sus plantillas
