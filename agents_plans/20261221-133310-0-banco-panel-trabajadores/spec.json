@@ -1,0 +1,3109 @@
+{
+  "formato": "human-spec/spec@1",
+  "meta": {
+    "description": "Portada, entrada al panel con email y contraseña, panel con el menú lateral y CRUD de trabajadores de Banco Mislata.",
+    "proyecto": "Banco Mislata",
+    "modulo": "Panel de trabajadores · gestión de trabajadores",
+    "version": "0.1",
+    "estado": "borrador"
+  },
+  "titulo": "Banco Mislata · Panel y trabajadores",
+  "resumen": "La portada del banco lleva al panel de los trabajadores con «Acceso de trabajadores». La pantalla de entrada pide email y contraseña y los comprueba; el trabajador queda conectado hasta que sale. El panel tiene un menú lateral con todas sus opciones; solo funcionan «Trabajadores» y «Salir». En «Trabajadores» se ve el listado, se da de alta un trabajador, se modifican sus datos (nombre, apellidos, DNI, email y contraseña) en su detalle y se le da de baja, que lo borra.",
+  "problema": "Hace falta una primera versión del panel del banco que se pueda construir y probar de principio a fin sin esperar a las demás entidades del banco, y que deje ya la estructura del panel (menú lateral) sobre la que se añadirán las demás opciones.",
+  "actores": [
+    {
+      "nombre": "Trabajador",
+      "icono": "persona",
+      "identifica": "email",
+      "puede": [
+        "CU-01",
+        "CU-02",
+        "CU-03",
+        "CU-04",
+        "CU-05",
+        "CU-06"
+      ],
+      "nota": "empleado de Banco Mislata; entra en el panel con su email y su contraseña"
+    }
+  ],
+  "requisitos": [
+    {
+      "id": "R-01",
+      "texto": "La portada lleva al panel con «Acceso de trabajadores»; «Hazte cliente» y «Entrar» se ven desactivados.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-02",
+      "texto": "La pantalla «Entrar al panel» pide email y contraseña y solo deja entrar si son los de un trabajador.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-03",
+      "texto": "La pantalla principal del panel enseña una bienvenida y el menú lateral con todas sus opciones; por ahora, hasta que se hagan las demás funcionalidades, solo «Trabajadores» y «Salir» están activas.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-04",
+      "texto": "El trabajador ve el listado de trabajadores con su nombre, sus apellidos, su DNI, su email y su fecha de alta.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-05",
+      "texto": "El trabajador da de alta un trabajador con su nombre, sus apellidos, su DNI, su email y su contraseña.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-06",
+      "texto": "El trabajador modifica el nombre, los apellidos, el DNI, el email y la contraseña de cualquier trabajador.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-07",
+      "texto": "El trabajador da de baja a un trabajador, después de confirmarlo; nadie se da de baja a sí mismo, así el panel nunca se queda sin trabajadores.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-08",
+      "texto": "«Salir» vuelve a la portada.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-09",
+      "texto": "Todas las pantallas, salvo los diálogos de confirmación (R-15), enseñan sus mensajes en un solo panel, `mlt-mensajes`, preferiblemente abajo, junto a sus botones: las validaciones que fallan, tanto las que comprueba Angular antes de llamar a la API como las que devuelve la API, en el mismo formato, y cualquier otro aviso. Si una validación falla, lo escrito se conserva.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-11",
+      "texto": "El detalle de una entidad es siempre un diálogo encima de su listado, que sigue detrás, tanto al crear uno nuevo como al pulsar uno del listado. Tiene dos modos: «new», para dar de alta, y «edit», para ver y cambiar uno que existe. Tras dar de baja también se cierra y se ve el listado al día.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-12",
+      "texto": "En modo new el título del diálogo es «Nuevo <entidad>», los campos salen vacíos y los botones son «Cancelar» y «Guardar»; en modo edit, «Editar <entidad>», con «Cancelar», «Guardar» y «Dar de baja».",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-13",
+      "texto": "«Cancelar» cierra el diálogo y vuelve al listado sin guardar lo escrito, en los dos modos.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-14",
+      "texto": "Hay un solo botón «Guardar», que hace lo mismo en los dos modos: guarda (da de alta en modo new y guarda los cambios en modo edit) y, si va bien, cierra el diálogo y se ve el listado al día, sin ningún mensaje.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-15",
+      "texto": "Antes de dar de baja, o de cualquier otra acción que necesite que el usuario la confirme, sale un diálogo de confirmación encima de la pantalla desde la que se pide. Es solo una pregunta, siempre con los mismos botones, «Cancelar» y «Aceptar», sea cual sea la acción: se cierra siempre al pulsar cualquiera de los dos y no lleva `mlt-mensajes`. Si la acción falla, el mensaje sale en el `mlt-mensajes` de la pantalla desde la que se pidió, que sigue abierta.",
+      "prioridad": "imprescindible"
+    },
+    {
+      "id": "R-10",
+      "texto": "Las opciones Clientes, Bloqueados, Límites, Bancos y Mis datos del panel.",
+      "prioridad": "fuera de alcance"
+    }
+  ],
+  "datos": {
+    "entidades": [
+      {
+        "nombre": "Trabajador",
+        "descripcion": "Un empleado de Banco Mislata que usa el panel.",
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": "entero",
+            "calculado": true
+          },
+          {
+            "nombre": "nombre",
+            "tipo": "texto",
+            "tamano": 100,
+            "condiciones": [
+              "requerido"
+            ]
+          },
+          {
+            "nombre": "apellidos",
+            "tipo": "texto",
+            "tamano": 100,
+            "condiciones": [
+              "requerido"
+            ]
+          },
+          {
+            "nombre": "dni",
+            "tipo": "texto",
+            "tamano": 9,
+            "condiciones": [
+              "requerido",
+              "cumple /^\\d{8}[A-Z]$/"
+            ],
+            "nota": "8 dígitos y una letra mayúscula"
+          },
+          {
+            "nombre": "email",
+            "tipo": "texto",
+            "tamano": 100,
+            "condiciones": [
+              "requerido",
+              "email"
+            ]
+          },
+          {
+            "nombre": "contrasena",
+            "tipo": "texto",
+            "tamano": 100,
+            "condiciones": [
+              "requerido",
+              "mínimo 8 caracteres"
+            ]
+          },
+          {
+            "nombre": "fechaAlta",
+            "tipo": "fecha",
+            "calculado": true,
+            "condiciones": [
+              "hoy o anterior"
+            ]
+          }
+        ],
+        "restricciones": [
+          {
+            "id": "RES-01",
+            "texto": "El email es único: no hay dos trabajadores con el mismo email",
+            "mensaje": "Ya hay un trabajador con ese email",
+            "ejemplos": [
+              "ya existe luis@bancomislata.es → no se puede dar de alta otro con ese email"
+            ]
+          },
+          {
+            "id": "RES-02",
+            "texto": "Siempre hay al menos un trabajador: lo garantiza VAL-12, porque quien da de baja está conectado y no puede darse de baja a sí mismo"
+          },
+          {
+            "id": "RES-03",
+            "texto": "El DNI es único: no hay dos trabajadores con el mismo DNI",
+            "mensaje": "Ya hay un trabajador con ese DNI",
+            "ejemplos": [
+              "ya existe 23456789D → no se puede dar de alta otro con ese DNI"
+            ]
+          },
+          {
+            "id": "RES-04",
+            "texto": "La letra del DNI es la que le corresponde: se comprueba con DniUtil.isValid de secretaria-virtual, copiado tal cual en spec/DniUtil.java; no se programa el algoritmo desde cero",
+            "mensaje": "El DNI no es válido",
+            "ejemplos": [
+              "34567890V → válido",
+              "34567890A → rechazado"
+            ]
+          },
+          {
+            "id": "RES-08",
+            "texto": "La contraseña nunca se enseña: la API no la devuelve, ni en el listado ni en el detalle"
+          }
+        ],
+        "calculados": [
+          {
+            "id": "CC-01",
+            "texto": "id",
+            "cuando": "al crearse",
+            "calculo": "número consecutivo"
+          },
+          {
+            "id": "CC-02",
+            "texto": "fechaAlta",
+            "cuando": "al darse de alta",
+            "calculo": "el día en que se da de alta",
+            "ejemplos": [
+              "se da de alta el 21/12/2026 → fecha de alta 21/12/2026"
+            ]
+          }
+        ],
+        "operaciones": [
+          {
+            "nombre": "Crear",
+            "actor": "Trabajador",
+            "actores": [
+              "Trabajador"
+            ],
+            "requisitos": [
+              "R-05"
+            ],
+            "valida": [
+              {
+                "id": "VAL-01",
+                "texto": "El nombre está escrito",
+                "campo": "nombre",
+                "mensaje": "Escribe el nombre"
+              },
+              {
+                "id": "VAL-13",
+                "texto": "Los apellidos están escritos",
+                "campo": "apellidos",
+                "mensaje": "Escribe los apellidos"
+              },
+              {
+                "id": "VAL-14",
+                "texto": "El DNI está escrito",
+                "campo": "dni",
+                "mensaje": "Escribe el DNI"
+              },
+              {
+                "id": "VAL-15",
+                "texto": "El DNI son 8 dígitos y la letra que le corresponde (RES-04)",
+                "campo": "dni",
+                "mensaje": "El DNI no es válido",
+                "ejemplos": [
+                  "34567890V → válido",
+                  "34567890A → rechazado",
+                  "3456789V → rechazado"
+                ]
+              },
+              {
+                "id": "VAL-16",
+                "texto": "No hay otro trabajador con ese DNI (RES-03)",
+                "campo": "dni",
+                "mensaje": "Ya hay un trabajador con ese DNI",
+                "ejemplos": [
+                  "existe 23456789D, alta con 23456789D → rechazada"
+                ]
+              },
+              {
+                "id": "VAL-02",
+                "texto": "El email está escrito",
+                "campo": "email",
+                "mensaje": "Escribe el email"
+              },
+              {
+                "id": "VAL-03",
+                "texto": "El email tiene formato de email",
+                "campo": "email",
+                "mensaje": "El email no es válido",
+                "ejemplos": [
+                  "carmen@bancomislata.es → válido",
+                  "carmen.bancomislata.es → rechazado"
+                ]
+              },
+              {
+                "id": "VAL-04",
+                "texto": "No hay otro trabajador con ese email (RES-01)",
+                "campo": "email",
+                "mensaje": "Ya hay un trabajador con ese email",
+                "ejemplos": [
+                  "existe luis@bancomislata.es, alta con luis@bancomislata.es → rechazada"
+                ]
+              },
+              {
+                "id": "VAL-05",
+                "texto": "La contraseña está escrita",
+                "campo": "contrasena",
+                "mensaje": "Escribe la contraseña"
+              },
+              {
+                "id": "VAL-06",
+                "texto": "La contraseña tiene al menos 8 caracteres",
+                "campo": "contrasena",
+                "mensaje": "La contraseña debe tener al menos 8 caracteres",
+                "ejemplos": [
+                  "carmen2026 → válida",
+                  "carmen → rechazada"
+                ]
+              }
+            ],
+            "hace": [
+              {
+                "id": "RN-01",
+                "texto": "Crea el trabajador al momento, con la fecha de alta de hoy (CC-02)"
+              }
+            ]
+          },
+          {
+            "nombre": "Leer",
+            "actor": "Trabajador",
+            "actores": [
+              "Trabajador"
+            ],
+            "requisitos": [
+              "R-04"
+            ],
+            "alcance": "todos los trabajadores"
+          },
+          {
+            "nombre": "Modificar",
+            "actor": "Trabajador",
+            "actores": [
+              "Trabajador"
+            ],
+            "requisitos": [
+              "R-06"
+            ],
+            "alcance": "cualquier trabajador, también el inicial",
+            "valida": [
+              {
+                "id": "VAL-07",
+                "texto": "El nombre está escrito",
+                "campo": "nombre",
+                "mensaje": "Escribe el nombre"
+              },
+              {
+                "id": "VAL-17",
+                "texto": "Los apellidos están escritos",
+                "campo": "apellidos",
+                "mensaje": "Escribe los apellidos"
+              },
+              {
+                "id": "VAL-18",
+                "texto": "El DNI está escrito",
+                "campo": "dni",
+                "mensaje": "Escribe el DNI"
+              },
+              {
+                "id": "VAL-19",
+                "texto": "El DNI son 8 dígitos y la letra que le corresponde (RES-04)",
+                "campo": "dni",
+                "mensaje": "El DNI no es válido"
+              },
+              {
+                "id": "VAL-20",
+                "texto": "Ningún otro trabajador tiene ese DNI (RES-03)",
+                "campo": "dni",
+                "mensaje": "Ya hay un trabajador con ese DNI",
+                "ejemplos": [
+                  "Carmen se cambia el DNI a 23456789D, el de Luis → rechazado",
+                  "Carmen guarda sin cambiar su DNI → se permite"
+                ]
+              },
+              {
+                "id": "VAL-08",
+                "texto": "El email está escrito",
+                "campo": "email",
+                "mensaje": "Escribe el email"
+              },
+              {
+                "id": "VAL-09",
+                "texto": "El email tiene formato de email",
+                "campo": "email",
+                "mensaje": "El email no es válido"
+              },
+              {
+                "id": "VAL-10",
+                "texto": "Ningún otro trabajador tiene ese email (RES-01)",
+                "campo": "email",
+                "mensaje": "Ya hay un trabajador con ese email",
+                "ejemplos": [
+                  "Carmen se cambia el email a luis@bancomislata.es → rechazado",
+                  "Carmen guarda sin cambiar su email carmen@bancomislata.es → se permite"
+                ]
+              },
+              {
+                "id": "VAL-11",
+                "texto": "Si se escribe una contraseña, tiene al menos 8 caracteres",
+                "campo": "contrasena",
+                "mensaje": "La contraseña debe tener al menos 8 caracteres",
+                "ejemplos": [
+                  "contraseña vacía → se permite y no cambia",
+                  "carmen → rechazada"
+                ]
+              }
+            ],
+            "hace": [
+              {
+                "id": "RN-02",
+                "texto": "Si la contraseña se deja vacía, el trabajador conserva la que tenía; si se escribe, la sustituye"
+              },
+              {
+                "id": "RN-03",
+                "texto": "La fecha de alta no cambia"
+              }
+            ]
+          },
+          {
+            "nombre": "Borrar",
+            "actor": "Trabajador",
+            "actores": [
+              "Trabajador"
+            ],
+            "requisitos": [
+              "R-07"
+            ],
+            "valida": [
+              {
+                "id": "VAL-12",
+                "texto": "No es el trabajador conectado (el idUsuario de la sesión): nadie se da de baja a sí mismo",
+                "mensaje": "No puedes darte de baja a ti mismo",
+                "ejemplos": [
+                  "Luis, conectado, da de baja a Carmen → se borra",
+                  "Luis, conectado, se da de baja a sí mismo → no se borra"
+                ]
+              }
+            ],
+            "hace": [
+              {
+                "id": "RN-04",
+                "texto": "Borra el trabajador: su email y su DNI se pueden volver a usar"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nombre": "Sesion",
+        "descripcion": "Quién está conectado. No se guarda en la base de datos: al entrar, el servidor pone una cookie con un token JWT firmado con una clave que solo tiene él, y en el token van el id y el tipo del usuario conectado.",
+        "campos": [
+          {
+            "nombre": "tipoUsuario",
+            "tipo": "enum",
+            "valores": [
+              "TRABAJADOR",
+              "CLIENTE"
+            ],
+            "condiciones": [
+              "requerido"
+            ],
+            "nota": "en esta especificación solo se crean de tipo TRABAJADOR; CLIENTE es para la banca online, que se hará en otra especificación, y una sesión de ese tipo no entra en el panel (RN-09)"
+          },
+          {
+            "nombre": "idUsuario",
+            "tipo": "entero",
+            "condiciones": [
+              "requerido",
+              "> 0"
+            ],
+            "nota": "el id del trabajador (o del cliente) conectado"
+          }
+        ],
+        "relaciones": [
+          {
+            "verbo": "es de",
+            "cardinalidad": "0..1",
+            "destino": "Trabajador"
+          }
+        ],
+        "restricciones": [
+          {
+            "id": "RES-05",
+            "texto": "El token de la cookie lleva la firma del servidor: uno sin firma, con otra firma o modificado no es una sesión",
+            "ejemplos": [
+              "token firmado por el servidor con idUsuario 1 y tipoUsuario TRABAJADOR → sesión del trabajador 1",
+              "el mismo token con idUsuario cambiado a 2 → no hay sesión"
+            ]
+          },
+          {
+            "id": "RES-07",
+            "texto": "El token no lleva fecha de caducidad (exp), al menos por ahora: vale mientras no se borre la cookie",
+            "ejemplos": [
+              "token creado el 01/09/2026 y sin salir desde entonces → el 21/12/2026 sigue siendo una sesión"
+            ]
+          },
+          {
+            "id": "RES-06",
+            "texto": "Si tipoUsuario es TRABAJADOR, idUsuario es el de un trabajador que existe",
+            "ejemplos": [
+              "sesión del trabajador 3 y el trabajador 3 se ha dado de baja → no hay sesión"
+            ]
+          }
+        ],
+        "operaciones": [
+          {
+            "nombre": "Crear",
+            "actor": "Trabajador",
+            "actores": [
+              "Trabajador"
+            ],
+            "requisitos": [
+              "R-02"
+            ],
+            "valida": [
+              {
+                "id": "VAL-21",
+                "texto": "El email está escrito",
+                "campo": "email",
+                "mensaje": "Escribe el email"
+              },
+              {
+                "id": "VAL-22",
+                "texto": "La contraseña está escrita",
+                "campo": "contrasena",
+                "mensaje": "Escribe la contraseña"
+              },
+              {
+                "id": "VAL-23",
+                "texto": "Hay un trabajador con ese email",
+                "campo": "email",
+                "mensaje": "No hay ningún trabajador con ese email",
+                "ejemplos": [
+                  "nadie@bancomislata.es → rechazado"
+                ]
+              },
+              {
+                "id": "VAL-24",
+                "texto": "La contraseña es la de ese trabajador",
+                "campo": "contrasena",
+                "mensaje": "La contraseña no es correcta",
+                "ejemplos": [
+                  "admin@bancomislata.es con admin1234 → entra",
+                  "admin@bancomislata.es con otraclave → rechazado"
+                ]
+              }
+            ],
+            "hace": [
+              {
+                "id": "RN-05",
+                "texto": "Crea la sesión con el id del trabajador y el tipo TRABAJADOR, y la guarda en la cookie como un token JWT firmado con la clave del servidor (RES-05)"
+              },
+              {
+                "id": "RN-07",
+                "texto": "La sesión no caduca: el trabajador queda conectado hasta que pulsa «Salir», que borra la cookie y el token"
+              }
+            ]
+          },
+          {
+            "nombre": "Leer",
+            "actor": "Trabajador",
+            "actores": [
+              "Trabajador"
+            ],
+            "requisitos": [
+              "R-03"
+            ],
+            "alcance": "solo la sesión de la propia cookie",
+            "hace": [
+              {
+                "id": "RN-08",
+                "texto": "Al cargar cualquier pantalla del panel, lee la cookie, comprueba la firma del token (RES-05) y saca de él el id y el tipo del usuario conectado"
+              },
+              {
+                "id": "RN-09",
+                "texto": "Si no hay cookie, la firma no vale, el tipo no es TRABAJADOR o el trabajador ya no existe (RES-06), no hay sesión y la pantalla lleva a «Entrar al panel» (RUI-08)"
+              }
+            ]
+          },
+          {
+            "nombre": "Modificar",
+            "noSePermite": "la sesión no se cambia; para entrar con otro usuario se sale y se vuelve a entrar"
+          },
+          {
+            "nombre": "Borrar",
+            "actor": "Trabajador",
+            "actores": [
+              "Trabajador"
+            ],
+            "requisitos": [
+              "R-08"
+            ],
+            "hace": [
+              {
+                "id": "RN-06",
+                "texto": "Borra la cookie: el trabajador deja de estar conectado"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "estados": [],
+  "casosUso": [
+    {
+      "id": "CU-01",
+      "nombre": "Entrar en el panel",
+      "actor": "Trabajador",
+      "actores": [
+        "Trabajador"
+      ],
+      "requisitos": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "pantallas": [
+        "P-01",
+        "P-02",
+        "P-03"
+      ],
+      "pasos": [
+        {
+          "n": "1",
+          "texto": "En la portada pulsa «Acceso de trabajadores»",
+          "pantalla": "P-02",
+          "ocurreEn": "P-01",
+          "esAccion": true
+        },
+        {
+          "n": "2",
+          "texto": "Escribe su email y su contraseña y pulsa «Entrar»",
+          "pantalla": "P-03",
+          "ocurreEn": "P-02",
+          "esAccion": true,
+          "operacion": {
+            "entidad": "Sesion",
+            "operacion": "Crear"
+          }
+        },
+        {
+          "n": "3",
+          "texto": "Ve la bienvenida y el menú lateral, con solo «Trabajadores» y «Salir» activas",
+          "ocurreEn": "P-03"
+        }
+      ],
+      "alternativas": [
+        {
+          "n": "2b",
+          "texto": "Pulsa «Cancelar»",
+          "pantalla": "P-01",
+          "ocurreEn": "P-02",
+          "esAccion": true
+        }
+      ],
+      "escenarios": [
+        {
+          "id": "ESC-01",
+          "nombre": "Entra en el panel",
+          "tipo": "feliz",
+          "partida": "Existe el trabajador Administrador, admin@bancomislata.es",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Acceso de trabajadores»",
+              "pantalla": "P-02",
+              "ocurreEn": "P-01",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe «admin@bancomislata.es» y «admin1234» y pulsa «Entrar»",
+              "pantalla": "P-03",
+              "ocurreEn": "P-02",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Sesion",
+                "operacion": "Crear"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve el título «Panel de Banco Mislata», la frase de bienvenida y, arriba, «Administrador»"
+            },
+            {
+              "texto": "Ve el menú lateral con Clientes, Bloqueados, Límites, Bancos, Trabajadores, Mis datos y Salir"
+            }
+          ]
+        },
+        {
+          "id": "ESC-02",
+          "nombre": "Email que no es de ningún trabajador",
+          "tipo": "error",
+          "prueba": [
+            "VAL-23",
+            "RUI-02"
+          ],
+          "partida": "Existe el trabajador Administrador, admin@bancomislata.es",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Acceso de trabajadores»",
+              "pantalla": "P-02",
+              "ocurreEn": "P-01",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe «nadie@bancomislata.es» y «admin1234» y pulsa «Entrar»",
+              "ocurreEn": "P-02",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Sesion",
+                "operacion": "Crear"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Sigue en «Entrar al panel» y ve «No hay ningún trabajador con ese email» en los mensajes"
+            }
+          ]
+        },
+        {
+          "id": "ESC-26",
+          "nombre": "Contraseña equivocada",
+          "tipo": "error",
+          "prueba": [
+            "VAL-24",
+            "RUI-02"
+          ],
+          "partida": "Existe el trabajador Administrador, admin@bancomislata.es, con la contraseña admin1234",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Acceso de trabajadores»",
+              "pantalla": "P-02",
+              "ocurreEn": "P-01",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe «admin@bancomislata.es» y «otraclave» y pulsa «Entrar»",
+              "ocurreEn": "P-02",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Sesion",
+                "operacion": "Crear"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Sigue en «Entrar al panel» con el email escrito, y ve «La contraseña no es correcta» en los mensajes"
+            }
+          ]
+        },
+        {
+          "id": "ESC-27",
+          "nombre": "Entrar sin escribir nada",
+          "tipo": "error",
+          "prueba": [
+            "VAL-21",
+            "VAL-22",
+            "RUI-02"
+          ],
+          "partida": "Está en la portada",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Acceso de trabajadores»",
+              "pantalla": "P-02",
+              "ocurreEn": "P-01",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Pulsa «Entrar»",
+              "ocurreEn": "P-02",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Sesion",
+                "operacion": "Crear"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve «Escribe el email» y «Escribe la contraseña» en los mensajes y no entra"
+            }
+          ]
+        },
+        {
+          "id": "ESC-03",
+          "nombre": "Las opciones de clientes de la portada están desactivadas",
+          "tipo": "pantalla",
+          "prueba": [
+            "RUI-01"
+          ],
+          "partida": "Está en la portada",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Hazte cliente»",
+              "ocurreEn": "P-01",
+              "esAccion": true
+            }
+          ],
+          "espera": [
+            {
+              "texto": "«Hazte cliente» y «Entrar» se ven desactivados y pulsarlos no hace nada"
+            },
+            {
+              "texto": "Sigue en la portada"
+            }
+          ]
+        },
+        {
+          "id": "ESC-04",
+          "nombre": "Las opciones del menú que no se han hecho están desactivadas",
+          "tipo": "pantalla",
+          "prueba": [
+            "RUI-03"
+          ],
+          "partida": "Existe el trabajador Administrador",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Acceso de trabajadores»",
+              "pantalla": "P-02",
+              "ocurreEn": "P-01",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe «admin@bancomislata.es» y «admin1234» y pulsa «Entrar»",
+              "pantalla": "P-03",
+              "ocurreEn": "P-02",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Sesion",
+                "operacion": "Crear"
+              }
+            },
+            {
+              "n": "3",
+              "texto": "Pulsa «Clientes» en el menú",
+              "ocurreEn": "P-03",
+              "esAccion": true
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Clientes, Bloqueados, Límites, Bancos y Mis datos se ven desactivadas y pulsarlas no hace nada"
+            },
+            {
+              "texto": "Sigue en la pantalla principal del panel"
+            }
+          ]
+        },
+        {
+          "id": "ESC-05",
+          "nombre": "Se arrepiente y vuelve a la portada",
+          "tipo": "alternativa",
+          "partida": "Está en la portada",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Acceso de trabajadores»",
+              "pantalla": "P-02",
+              "ocurreEn": "P-01",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Pulsa «Cancelar»",
+              "pantalla": "P-01",
+              "ocurreEn": "P-02",
+              "esAccion": true
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Vuelve a la portada"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CU-02",
+      "nombre": "Consultar los trabajadores",
+      "actor": "Trabajador",
+      "actores": [
+        "Trabajador"
+      ],
+      "requisitos": [
+        "R-04"
+      ],
+      "pantallas": [
+        "P-03",
+        "P-04"
+      ],
+      "pasos": [
+        {
+          "n": "1",
+          "texto": "En el menú lateral pulsa «Trabajadores»",
+          "pantalla": "P-04",
+          "ocurreEn": "P-03",
+          "esAccion": true
+        },
+        {
+          "n": "2",
+          "texto": "Ve el listado con el nombre, los apellidos, el DNI, el email y la fecha de alta de cada trabajador",
+          "ocurreEn": "P-04",
+          "operacion": {
+            "entidad": "Trabajador",
+            "operacion": "Leer"
+          }
+        }
+      ],
+      "escenarios": [
+        {
+          "id": "ESC-06",
+          "nombre": "Ve el listado de trabajadores",
+          "tipo": "feliz",
+          "prueba": [
+            "CC-02",
+            "RUI-05",
+            "RES-08"
+          ],
+          "partida": "Existen Administrador Banco Mislata (12345678Z, admin@bancomislata.es, alta el 01/09/2026), Luis Martínez (23456789D, luis@bancomislata.es, alta el 20/09/2026) y Carmen Soler (34567890V, carmen@bancomislata.es, alta el 15/09/2026)",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Trabajadores» en el menú",
+              "pantalla": "P-04",
+              "ocurreEn": "P-03",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Ve el listado",
+              "ocurreEn": "P-04",
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Leer"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Salen los tres, ordenados por apellidos: Administrador Banco Mislata, Luis Martínez y Carmen Soler, cada uno con sus apellidos, su DNI, su email y su fecha de alta"
+            },
+            {
+              "texto": "No sale la contraseña de ninguno"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CU-03",
+      "nombre": "Dar de alta un trabajador",
+      "actor": "Trabajador",
+      "actores": [
+        "Trabajador"
+      ],
+      "requisitos": [
+        "R-05",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14"
+      ],
+      "pantallas": [
+        "P-04",
+        "P-05"
+      ],
+      "pasos": [
+        {
+          "n": "1",
+          "texto": "En el listado pulsa «Nuevo trabajador»",
+          "pantalla": "P-05",
+          "ocurreEn": "P-04",
+          "esAccion": true
+        },
+        {
+          "n": "2",
+          "texto": "Rellena el nombre, los apellidos, el DNI, el email y la contraseña y pulsa «Guardar»",
+          "pantalla": "P-04",
+          "ocurreEn": "P-05",
+          "esAccion": true,
+          "operacion": {
+            "entidad": "Trabajador",
+            "operacion": "Crear"
+          }
+        },
+        {
+          "n": "3",
+          "texto": "Se cierra el diálogo y ve el listado con el trabajador nuevo, con la fecha de alta de hoy",
+          "ocurreEn": "P-04"
+        }
+      ],
+      "alternativas": [
+        {
+          "n": "2b",
+          "texto": "Pulsa «Cancelar»",
+          "pantalla": "P-04",
+          "ocurreEn": "P-05",
+          "esAccion": true
+        }
+      ],
+      "escenarios": [
+        {
+          "id": "ESC-07",
+          "nombre": "Da de alta a Carmen",
+          "tipo": "feliz",
+          "prueba": [
+            "RN-01",
+            "CC-01",
+            "CC-02"
+          ],
+          "partida": "Solo existe el Administrador; hoy es el 21/12/2026",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Nuevo trabajador»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe «Carmen», «Soler», «34567890V», «carmen@bancomislata.es» y «carmen2026» y pulsa «Guardar»",
+              "pantalla": "P-04",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Crear"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Se cierra el diálogo y en el listado salen el Administrador y Carmen Soler"
+            },
+            {
+              "texto": "Carmen Soler sale con su DNI 34567890V, su email carmen@bancomislata.es y la fecha de alta 21/12/2026"
+            }
+          ]
+        },
+        {
+          "id": "ESC-08",
+          "nombre": "Alta con un email que ya existe",
+          "tipo": "error",
+          "prueba": [
+            "VAL-04",
+            "RES-01"
+          ],
+          "partida": "Existen el Administrador y Luis Martínez (luis@bancomislata.es)",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Nuevo trabajador»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe «Luis», «Gómez», «45678901G», «luis@bancomislata.es» y «luisgomez1» y pulsa «Guardar»",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Crear"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Sigue en el alta con lo escrito, y ve «Ya hay un trabajador con ese email» en los mensajes"
+            },
+            {
+              "texto": "En el listado sigue habiendo dos trabajadores"
+            }
+          ]
+        },
+        {
+          "id": "ESC-09",
+          "nombre": "Alta con un email mal escrito",
+          "tipo": "error",
+          "prueba": [
+            "VAL-03"
+          ],
+          "partida": "Solo existe el Administrador",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Nuevo trabajador»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe «Carmen», «Soler», «34567890V», «carmen.bancomislata.es» y «carmen2026» y pulsa «Guardar»",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Crear"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve «El email no es válido» en los mensajes y no se da de alta"
+            }
+          ]
+        },
+        {
+          "id": "ESC-10",
+          "nombre": "Alta con una contraseña corta",
+          "tipo": "error",
+          "prueba": [
+            "VAL-06"
+          ],
+          "partida": "Solo existe el Administrador",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Nuevo trabajador»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe «Carmen», «Soler», «34567890V», «carmen@bancomislata.es» y «carmen» y pulsa «Guardar»",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Crear"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve «La contraseña debe tener al menos 8 caracteres» en los mensajes y no se da de alta"
+            }
+          ]
+        },
+        {
+          "id": "ESC-11",
+          "nombre": "Alta con todo vacío",
+          "tipo": "error",
+          "prueba": [
+            "VAL-01",
+            "VAL-13",
+            "VAL-14",
+            "VAL-02",
+            "VAL-05"
+          ],
+          "partida": "Solo existe el Administrador",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Nuevo trabajador»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Pulsa «Guardar» sin escribir nada",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Crear"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve «Escribe el nombre», «Escribe los apellidos», «Escribe el DNI», «Escribe el email» y «Escribe la contraseña» en los mensajes"
+            },
+            {
+              "texto": "No se da de alta nadie"
+            }
+          ]
+        },
+        {
+          "id": "ESC-22",
+          "nombre": "Alta con un DNI de letra equivocada",
+          "tipo": "error",
+          "prueba": [
+            "VAL-15",
+            "RES-04"
+          ],
+          "partida": "Solo existe el Administrador",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Nuevo trabajador»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe «Carmen», «Soler», «34567890A», «carmen@bancomislata.es» y «carmen2026» y pulsa «Guardar»",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Crear"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve «El DNI no es válido» en los mensajes y no se da de alta"
+            }
+          ]
+        },
+        {
+          "id": "ESC-23",
+          "nombre": "Alta con un DNI que ya existe",
+          "tipo": "error",
+          "prueba": [
+            "VAL-16",
+            "RES-03"
+          ],
+          "partida": "Existen el Administrador y Luis Martínez (23456789D)",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Nuevo trabajador»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe «Carmen», «Soler», «23456789D», «carmen@bancomislata.es» y «carmen2026» y pulsa «Guardar»",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Crear"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve «Ya hay un trabajador con ese DNI» en los mensajes y no se da de alta"
+            }
+          ]
+        },
+        {
+          "id": "ESC-12",
+          "nombre": "Cancela el alta",
+          "tipo": "alternativa",
+          "partida": "Solo existe el Administrador",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Nuevo trabajador»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe «Carmen» y pulsa «Cancelar»",
+              "pantalla": "P-04",
+              "ocurreEn": "P-05",
+              "esAccion": true
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Vuelve al listado, en el que solo está el Administrador"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CU-04",
+      "nombre": "Modificar un trabajador",
+      "actor": "Trabajador",
+      "actores": [
+        "Trabajador"
+      ],
+      "requisitos": [
+        "R-06",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14"
+      ],
+      "pantallas": [
+        "P-04",
+        "P-05"
+      ],
+      "pasos": [
+        {
+          "n": "1",
+          "texto": "En el listado pulsa un trabajador",
+          "pantalla": "P-05",
+          "ocurreEn": "P-04",
+          "esAccion": true
+        },
+        {
+          "n": "2",
+          "texto": "Cambia el nombre, los apellidos, el DNI, el email o la contraseña y pulsa «Guardar»",
+          "pantalla": "P-04",
+          "ocurreEn": "P-05",
+          "esAccion": true,
+          "operacion": {
+            "entidad": "Trabajador",
+            "operacion": "Modificar"
+          }
+        },
+        {
+          "n": "3",
+          "texto": "Se cierra el diálogo y ve el listado con los datos nuevos",
+          "ocurreEn": "P-04"
+        }
+      ],
+      "alternativas": [
+        {
+          "n": "2b",
+          "texto": "Pulsa «Cancelar»",
+          "pantalla": "P-04",
+          "ocurreEn": "P-05",
+          "esAccion": true
+        }
+      ],
+      "escenarios": [
+        {
+          "id": "ESC-13",
+          "nombre": "Cambia el nombre sin tocar la contraseña",
+          "tipo": "feliz",
+          "prueba": [
+            "RN-02",
+            "RN-03",
+            "VAL-10",
+            "VAL-20"
+          ],
+          "partida": "Existe Carmen Soler (34567890V, carmen@bancomislata.es, contraseña carmen2026, alta el 15/09/2026)",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Carmen Soler»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Cambia los apellidos a «Soler Ruiz», deja la contraseña vacía y pulsa «Guardar»",
+              "pantalla": "P-04",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Modificar"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Se cierra el diálogo y en el listado Carmen sale con los apellidos Soler Ruiz; la fecha de alta sigue siendo 15/09/2026"
+            },
+            {
+              "texto": "Su contraseña sigue siendo carmen2026"
+            }
+          ]
+        },
+        {
+          "id": "ESC-14",
+          "nombre": "Cambia la contraseña",
+          "tipo": "feliz",
+          "prueba": [
+            "RN-02"
+          ],
+          "partida": "Existe Carmen Soler, con la contraseña carmen2026",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Carmen Soler»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe la contraseña «nuevaclave26» y pulsa «Guardar»",
+              "pantalla": "P-04",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Modificar"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Se cierra el diálogo y vuelve al listado"
+            },
+            {
+              "texto": "Su contraseña pasa a ser nuevaclave26"
+            }
+          ]
+        },
+        {
+          "id": "ESC-15",
+          "nombre": "Pone el email de otro trabajador",
+          "tipo": "error",
+          "prueba": [
+            "VAL-10",
+            "RES-01"
+          ],
+          "partida": "Existen Luis Martínez (luis@bancomislata.es) y Carmen Soler (carmen@bancomislata.es)",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Carmen Soler»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Cambia el email a «luis@bancomislata.es» y pulsa «Guardar»",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Modificar"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve «Ya hay un trabajador con ese email» en los mensajes, con lo escrito conservado"
+            },
+            {
+              "texto": "Carmen sigue con carmen@bancomislata.es"
+            }
+          ]
+        },
+        {
+          "id": "ESC-16",
+          "nombre": "Contraseña nueva demasiado corta",
+          "tipo": "error",
+          "prueba": [
+            "VAL-11"
+          ],
+          "partida": "Existe Carmen Soler, con la contraseña carmen2026",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Carmen Soler»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Escribe la contraseña «corta» y pulsa «Guardar»",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Modificar"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve «La contraseña debe tener al menos 8 caracteres» en los mensajes y no cambia nada"
+            }
+          ]
+        },
+        {
+          "id": "ESC-17",
+          "nombre": "Borra el nombre",
+          "tipo": "error",
+          "prueba": [
+            "VAL-07"
+          ],
+          "partida": "Existe Carmen Soler",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Carmen Soler»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Borra el nombre y pulsa «Guardar»",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Modificar"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve «Escribe el nombre» en los mensajes y Carmen sigue llamándose Carmen Soler"
+            }
+          ]
+        },
+        {
+          "id": "ESC-24",
+          "nombre": "Pone el DNI de otro trabajador",
+          "tipo": "error",
+          "prueba": [
+            "VAL-20",
+            "RES-03"
+          ],
+          "partida": "Existen Luis Martínez (23456789D) y Carmen Soler (34567890V)",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Carmen Soler»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Cambia el DNI a «23456789D» y pulsa «Guardar»",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Modificar"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve «Ya hay un trabajador con ese DNI» en los mensajes y Carmen sigue con 34567890V"
+            }
+          ]
+        },
+        {
+          "id": "ESC-25",
+          "nombre": "Pone un DNI mal escrito",
+          "tipo": "error",
+          "prueba": [
+            "VAL-19",
+            "RES-04"
+          ],
+          "partida": "Existe Carmen Soler (34567890V)",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Carmen Soler»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Cambia el DNI a «3456789V» y pulsa «Guardar»",
+              "ocurreEn": "P-05",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Modificar"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Ve «El DNI no es válido» en los mensajes y Carmen sigue con 34567890V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CU-05",
+      "nombre": "Dar de baja a un trabajador",
+      "actor": "Trabajador",
+      "actores": [
+        "Trabajador"
+      ],
+      "requisitos": [
+        "R-07",
+        "R-11",
+        "R-15"
+      ],
+      "pantallas": [
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-06"
+      ],
+      "pasos": [
+        {
+          "n": "1",
+          "texto": "En el menú lateral pulsa «Trabajadores»",
+          "pantalla": "P-04",
+          "ocurreEn": "P-03",
+          "esAccion": true
+        },
+        {
+          "n": "2",
+          "texto": "En el listado pulsa el trabajador",
+          "pantalla": "P-05",
+          "ocurreEn": "P-04",
+          "esAccion": true
+        },
+        {
+          "n": "3",
+          "texto": "En el detalle del trabajador pulsa «Dar de baja»",
+          "pantalla": "P-06",
+          "ocurreEn": "P-05",
+          "esAccion": true
+        },
+        {
+          "n": "4",
+          "texto": "Pulsa «Aceptar» en el diálogo de confirmación",
+          "pantalla": "P-04",
+          "ocurreEn": "P-06",
+          "esAccion": true,
+          "operacion": {
+            "entidad": "Trabajador",
+            "operacion": "Borrar"
+          }
+        },
+        {
+          "n": "5",
+          "texto": "Ve el listado sin ese trabajador",
+          "ocurreEn": "P-04"
+        }
+      ],
+      "alternativas": [
+        {
+          "n": "4b",
+          "texto": "Pulsa «Cancelar»",
+          "pantalla": "P-05",
+          "ocurreEn": "P-06",
+          "esAccion": true
+        }
+      ],
+      "escenarios": [
+        {
+          "id": "ESC-18",
+          "nombre": "Da de baja a Carmen",
+          "tipo": "feliz",
+          "prueba": [
+            "RN-04"
+          ],
+          "partida": "Existen el Administrador y Carmen Soler; el Administrador está conectado en el panel",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "En el menú lateral pulsa «Trabajadores»",
+              "pantalla": "P-04",
+              "ocurreEn": "P-03",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "En el listado pulsa Carmen Soler",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "3",
+              "texto": "Pulsa «Dar de baja»",
+              "pantalla": "P-06",
+              "ocurreEn": "P-05",
+              "esAccion": true
+            },
+            {
+              "n": "4",
+              "texto": "Pulsa «Aceptar»",
+              "pantalla": "P-04",
+              "ocurreEn": "P-06",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Borrar"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Vuelve al listado y solo sale el Administrador"
+            },
+            {
+              "texto": "Se puede dar de alta otro trabajador con carmen@bancomislata.es"
+            }
+          ]
+        },
+        {
+          "id": "ESC-19",
+          "nombre": "Se arrepiente de la baja",
+          "tipo": "alternativa",
+          "partida": "Existen el Administrador y Carmen Soler; el Administrador está conectado en el panel",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "En el menú lateral pulsa «Trabajadores»",
+              "pantalla": "P-04",
+              "ocurreEn": "P-03",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "En el listado pulsa Carmen Soler",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "3",
+              "texto": "Pulsa «Dar de baja»",
+              "pantalla": "P-06",
+              "ocurreEn": "P-05",
+              "esAccion": true
+            },
+            {
+              "n": "4",
+              "texto": "Pulsa «Cancelar»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-06",
+              "esAccion": true
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Vuelve al detalle de Carmen Soler y Carmen sigue en el listado"
+            }
+          ]
+        },
+        {
+          "id": "ESC-20",
+          "nombre": "No se puede dar de baja a sí mismo",
+          "tipo": "error",
+          "prueba": [
+            "VAL-12",
+            "RES-02"
+          ],
+          "partida": "Existen el Administrador y Luis Martínez; Luis está conectado en el panel",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "En el menú lateral pulsa «Trabajadores»",
+              "pantalla": "P-04",
+              "ocurreEn": "P-03",
+              "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "En el listado pulsa Luis Martínez",
+              "pantalla": "P-05",
+              "ocurreEn": "P-04",
+              "esAccion": true
+            },
+            {
+              "n": "3",
+              "texto": "Pulsa «Dar de baja»",
+              "pantalla": "P-06",
+              "ocurreEn": "P-05",
+              "esAccion": true
+            },
+            {
+              "n": "4",
+              "texto": "Pulsa «Aceptar»",
+              "pantalla": "P-05",
+              "ocurreEn": "P-06",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Trabajador",
+                "operacion": "Borrar"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Se cierra el diálogo de confirmación, sigue en su detalle y ve «No puedes darte de baja a ti mismo» en los mensajes"
+            },
+            {
+              "texto": "Luis sigue en el listado y sigue conectado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CU-06",
+      "nombre": "Salir del panel",
+      "actor": "Trabajador",
+      "actores": [
+        "Trabajador"
+      ],
+      "requisitos": [
+        "R-08"
+      ],
+      "pantallas": [
+        "P-03",
+        "P-01"
+      ],
+      "pasos": [
+        {
+          "n": "1",
+          "texto": "En el menú lateral pulsa «Salir»",
+          "pantalla": "P-01",
+          "ocurreEn": "P-03",
+          "esAccion": true,
+          "operacion": {
+            "entidad": "Sesion",
+            "operacion": "Borrar"
+          }
+        },
+        {
+          "n": "2",
+          "texto": "Ve la portada",
+          "ocurreEn": "P-01"
+        }
+      ],
+      "escenarios": [
+        {
+          "id": "ESC-21",
+          "nombre": "Sale del panel",
+          "tipo": "feliz",
+          "partida": "Está en la pantalla principal del panel",
+          "pasos": [
+            {
+              "n": "1",
+              "texto": "Pulsa «Salir»",
+              "pantalla": "P-01",
+              "ocurreEn": "P-03",
+              "esAccion": true,
+              "operacion": {
+                "entidad": "Sesion",
+                "operacion": "Borrar"
+              }
+            }
+          ],
+          "espera": [
+            {
+              "texto": "Vuelve a la portada"
+            },
+            {
+              "texto": "Si vuelve a la dirección del panel, le lleva a «Entrar al panel»"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pantallas": {
+    "lista": [
+      {
+        "id": "P-01",
+        "nombre": "Portada",
+        "affordances": [
+          {
+            "nombre": "Hazte cliente",
+            "detalle": "desactivado"
+          },
+          {
+            "nombre": "Entrar",
+            "detalle": "desactivado"
+          },
+          {
+            "nombre": "Acceso de trabajadores",
+            "destino": "P-02"
+          }
+        ],
+        "filas": [
+          [
+            [
+              {
+                "tipo": "titulo",
+                "textos": [
+                  "Banco Mislata"
+                ]
+              },
+              {
+                "tipo": "enlace",
+                "textos": [
+                  "Acceso de trabajadores"
+                ],
+                "destino": "P-02"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "texto",
+                "textos": [
+                  "Qué ofrece el banco: cuentas sin comisiones, tarjetas y transferencias a otros bancos"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "boton",
+                "textos": [
+                  "Hazte cliente"
+                ]
+              },
+              {
+                "tipo": "boton",
+                "textos": [
+                  "Entrar"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "nota",
+                "textos": [
+                  "mlt-mensajes"
+                ]
+              }
+            ]
+          ]
+        ],
+        "ui": [
+          {
+            "id": "RUI-01",
+            "texto": "Por ahora, hasta que se haga su funcionalidad, «Hazte cliente» y «Entrar» se ven desactivados y no hacen nada"
+          }
+        ]
+      },
+      {
+        "id": "P-02",
+        "nombre": "Entrar al panel",
+        "datos": [
+          "Sesion"
+        ],
+        "acciones": [
+          {
+            "entidad": "Sesion",
+            "nombre": "Crear",
+            "cuando": "al pulsar «Entrar»"
+          }
+        ],
+        "affordances": [
+          {
+            "nombre": "Email",
+            "campo": true
+          },
+          {
+            "nombre": "Contraseña",
+            "campo": true
+          },
+          {
+            "nombre": "Entrar",
+            "destino": "P-03"
+          },
+          {
+            "nombre": "Cancelar",
+            "destino": "P-01"
+          }
+        ],
+        "filas": [
+          [
+            [
+              {
+                "tipo": "titulo",
+                "textos": [
+                  "Entrar al panel"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "campo",
+                "textos": [
+                  "Email"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "campo",
+                "textos": [
+                  "Contraseña"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "boton",
+                "textos": [
+                  "Cancelar"
+                ],
+                "destino": "P-01"
+              },
+              {
+                "tipo": "boton",
+                "textos": [
+                  "Entrar"
+                ],
+                "destino": "P-03"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "nota",
+                "textos": [
+                  "mlt-mensajes"
+                ]
+              }
+            ]
+          ]
+        ],
+        "ui": [
+          {
+            "id": "RUI-02",
+            "texto": "Si no puede entrar, los mensajes salen en mlt-mensajes (R-09) y el email escrito se conserva"
+          }
+        ]
+      },
+      {
+        "id": "P-03",
+        "nombre": "Panel",
+        "datos": [
+          "Sesion"
+        ],
+        "acciones": [
+          {
+            "entidad": "Sesion",
+            "nombre": "Leer",
+            "cuando": "al cargar P-03 o cualquier pantalla de su zona central"
+          },
+          {
+            "entidad": "Sesion",
+            "nombre": "Borrar",
+            "cuando": "al pulsar «Salir» del menú"
+          }
+        ],
+        "affordances": [
+          {
+            "nombre": "Clientes, Bloqueados, Límites, Bancos y Mis datos",
+            "detalle": "desactivadas"
+          },
+          {
+            "nombre": "Trabajadores",
+            "destino": "P-04"
+          },
+          {
+            "nombre": "Salir",
+            "destino": "P-01"
+          }
+        ],
+        "filas": [
+          [
+            [
+              {
+                "tipo": "menu",
+                "textos": [
+                  "Clientes",
+                  "Bloqueados",
+                  "Límites",
+                  "Bancos",
+                  "Trabajadores",
+                  "Mis datos",
+                  "Salir"
+                ],
+                "alto": 7
+              }
+            ],
+            [
+              {
+                "tipo": "titulo",
+                "textos": [
+                  "Panel de Banco Mislata"
+                ]
+              },
+              {
+                "tipo": "texto",
+                "textos": [
+                  "Administrador"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "texto",
+                "textos": [
+                  "Zona central: «Elige una opción del menú para empezar.» o la pantalla de la opción elegida"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "nota",
+                "textos": [
+                  "mlt-mensajes"
+                ]
+              }
+            ]
+          ]
+        ],
+        "ui": [
+          {
+            "id": "RUI-08",
+            "texto": "Arriba a la derecha sale el nombre del trabajador conectado; sin nadie conectado, cualquier pantalla del panel lleva a «Entrar al panel»"
+          },
+          {
+            "id": "RUI-03",
+            "texto": "En el menú lateral solo están activas «Trabajadores» y «Salir»; las demás se ven en gris y no hacen nada"
+          },
+          {
+            "id": "RUI-04",
+            "texto": "P-03 es el marco del panel: la cabecera y el menú lateral se quedan fijos y la pantalla de la opción elegida (P-04) se abre en la zona central, en lugar de la bienvenida; el menú marca la opción en la que se está"
+          }
+        ]
+      },
+      {
+        "id": "P-04",
+        "nombre": "Listado de trabajadores",
+        "datos": [
+          "Trabajador"
+        ],
+        "acciones": [
+          {
+            "entidad": "Trabajador",
+            "nombre": "Leer",
+            "cuando": "al cargar"
+          }
+        ],
+        "affordances": [
+          {
+            "nombre": "Nuevo trabajador",
+            "destino": "P-05"
+          },
+          {
+            "nombre": "Pulsar un trabajador",
+            "destino": "P-05"
+          }
+        ],
+        "filas": [
+          [
+            [
+              {
+                "tipo": "titulo",
+                "textos": [
+                  "Trabajadores"
+                ]
+              },
+              {
+                "tipo": "boton",
+                "textos": [
+                  "Nuevo trabajador"
+                ],
+                "destino": "P-05"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "tabla",
+                "textos": [
+                  "Nombre",
+                  "Apellidos",
+                  "DNI",
+                  "Email",
+                  "Fecha de alta"
+                ],
+                "alto": 4,
+                "destino": "P-05"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "nota",
+                "textos": [
+                  "mlt-mensajes"
+                ]
+              }
+            ]
+          ]
+        ],
+        "ui": [
+          {
+            "id": "RUI-05",
+            "texto": "El listado se ordena por apellidos y, con los mismos apellidos, por nombre. No tiene buscador ni paginación"
+          }
+        ]
+      },
+      {
+        "id": "P-05",
+        "nombre": "Detalle del trabajador",
+        "dialogo": "Detalle del trabajador",
+        "datos": [
+          "Trabajador"
+        ],
+        "acciones": [
+          {
+            "entidad": "Trabajador",
+            "nombre": "Leer",
+            "cuando": "al cargar en modo edit"
+          },
+          {
+            "entidad": "Trabajador",
+            "nombre": "Crear",
+            "cuando": "al pulsar «Guardar» en modo new"
+          },
+          {
+            "entidad": "Trabajador",
+            "nombre": "Modificar",
+            "cuando": "al pulsar «Guardar» en modo edit"
+          }
+        ],
+        "affordances": [
+          {
+            "nombre": "Modo new o edit",
+            "detalle": "texto libre"
+          },
+          {
+            "nombre": "Fecha de alta",
+            "detalle": "solo lectura, solo en modo edit"
+          },
+          {
+            "nombre": "Nombre",
+            "campo": true
+          },
+          {
+            "nombre": "Apellidos",
+            "campo": true
+          },
+          {
+            "nombre": "DNI",
+            "campo": true
+          },
+          {
+            "nombre": "Email",
+            "campo": true
+          },
+          {
+            "nombre": "Contraseña",
+            "campo": true
+          },
+          {
+            "nombre": "Cancelar",
+            "destino": "P-04"
+          },
+          {
+            "nombre": "Guardar",
+            "detalle": "en los dos modos guarda y cierra el diálogo",
+            "destino": "P-04"
+          },
+          {
+            "nombre": "Dar de baja",
+            "destino": "P-06"
+          }
+        ],
+        "filas": [
+          [
+            [
+              {
+                "tipo": "titulo",
+                "textos": [
+                  "Nuevo trabajador",
+                  "Editar trabajador"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "dato",
+                "textos": [
+                  "Fecha de alta",
+                  "15/09/2026"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "campo",
+                "textos": [
+                  "Nombre"
+                ]
+              }
+            ],
+            [
+              {
+                "tipo": "campo",
+                "textos": [
+                  "Apellidos"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "campo",
+                "textos": [
+                  "DNI"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "campo",
+                "textos": [
+                  "Email"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "campo",
+                "textos": [
+                  "Contraseña"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "nota",
+                "textos": [
+                  "Déjala vacía para no cambiarla"
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "boton",
+                "textos": [
+                  "Cancelar"
+                ],
+                "destino": "P-04"
+              },
+              {
+                "tipo": "boton",
+                "textos": [
+                  "Guardar"
+                ]
+              },
+              {
+                "tipo": "boton",
+                "textos": [
+                  "Dar de baja"
+                ],
+                "destino": "P-06"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "nota",
+                "textos": [
+                  "mlt-mensajes"
+                ]
+              }
+            ]
+          ]
+        ],
+        "ui": [
+          {
+            "id": "RUI-11",
+            "texto": "La fecha de alta y la nota de la contraseña solo salen en modo edit"
+          },
+          {
+            "id": "RUI-12",
+            "texto": "El campo «Contraseña» sale siempre vacío, también en modo edit (RES-08)"
+          }
+        ]
+      },
+      {
+        "id": "P-06",
+        "nombre": "Dar de baja al trabajador",
+        "dialogo": "¿Dar de baja a Carmen Soler?",
+        "datos": [
+          "Trabajador"
+        ],
+        "acciones": [
+          {
+            "entidad": "Trabajador",
+            "nombre": "Borrar",
+            "cuando": "al pulsar «Aceptar»"
+          }
+        ],
+        "affordances": [
+          {
+            "nombre": "Aceptar",
+            "destino": "P-04"
+          },
+          {
+            "nombre": "Cancelar",
+            "destino": "P-05"
+          }
+        ],
+        "filas": [
+          [
+            [
+              {
+                "tipo": "texto",
+                "textos": [
+                  "Se borrará el trabajador. Esto no se puede deshacer."
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "tipo": "boton",
+                "textos": [
+                  "Cancelar"
+                ],
+                "destino": "P-05"
+              },
+              {
+                "tipo": "boton",
+                "textos": [
+                  "Aceptar"
+                ],
+                "destino": "P-04"
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "textoDiagramas": "P-03 es el marco del panel: P-04 se abre en su zona central, con la cabecera y el menú lateral de P-03 siempre a la vista (RUI-04). P-05 es un diálogo sobre P-04 (R-11), y P-06, el de confirmar la baja, otro sobre P-05 (R-15).",
+    "diagramas": [
+      {
+        "nombre": "Acceso",
+        "pantallas": [
+          "P-01",
+          "P-02",
+          "P-03"
+        ]
+      },
+      {
+        "nombre": "Trabajadores",
+        "pantallas": [
+          "P-03",
+          "P-04",
+          "P-05",
+          "P-06"
+        ]
+      }
+    ]
+  },
+  "supuestos": [],
+  "preguntas": [],
+  "vista": {
+    "revisado": {
+      "RES-01": {
+        "huella": "4bc99553",
+        "fecha": "2026-12-21"
+      },
+      "RES-02": {
+        "huella": "cf204af3",
+        "fecha": "2026-12-21"
+      },
+      "RES-03": {
+        "huella": "2b58ca2c",
+        "fecha": "2026-12-21"
+      },
+      "RES-04": {
+        "huella": "891a2790",
+        "fecha": "2026-12-21"
+      },
+      "CC-01": {
+        "huella": "ef7cb773",
+        "fecha": "2026-12-21"
+      },
+      "CC-02": {
+        "huella": "a7604981",
+        "fecha": "2026-12-21"
+      },
+      "VAL-01": {
+        "huella": "7b6df6e6",
+        "fecha": "2026-12-21"
+      },
+      "VAL-13": {
+        "huella": "b586f0e6",
+        "fecha": "2026-12-21"
+      },
+      "VAL-14": {
+        "huella": "c9f40d06",
+        "fecha": "2026-12-21"
+      },
+      "VAL-15": {
+        "huella": "0113936e",
+        "fecha": "2026-12-21"
+      },
+      "VAL-16": {
+        "huella": "d34ead80",
+        "fecha": "2026-12-21"
+      },
+      "VAL-02": {
+        "huella": "c5bf112c",
+        "fecha": "2026-12-21"
+      },
+      "VAL-03": {
+        "huella": "b8256b61",
+        "fecha": "2026-12-21"
+      },
+      "VAL-04": {
+        "huella": "f1bd3d6e",
+        "fecha": "2026-12-21"
+      },
+      "VAL-05": {
+        "huella": "514f2dd9",
+        "fecha": "2026-12-21"
+      },
+      "VAL-06": {
+        "huella": "b1e6059f",
+        "fecha": "2026-12-21"
+      },
+      "RN-01": {
+        "huella": "772caa76",
+        "fecha": "2026-12-21"
+      },
+      "accion:Trabajador.Leer": {
+        "huella": "7c9cd4c4",
+        "fecha": "2026-12-21"
+      },
+      "accion:Trabajador.Crear": {
+        "huella": "0a953c22",
+        "fecha": "2026-12-21"
+      },
+      "VAL-07": {
+        "huella": "bec91cbc",
+        "fecha": "2026-12-21"
+      },
+      "VAL-17": {
+        "huella": "ff533fda",
+        "fecha": "2026-12-21"
+      },
+      "VAL-18": {
+        "huella": "2bf1953a",
+        "fecha": "2026-12-21"
+      },
+      "VAL-19": {
+        "huella": "cfef3447",
+        "fecha": "2026-12-21"
+      },
+      "VAL-08": {
+        "huella": "2af6d9fe",
+        "fecha": "2026-12-21"
+      },
+      "VAL-09": {
+        "huella": "095da2f2",
+        "fecha": "2026-12-21"
+      },
+      "VAL-10": {
+        "huella": "240792c6",
+        "fecha": "2026-12-21"
+      },
+      "VAL-11": {
+        "huella": "9849d9de",
+        "fecha": "2026-12-21"
+      },
+      "RN-02": {
+        "huella": "23d1d4a4",
+        "fecha": "2026-12-21"
+      },
+      "RN-03": {
+        "huella": "ead1f8a5",
+        "fecha": "2026-12-21"
+      },
+      "accion:Trabajador.Modificar": {
+        "huella": "f31a9e60",
+        "fecha": "2026-12-21"
+      },
+      "accion:Trabajador.Borrar": {
+        "huella": "8a21658f",
+        "fecha": "2026-12-21"
+      },
+      "VAL-12": {
+        "huella": "e998072f",
+        "fecha": "2026-12-21"
+      },
+      "RN-04": {
+        "huella": "123a6e71",
+        "fecha": "2026-12-21"
+      },
+      "RES-05": {
+        "huella": "71056640",
+        "fecha": "2026-12-21"
+      },
+      "RES-07": {
+        "huella": "65e04d61",
+        "fecha": "2026-12-21"
+      },
+      "RES-06": {
+        "huella": "f7e96b03",
+        "fecha": "2026-12-21"
+      },
+      "VAL-21": {
+        "huella": "c930e3f9",
+        "fecha": "2026-12-21"
+      },
+      "VAL-22": {
+        "huella": "9e4becce",
+        "fecha": "2026-12-21"
+      },
+      "VAL-23": {
+        "huella": "6a272311",
+        "fecha": "2026-12-21"
+      },
+      "VAL-24": {
+        "huella": "0ad5ece0",
+        "fecha": "2026-12-21"
+      },
+      "RN-05": {
+        "huella": "f138aab5",
+        "fecha": "2026-12-21"
+      },
+      "RN-07": {
+        "huella": "fb188b36",
+        "fecha": "2026-12-21"
+      },
+      "RN-08": {
+        "huella": "0a747e81",
+        "fecha": "2026-12-21"
+      },
+      "RN-09": {
+        "huella": "ce9fb762",
+        "fecha": "2026-12-21"
+      },
+      "RN-06": {
+        "huella": "071a401d",
+        "fecha": "2026-12-21"
+      },
+      "accion:Sesion.Borrar": {
+        "huella": "442bb93c",
+        "fecha": "2026-12-21"
+      },
+      "accion:Sesion.Modificar": {
+        "huella": "caff18b0",
+        "fecha": "2026-12-21"
+      },
+      "accion:Sesion.Crear": {
+        "huella": "37ffb8b1",
+        "fecha": "2026-12-21"
+      },
+      "entidad:Sesion": {
+        "huella": "9057c73e",
+        "fecha": "2026-12-21"
+      },
+      "accion:Sesion.Leer": {
+        "huella": "0e22aec0",
+        "fecha": "2026-12-21"
+      },
+      "diagrama:entidades": {
+        "huella": "0bd26c35",
+        "fecha": "2026-12-21"
+      },
+      "VAL-20": {
+        "huella": "0a674f0c",
+        "fecha": "2026-12-21"
+      },
+      "entidad:Trabajador": {
+        "huella": "718b7bb8",
+        "fecha": "2026-12-21"
+      },
+      "RUI-08": {
+        "huella": "06bf1cc1",
+        "fecha": "2026-12-21"
+      },
+      "RUI-03": {
+        "huella": "179f2e09",
+        "fecha": "2026-12-21"
+      },
+      "RUI-04": {
+        "huella": "a6cf8d93",
+        "fecha": "2026-12-21"
+      },
+      "P-03": {
+        "huella": "f471b2cb",
+        "fecha": "2026-12-21"
+      },
+      "RUI-14": {
+        "huella": "4564a4be",
+        "fecha": "2026-12-21"
+      },
+      "P-04": {
+        "huella": "8364af03",
+        "fecha": "2026-12-21"
+      },
+      "RUI-09": {
+        "huella": "02b3cbc8",
+        "fecha": "2026-12-21"
+      },
+      "RUI-10": {
+        "huella": "c574c5c2",
+        "fecha": "2026-12-21"
+      },
+      "RUI-13": {
+        "huella": "0c7f809f",
+        "fecha": "2026-12-21"
+      },
+      "RUI-11": {
+        "huella": "56355307",
+        "fecha": "2026-12-21"
+      },
+      "RUI-12": {
+        "huella": "956d30a6",
+        "fecha": "2026-12-21"
+      },
+      "R-09": {
+        "huella": "07d6489c",
+        "fecha": "2026-12-21"
+      },
+      "P-05": {
+        "huella": "63eefa5f",
+        "fecha": "2026-12-21"
+      },
+      "RUI-01": {
+        "huella": "e51d8e63",
+        "fecha": "2026-12-21"
+      },
+      "P-01": {
+        "huella": "85279a83",
+        "fecha": "2026-12-21"
+      },
+      "RUI-02": {
+        "huella": "7ca8b4e4",
+        "fecha": "2026-12-21"
+      },
+      "P-06": {
+        "huella": "6c0d96d2",
+        "fecha": "2026-12-21"
+      },
+      "P-02": {
+        "huella": "2a079151",
+        "fecha": "2026-12-21"
+      },
+      "flujo:CU-01": {
+        "huella": "f2c8f25c",
+        "fecha": "2026-12-21"
+      },
+      "CU-01": {
+        "huella": "014e12d3",
+        "fecha": "2026-12-21"
+      },
+      "CU-02": {
+        "huella": "346157fa",
+        "fecha": "2026-12-21"
+      },
+      "flujo:CU-02": {
+        "huella": "a84bae50",
+        "fecha": "2026-12-21"
+      },
+      "CU-03": {
+        "huella": "0552c86a",
+        "fecha": "2026-12-21"
+      },
+      "flujo:CU-03": {
+        "huella": "4da2da01",
+        "fecha": "2026-12-21"
+      },
+      "CU-04": {
+        "huella": "5736a5a6",
+        "fecha": "2026-12-21"
+      },
+      "flujo:CU-04": {
+        "huella": "07998a1f",
+        "fecha": "2026-12-21"
+      },
+      "CU-05": {
+        "huella": "e1dbae39",
+        "fecha": "2026-12-21"
+      },
+      "ESC-18": {
+        "huella": "0fbfb510",
+        "fecha": "2026-12-21"
+      },
+      "ESC-19": {
+        "huella": "9a785798",
+        "fecha": "2026-12-21"
+      },
+      "ESC-20": {
+        "huella": "4af601df",
+        "fecha": "2026-12-21"
+      },
+      "CU-06": {
+        "huella": "067edc70",
+        "fecha": "2026-12-21"
+      },
+      "ESC-21": {
+        "huella": "b774c121",
+        "fecha": "2026-12-21"
+      },
+      "flujo:CU-06": {
+        "huella": "1caefba3",
+        "fecha": "2026-12-21"
+      },
+      "ESC-01": {
+        "huella": "afe1c58e",
+        "fecha": "2026-12-21"
+      },
+      "ESC-02": {
+        "huella": "8e2eb28d",
+        "fecha": "2026-12-21"
+      },
+      "ESC-26": {
+        "huella": "c17e77ad",
+        "fecha": "2026-12-21"
+      },
+      "ESC-27": {
+        "huella": "06f8c3dc",
+        "fecha": "2026-12-21"
+      },
+      "ESC-03": {
+        "huella": "d29137cd",
+        "fecha": "2026-12-21"
+      },
+      "ESC-04": {
+        "huella": "0d8fc682",
+        "fecha": "2026-12-21"
+      },
+      "ESC-05": {
+        "huella": "d78fd432",
+        "fecha": "2026-12-21"
+      },
+      "ESC-07": {
+        "huella": "27993ff3",
+        "fecha": "2026-12-21"
+      },
+      "ESC-08": {
+        "huella": "474cf067",
+        "fecha": "2026-12-21"
+      },
+      "ESC-09": {
+        "huella": "6ea11b02",
+        "fecha": "2026-12-21"
+      },
+      "ESC-10": {
+        "huella": "d1879c76",
+        "fecha": "2026-12-21"
+      },
+      "ESC-11": {
+        "huella": "e14b50f7",
+        "fecha": "2026-12-21"
+      },
+      "ESC-22": {
+        "huella": "af647104",
+        "fecha": "2026-12-21"
+      },
+      "ESC-23": {
+        "huella": "30735571",
+        "fecha": "2026-12-21"
+      },
+      "ESC-12": {
+        "huella": "7cf6a0d0",
+        "fecha": "2026-12-21"
+      },
+      "flujo:CU-05": {
+        "huella": "3764b24b",
+        "fecha": "2026-12-21"
+      },
+      "ESC-13": {
+        "huella": "6120f9c5",
+        "fecha": "2026-12-21"
+      },
+      "ESC-14": {
+        "huella": "9bec8de7",
+        "fecha": "2026-12-21"
+      },
+      "ESC-15": {
+        "huella": "cd5cc1f2",
+        "fecha": "2026-12-21"
+      },
+      "ESC-16": {
+        "huella": "6c941951",
+        "fecha": "2026-12-21"
+      },
+      "ESC-17": {
+        "huella": "a3f834f0",
+        "fecha": "2026-12-21"
+      },
+      "ESC-24": {
+        "huella": "2694e92d",
+        "fecha": "2026-12-21"
+      },
+      "ESC-25": {
+        "huella": "25b5c415",
+        "fecha": "2026-12-21"
+      },
+      "ESC-06": {
+        "huella": "ca0737e7",
+        "fecha": "2026-12-21"
+      },
+      "seccion:Resumen": {
+        "huella": "c21e27f1",
+        "fecha": "2026-12-21"
+      },
+      "seccion:Problema": {
+        "huella": "140645a9",
+        "fecha": "2026-12-21"
+      },
+      "actor:Trabajador": {
+        "huella": "12192b97",
+        "fecha": "2026-12-21"
+      },
+      "diagrama:pantallas/Acceso": {
+        "huella": "9f42064d",
+        "fecha": "2026-12-21"
+      },
+      "diagrama:pantallas/Trabajadores": {
+        "huella": "40a8702b",
+        "fecha": "2026-12-21"
+      },
+      "RUI-05": {
+        "huella": "85ea89b5",
+        "fecha": "2026-12-21"
+      },
+      "RES-08": {
+        "huella": "ab200923",
+        "fecha": "2026-12-21"
+      },
+      "R-01": {
+        "huella": "fb312282",
+        "fecha": "2026-12-21"
+      },
+      "R-02": {
+        "huella": "7ba17c20",
+        "fecha": "2026-12-21"
+      },
+      "R-03": {
+        "huella": "5166bc77",
+        "fecha": "2026-12-21"
+      },
+      "R-04": {
+        "huella": "bc92f03c",
+        "fecha": "2026-12-21"
+      },
+      "R-05": {
+        "huella": "a535e4bd",
+        "fecha": "2026-12-21"
+      },
+      "R-06": {
+        "huella": "2426f88d",
+        "fecha": "2026-12-21"
+      },
+      "R-07": {
+        "huella": "78fe5f41",
+        "fecha": "2026-12-21"
+      },
+      "R-08": {
+        "huella": "1b83e06c",
+        "fecha": "2026-12-21"
+      },
+      "R-11": {
+        "huella": "72488fc1",
+        "fecha": "2026-12-21"
+      },
+      "R-12": {
+        "huella": "08d2e8ee",
+        "fecha": "2026-12-21"
+      },
+      "R-13": {
+        "huella": "d9bfd330",
+        "fecha": "2026-12-21"
+      },
+      "R-14": {
+        "huella": "cb820e0d",
+        "fecha": "2026-12-21"
+      },
+      "R-15": {
+        "huella": "cf68bafa",
+        "fecha": "2026-12-21"
+      },
+      "R-10": {
+        "huella": "26fab6c7",
+        "fecha": "2026-12-21"
+      }
+    },
+    "posiciones": {
+      "diagramas-pantallas/Acceso": {
+        "P-01": {
+          "x": 122,
+          "y": 39
+        },
+        "P-02": {
+          "x": 168,
+          "y": 260
+        },
+        "P-03": {
+          "x": 115,
+          "y": 529
+        }
+      },
+      "diagramas-pantallas/Trabajadores": {
+        "P-03": {
+          "x": 129,
+          "y": 6
+        },
+        "P-04": {
+          "x": 128,
+          "y": 268
+        },
+        "P-05": {
+          "x": 110,
+          "y": 667
+        },
+        "P-06": {
+          "x": 503,
+          "y": 783
+        }
+      }
+    },
+    "pendiente": {
+      "S-09": {
+        "huella": "52dc86dd",
+        "decision": "confirmado"
+      },
+      "S-03": {
+        "huella": "1dad0888",
+        "decision": "confirmado"
+      },
+      "S-04": {
+        "huella": "438c3847",
+        "decision": "corregido",
+        "texto": "el listado el por epellidos"
+      },
+      "S-05": {
+        "huella": "fe22c3e4",
+        "decision": "confirmado"
+      },
+      "S-06": {
+        "huella": "a63798c9",
+        "decision": "confirmado"
+      },
+      "S-07": {
+        "huella": "4b355d39",
+        "decision": "confirmado"
+      },
+      "S-08": {
+        "huella": "620f760e",
+        "decision": "confirmado"
+      },
+      "S-10": {
+        "huella": "0cf100d1",
+        "decision": "confirmado"
+      },
+      "S-11": {
+        "huella": "3caf9fce",
+        "decision": "confirmado"
+      },
+      "Q-01": {
+        "huella": "cbf4ab25",
+        "decision": "respondido",
+        "texto": "Si, confirmado"
+      }
+    }
+  }
+}
