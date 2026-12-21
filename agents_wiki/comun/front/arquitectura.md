@@ -1,5 +1,5 @@
 ---
-description: "Arquitectura de Angular de todas las aplicaciones: carpetas (también la de los tests e2e, front/e2e/), nombres, tipos de util, cómo se leen las respuestas de la API, cómo se muestran sus mensajes en la página con mlt-mensajes y se validan los formularios con Signal Forms, core/auth con la sesión en una cookie HttpOnly (guards, interceptor, GET /api/Sesion con 200 y data null sin sesión), marcos y login de common/, componentes de una entidad en features (tabla, formulario y ficha, y cómo se nombran sus variantes), rutas, uso de Angular Material, quién importa de quién y cómo se crea el proyecto con ng new"
+description: "Arquitectura de Angular de todas las aplicaciones: carpetas, nombres, tipos de util, cómo se leen las respuestas de la API, cómo se muestran sus mensajes en la página con mlt-mensajes y se validan los formularios con Signal Forms, core/auth con la sesión en una cookie HttpOnly (guards, interceptor, GET /api/Sesion con 200 y data null sin sesión), marcos y login de common/, componentes de una entidad en features (tabla, formulario y ficha, y cómo se nombran sus variantes), rutas, uso de Angular Material, quién importa de quién y cómo se crea el proyecto con ng new"
 ---
 
 # Arquitectura del front
@@ -36,26 +36,7 @@ front/src/
 
 Los ficheros y las carpetas van en kebab-case. Cada componente, en su carpeta, con su `.ts`, su `.html` (o la plantilla en línea, `template`, si es de una o dos líneas), su `.spec.ts` y, si lo necesita, `.scss` (o `styles` en línea si son pocas reglas). Los componentes de `shared/ui/` que solo pintan sus entradas, sin lógica (`mlt-titulo`, `mlt-texto`, `mlt-cargando`, `mlt-campo-lectura`, `mlt-pagina`), no llevan `.spec.ts`.
 
-### Tests e2e
-
-Los tests e2e (de Playwright) **no van en `src/`**: van en `front/e2e/`, al lado de `src/`, con el `playwright.config.ts` en `front/`.
-
-```
-front/
-├─ playwright.config.ts          el config de Playwright
-├─ src/                          la app y sus tests unitarios (Vitest)
-└─ e2e/
-   ├─ seed.spec.ts               común a todos los tests
-   ├─ fixtures.ts                común: el fixture de errores
-   └─ <escenarios>/              una subcarpeta por fichero de escenarios
-      ├─ test-NNN-<slug>.guion.md
-      └─ test-NNN-<slug>.spec.ts
-```
-
-- **Fuera de `src/`**, porque los `.spec.ts` de `src/` son los tests unitarios de Vitest (`ng test`) y los de Playwright no se pueden mezclar con ellos: `ng test` intentaría ejecutarlos.
-- **Una subcarpeta por fichero de escenarios**, con un nombre que dé sentido a todos los tests que lleva: los tests nunca van sueltos en `e2e/`. Ahí solo están `seed.spec.ts` y `fixtures.ts`.
-- **`test-NNN-<slug>`**, con `NNN` el número del escenario a tres cifras (`ESC-07` → `test-007-<slug>`). El `.guion.md` y su `.spec.ts` van juntos, con el mismo nombre.
-- Cómo se hacen (escenario, guion y test) lo dice el skill `k-test-e2e`; se pasan con `just test-online-slow`.
+Los tests e2e (de Playwright) no van en `src/` sino en `front/e2e/`: ver [tests e2e](../e2e.md).
 
 ## Crear el proyecto
 
