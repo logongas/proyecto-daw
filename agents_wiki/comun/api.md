@@ -68,13 +68,15 @@ Un error es una respuesta con el envoltorio de [Respuestas](#respuestas), `data`
 | Estado | Cuándo | Quién lo responde |
 |--------|--------|-------------------|
 | `400` | La petición está mal formada: falta un campo o su formato no es correcto | `InvalidRequestException`, que el negocio nunca lanza, los fallos de Bean Validation (`@Valid`) y Spring, si no puede leer el cuerpo o un parámetro tiene un tipo incorrecto (`FORMATO_INVALIDO`) |
-| `401` | En una ruta que no es pública, no hay JWT o `X-API-Key`, o no es válido. Solo en ese caso: entrar con credenciales incorrectas es un `422` | Los filtros de JWT y `X-API-Key`, con el mensaje global `NO_AUTENTICADO` |
-| `403` | Quien llama no tiene permiso para esa ruta | Los filtros de JWT y `X-API-Key`, con el mensaje global `SIN_PERMISO` |
+| `401` | En una ruta que no es pública, no hay JWT o `X-API-Key`, o no es válido. Solo en ese caso: entrar con credenciales incorrectas es un `422` y preguntar quién está conectado sin estarlo es un `200` ([Preguntar quién está conectado](#preguntar-quién-está-conectado)) | Los filtros de JWT y `X-API-Key`, con el mensaje global `NO_AUTENTICADO` |
+| `403` | Quien llama no tiene permiso para esa ruta | Los filtros de JWT y `X-API-Key`, con el mensaje global `SIN_PERMISO`. Ninguna aplicación lo responde todavía |
 | `404` | No existe lo que se pide | `NotFoundException` |
-| `422` | La operación incumple una regla de negocio, también si choca con el estado actual de los datos (un duplicado, un estado que no lo permite). También al entrar con un usuario o una contraseña incorrectos | `BusinessRuleException`; al entrar, con el mensaje global `CREDENCIALES_INCORRECTAS` |
+| `422` | La operación incumple una regla de negocio, también si choca con el estado actual de los datos (un duplicado, un estado que no lo permite). También al entrar con un usuario o una contraseña incorrectos | `BusinessRuleException`; al entrar, con los mensajes que fije la especificación de la aplicación: uno por campo (`email`, `contrasena`) o uno global |
 | `500` | Un fallo inesperado | Cualquier otra excepción que no sea de Spring, con el mensaje global `ERROR_INTERNO` y su traza en `stacktrace` |
 
-El resto de excepciones de Spring (un método HTTP no permitido, un tipo de contenido no admitido...) se responden con su propio estado y un mensaje global.
+El resto de excepciones de Spring (un método HTTP no permitido, un tipo de contenido no admitido, una ruta que no existe...) se responden con su propio estado y un mensaje global.
+
+En un error de regla de negocio pueden ir **varios mensajes a la vez**, uno por campo, cuando las reglas son independientes entre sí (un email y un DNI que ya existen), para que el formulario los muestre juntos.
 
 Petición mal formada (`400`):
 
@@ -121,11 +123,15 @@ Fallo inesperado (`500`). Sigue el mismo envoltorio que el resto de respuestas, 
       "severity": "ERROR",
       "code": "ERROR_INTERNO",
       "message": "Ha ocurrido un error inesperado",
-      "stacktrace": "java.lang.NullPointerException: ...\n\tat es.fpmislata.tienda.producto.internal.domain.service.ProductoService.guardar(ProductoService.java:42)\n\t..."
+      "stacktrace": "java.lang.NullPointerException: ...\n\tat com.fpmislata.tienda.producto.internal.domain.service.ProductoService.guardar(ProductoService.java:42)\n\t..."
     }
   ]
 }
 ```
+
+## Preguntar quién está conectado
+
+Una consulta que el cliente hace en condiciones normales **sin estar autenticado** no responde `401`: el `GET` de la sesión (`GET /api/Sesion`), que el front hace al abrir el login para saber si ya hay sesión, responde `200` con `data: null` si no la hay, y la sesión en `data` si la hay. Es una ruta pública solo para ese verbo; el resto de la API sigue con `401` ([Errores](#errores)). La razón es que el navegador pinta en rojo en la consola cualquier `4xx`, aunque el front lo trate, y eso ensucia (y hace fallar) los recorridos y los tests e2e (ADR-06 de [las decisiones](ADR.md)). Entrar con credenciales incorrectas es un `422` con sus mensajes ([Errores](#errores)).
 
 ## La lista `messages`
 
@@ -144,4 +150,4 @@ El back no escribe los campos opcionales que no tienen valor, y el front trata i
 
 Una respuesta correcta puede llevar `WARNING` e `INFO`, pero no `ERROR`, porque un `ERROR` impide la operación.
 
-En un `400` por Bean Validation hay un mensaje por cada campo que falla, con un `code` fijo según la anotación, como cuenta [la arquitectura del back](back/arquitectura.md#validación-y-errores).
+En un `400` por Bean Validation hay un mensaje por cada campo que falla, con un `code` fijo según la anotación y con el `message` de la propia anotación (`@NotBlank(message = "...")`), como cuenta [la arquitectura del back](back/arquitectura.md#validación-y-errores). Cada campo da un único mensaje.

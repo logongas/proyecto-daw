@@ -1,5 +1,5 @@
 ---
-description: "Decisiones del back que valen para todas las aplicaciones: monolito modular, contrato HTTP en interfaces Java, salidas en persistence y transacción en el caso de uso"
+description: "Decisiones del back que valen para todas las aplicaciones: monolito modular, contrato HTTP en interfaces Java, salidas en persistence, transacción en el caso de uso, acceso a datos con JdbcClient y contraseñas y JWT sin Spring Security"
 ---
 
 # Decisiones comunes del back
@@ -31,3 +31,17 @@ description: "Decisiones del back que valen para todas las aplicaciones: monolit
 **Decisión:** `@Transactional` va en el método del caso de uso, y todo su flujo es una sola transacción. Los servicios, `<Modulo>ModuleImpl` y los `@RabbitListener` no lo llevan, como cuenta [la arquitectura](arquitectura.md#transacciones).
 **Alternativas descartadas:** la transacción en el servicio: cada servicio guarda lo suyo aunque falle después otro paso del mismo flujo. Ponerla también en el servicio, unida a la del caso de uso con la propagación por defecto: es lo mismo con una anotación más que no hace nada.
 **Consecuencias:** `domain` no importa `@Transactional` y `usecase` sí. Una excepción en cualquier paso deshace todo el flujo, venga la llamada de un controller o de un mensaje.
+
+## ADR-05 · El acceso a datos es SQL explícito con JdbcClient, sin JPA
+
+**Contexto:** los requisitos piden MariaDB con Flyway pero no dicen cómo se accede a los datos. Un CRUD pequeño no necesita un ORM, y JPA añade configuración, entidades anotadas y comportamientos que no se ven en el código (carga perezosa, caché de primer nivel, `flush`).
+**Decisión:** los DAO usan `JdbcClient` de Spring con SQL escrito a mano en `persistence.dao.impl`, y las `*Entity` son `record` sin anotaciones que se rellenan a mano desde el `ResultSet`. El esquema lo crean las migraciones de Flyway.
+**Alternativas descartadas:** Spring Data JPA con Hibernate, porque para tablas simples es más configuración y más sorpresas que una consulta explícita. Testcontainers para probar los DAO, porque es lento para `test-offline-fast`.
+**Consecuencias:** el SQL de los DAO no tiene tests unitarios: se prueba con la aplicación arrancada (el smoke test y la prueba a mano con `curl`). Un cambio de columna se hace en la migración y en el DAO, sin generar el esquema desde el código. Se aplica en [la arquitectura](arquitectura.md#clases-y-nombres).
+
+## ADR-06 · Contraseñas con BCrypt y JWT con un filtro propio, sin Spring Security
+
+**Contexto:** el back guarda contraseñas y comprueba JWT en cada petición. Spring Security hace las dos cosas, pero con su cadena de filtros, su configuración y sus propios formatos de error.
+**Decisión:** se usa solo `spring-security-crypto` (`BCryptPasswordEncoder`, envuelto en `shared.util.ContrasenaUtil`) para el hash de las contraseñas, `jjwt` para firmar y leer los JWT, y un filtro propio en `shared.filter` que deja la `SesionActual` en la petición y responde con el envoltorio de la API cuando no hay sesión.
+**Alternativas descartadas:** Spring Security completo (`SecurityFilterChain`, `UserDetailsService`, `JwtDecoder`): para un filtro de JWT y un hash de contraseña es más complejo que el filtro propio, y sus errores no usan el envoltorio `{ data, messages }` sin trabajo extra.
+**Consecuencias:** las autorizaciones (quién puede hacer qué) se comprueban en el filtro y en los casos de uso, no con anotaciones de Spring Security. Las rutas públicas las decide `shouldNotFilter` del filtro. Se aplica en [Autenticación y sesión](arquitectura.md#autenticación-y-sesión).
