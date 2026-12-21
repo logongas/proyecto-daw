@@ -1,1 +1,7 @@
 .idea/
+target/
+node_modules/
+.run/
+.env
+.angular/
+dist/
