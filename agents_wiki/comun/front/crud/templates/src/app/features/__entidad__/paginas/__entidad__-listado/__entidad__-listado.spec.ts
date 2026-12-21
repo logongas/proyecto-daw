@@ -38,6 +38,24 @@ describe('__Entidad__Listado', () => {
     http.verify();
   });
 
+  // Las columnas las prueba __entidad__-tabla.spec.ts; aquí, que la tabla recibe las filas del recurso.
+  it('enseña en la tabla lo que devuelve la API', () => {
+    const filas = (fixture.nativeElement as HTMLElement).querySelectorAll('tbody tr');
+
+    expect(filas.length).toBe(1);
+    // CAMPOS: el valor de una columna de la fila
+    expect(filas[0].textContent).toContain('Mesa');
+  });
+
+  it('pulsar una fila de la tabla abre el detalle con su id', () => {
+    detalle.open.mockResolvedValue(false);
+
+    const fila = fixture.nativeElement.querySelector('tbody tr') as HTMLElement;
+    fila.click();
+
+    expect(detalle.open).toHaveBeenCalledWith(7);
+  });
+
   it('«__nueva_entidad__» abre el detalle sin id', () => {
     detalle.open.mockResolvedValue(false);
 
@@ -45,14 +63,6 @@ describe('__Entidad__Listado', () => {
     nuevo.click();
 
     expect(detalle.open).toHaveBeenCalledWith(undefined);
-  });
-
-  it('pulsar una fila abre el detalle con su id', async () => {
-    detalle.open.mockResolvedValue(false);
-
-    await componente.abrir(mesa);
-
-    expect(detalle.open).toHaveBeenCalledWith(7);
   });
 
   it('recarga el listado si el detalle devuelve true', async () => {

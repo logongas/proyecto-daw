@@ -99,7 +99,7 @@ describe('ConfirmacionService', () => {
     expect(await servicio.open({ titulo: 'Título' }, 'Texto')).toBe(false);
   });
 
-  it('devuelve false si se cierra sin elegir (×, Escape o pulsar fuera)', async () => {
+  it('devuelve false si se cierra sin elegir (× o Escape)', async () => {
     dialog.open.mockReturnValue({ afterClosed: () => of(undefined) });
 
     expect(await servicio.open({ titulo: 'Título' }, 'Texto')).toBe(false);

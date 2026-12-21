@@ -21,6 +21,7 @@ export class ProductoDetalleService {
     };
     const ref = this.dialog.open<ProductoDetalle, DatosProductoDetalle, boolean>(ProductoDetalle, {
       data: datos,
+      width: '32rem',
       maxWidth: '90vw',
     });
     return (await firstValueFrom(ref.afterClosed())) ?? false;

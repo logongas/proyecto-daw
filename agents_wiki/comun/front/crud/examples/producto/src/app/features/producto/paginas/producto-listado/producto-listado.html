@@ -3,9 +3,6 @@
   <button boton (click)="abrir()">Nuevo producto</button>
 
   <mlt-recurso [recurso]="recursoListado">
-    <mlt-tabla pulsable (filaPulsada)="abrir($event)">
-      <mlt-columna campo="nombre" titulo="Nombre" destacada />
-      <mlt-columna campo="descripcion" titulo="Descripción" />
-    </mlt-tabla>
+    <mlt-producto-tabla pulsable (filaPulsada)="abrir($event)" />
   </mlt-recurso>
 </mlt-pagina>

@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+
+.mensajes {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 3rem 0.75rem 1rem;
+  border-radius: 8px;
+  background-color: var(--mat-sys-surface-container);
+  color: var(--mat-sys-on-surface);
+
+  &__cerrar,
+  &__traza-boton {
+    display: inline-flex;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  &__cerrar {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  &__seccion {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+
+    &--error .mensajes__icono {
+      color: var(--mat-sys-error);
+    }
+
+    &--warning .mensajes__icono {
+      color: var(--mat-sys-tertiary);
+    }
+
+    &--info .mensajes__icono {
+      color: var(--mat-sys-primary);
+    }
+  }
+
+  &__lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    flex: 1;
+  }
+
+  &__mensaje {
+    padding: 0.125rem 0;
+  }
+
+  &__traza {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: monospace;
+    font-size: 0.75rem;
+  }
+
+  // Leído por los lectores de pantalla, no se ve.
+  &__oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

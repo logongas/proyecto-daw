@@ -21,6 +21,7 @@ export class __Entidad__DetalleService {
     };
     const ref = this.dialog.open<__Entidad__Detalle, Datos__Entidad__Detalle, boolean>(__Entidad__Detalle, {
       data: datos,
+      width: '32rem',
       maxWidth: '90vw',
     });
     return (await firstValueFrom(ref.afterClosed())) ?? false;

@@ -1,0 +1,5 @@
+@if (modo() === 'edit') {
+  <mlt-campo-lectura etiqueta="Fecha de alta" [valor]="valor().fechaAlta" />
+}
+<mlt-campo-edicion etiqueta="Nombre" [formField]="formulario().nombre" />
+<mlt-campo-edicion etiqueta="Descripción" [formField]="formulario().descripcion" />

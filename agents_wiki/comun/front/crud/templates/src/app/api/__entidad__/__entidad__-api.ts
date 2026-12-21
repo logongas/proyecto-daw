@@ -11,13 +11,15 @@ export class __Entidad__Api {
   private readonly http = inject(HttpClient);
 
   // GET /api/__Entidad__
-  get__Entidad__s() {
+  get__EntidadesPascal__() {
     return httpResource<ApiResponse<__Entidad__[]>>(() => apiUrl('__Entidad__'));
   }
 
   // GET /api/__Entidad__/7. Sin id (modo new) no hace ninguna petición.
   get__Entidad__(id: Signal<number | undefined>) {
-    return httpResource<ApiResponse<__Entidad__>>(() => (id() === undefined ? undefined : apiUrl('__Entidad__', id())));
+    return httpResource<ApiResponse<__Entidad__>>(() =>
+      id() === undefined ? undefined : apiUrl('__Entidad__', id()),
+    );
   }
 
   // POST /api/__Entidad__

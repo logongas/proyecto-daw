@@ -1,20 +1,11 @@
 <mlt-dialogo [titulo]="datos.titulo">
   @if (modo === 'edit') {
     <mlt-recurso [recurso]="recurso">
-      <ng-container [ngTemplateOutlet]="campos" />
+      <mlt-__entidad__-formulario [formulario]="formulario" [modo]="modo" />
     </mlt-recurso>
   } @else {
-    <ng-container [ngTemplateOutlet]="campos" />
+    <mlt-__entidad__-formulario [formulario]="formulario" [modo]="modo" />
   }
-
-  <ng-template #campos>
-    <!-- CAMPOS: un campo editable por cada campo de la entidad (se repite) -->
-    <mlt-campo-edicion etiqueta="Nombre" [formField]="formulario.nombre" />
-    <!-- CAMPOS: los campos calculados, solo en edit y de solo lectura (se repite) -->
-    @if (modo === 'edit') {
-      <mlt-campo-lectura etiqueta="Fecha de alta" [valor]="__entidadCamel__().fechaAlta" />
-    }
-  </ng-template>
 
   <mlt-mensajes [mensajes]="mensajes()" />
 
@@ -22,7 +13,7 @@
     <button boton type="button" (click)="cancelar()">Cancelar</button>
     <button boton type="button" (click)="guardar()">Guardar</button>
     @if (modo === 'edit') {
-      <button boton type="button" (click)="darDeBaja()">Dar de baja</button>
+      <button boton type="button" (click)="borrar()">Borrar</button>
     }
   </div>
 </mlt-dialogo>

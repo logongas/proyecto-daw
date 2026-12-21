@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { signal } from '@angular/core';
+import { ApplicationRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -11,7 +11,12 @@ describe('ProductoApi', () => {
   let api: ProductoApi;
   let http: HttpTestingController;
 
-  const producto: Producto = { id: 7, nombre: 'Mesa', descripcion: 'De roble', fechaAlta: '2026-01-05' };
+  const producto: Producto = {
+    id: 7,
+    nombre: 'Mesa',
+    descripcion: 'Mesa de comedor',
+    fechaAlta: '2026-01-05',
+  };
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -25,26 +30,26 @@ describe('ProductoApi', () => {
     http.verify();
   });
 
-  it('getProductos pide GET /api/Producto', () => {
+  it('getProductos pide GET /api/Producto', async () => {
     const recurso = TestBed.runInInjectionContext(() => api.getProductos());
     TestBed.tick();
 
     const peticion = http.expectOne('/api/Producto');
     expect(peticion.request.method).toBe('GET');
     peticion.flush({ data: [producto], messages: [] });
-    TestBed.tick();
+    await TestBed.inject(ApplicationRef).whenStable();
 
     expect(recurso.value()?.data).toEqual([producto]);
   });
 
-  it('getProducto pide GET /api/Producto/7', () => {
+  it('getProducto pide GET /api/Producto/7', async () => {
     const recurso = TestBed.runInInjectionContext(() => api.getProducto(signal(7)));
     TestBed.tick();
 
     const peticion = http.expectOne('/api/Producto/7');
     expect(peticion.request.method).toBe('GET');
     peticion.flush({ data: producto, messages: [] });
-    TestBed.tick();
+    await TestBed.inject(ApplicationRef).whenStable();
 
     expect(recurso.value()?.data).toEqual(producto);
   });
@@ -57,7 +62,7 @@ describe('ProductoApi', () => {
   });
 
   it('crear pide POST /api/Producto con el producto en el cuerpo', () => {
-    const nuevo: Producto = { nombre: 'Mesa', descripcion: 'De roble' };
+    const nuevo: Producto = { nombre: 'Mesa', descripcion: 'Mesa de comedor' };
 
     let respuesta: unknown;
     api.crear(nuevo).subscribe((r) => (respuesta = r));

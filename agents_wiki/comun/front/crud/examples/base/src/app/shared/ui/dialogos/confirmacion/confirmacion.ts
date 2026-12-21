@@ -15,6 +15,7 @@ export interface DatosConfirmacion {
 @Component({
   imports: [Dialogo, MatDialogActions, MatDialogClose],
   templateUrl: './confirmacion.html',
+  styles: 'mat-dialog-actions { gap: 1rem; padding: 0; }',
 })
 export class Confirmacion {
   protected readonly datos = inject<DatosConfirmacion>(MAT_DIALOG_DATA);

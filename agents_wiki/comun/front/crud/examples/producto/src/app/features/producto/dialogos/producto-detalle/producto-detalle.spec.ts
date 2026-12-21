@@ -9,6 +9,7 @@ import { ProductoApi } from '../../../../api/producto/producto-api';
 import { Producto } from '../../../../api/producto/producto.model';
 import { ConfirmacionService } from '../../../../shared/ui/dialogos/confirmacion/confirmacion-service';
 import { ResultMessage } from '../../../../util/result-message';
+import { ProductoFormularioValor } from '../../componentes/producto-formulario/producto-formulario';
 import { DatosProductoDetalle, ProductoDetalle } from './producto-detalle';
 
 describe('ProductoDetalle', () => {
@@ -19,7 +20,16 @@ describe('ProductoDetalle', () => {
   let dialogRef: { close: ReturnType<typeof vi.fn> };
   let confirmacion: { open: ReturnType<typeof vi.fn> };
 
-  const mesa: Producto = { id: 7, nombre: 'Mesa', descripcion: 'De roble', fechaAlta: '2026-01-05' };
+  // Lo que devuelve la API.
+  const mesa: Producto = {
+    id: 7,
+    nombre: 'Mesa',
+    descripcion: 'Mesa de comedor',
+    fechaAlta: '2026-01-05',
+  };
+  // Lo que escribe el usuario para dar de alta.
+  const nueva: ProductoFormularioValor = { nombre: 'Mesa', descripcion: 'Mesa de comedor' };
+  const vacio: ProductoFormularioValor = { nombre: '', descripcion: '' };
 
   function configurar(datos: DatosProductoDetalle): void {
     dialogRef = { close: vi.fn() };
@@ -53,7 +63,9 @@ describe('ProductoDetalle', () => {
   }
 
   function botones(): string[] {
-    const elementos = fixture.nativeElement.querySelectorAll('button[boton]') as NodeListOf<HTMLButtonElement>;
+    const elementos = fixture.nativeElement.querySelectorAll(
+      'button[boton]',
+    ) as NodeListOf<HTMLButtonElement>;
     return Array.from(elementos).map((b) => b.textContent?.trim() ?? '');
   }
 
@@ -74,7 +86,7 @@ describe('ProductoDetalle', () => {
     });
 
     it('empieza con los campos vacíos y no hace ninguna petición', () => {
-      expect(componente.producto()).toEqual({ nombre: '', descripcion: '' });
+      expect(componente.producto()).toEqual(vacio);
       http.expectNone(() => true);
     });
 
@@ -84,44 +96,81 @@ describe('ProductoDetalle', () => {
       componente.guardar();
 
       expect(componente.mensajes()).toEqual([
-        { severity: 'ERROR', field: 'nombre', message: 'El nombre es obligatorio' },
+        { severity: 'ERROR', field: 'nombre', message: 'Escribe el nombre' },
       ]);
       expect(crear).not.toHaveBeenCalled();
       expect(dialogRef.close).not.toHaveBeenCalled();
     });
 
-    it('valida también el máximo de la descripción', () => {
+    it('el formulario enlazado no lleva reglas: con todo vacío, antes de «Guardar» es válido y no hay mensajes', () => {
+      expect(componente.producto()).toEqual(vacio);
+      expect(componente.formulario().valid()).toBe(true);
+      expect(componente.formulario().errorSummary()).toEqual([]);
+      expect(componente.mensajes()).toEqual([]);
+      expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Escribe');
+    });
+
+    it('validar al guardar no pone reglas en el formulario enlazado: sigue válido aunque haya mensajes', () => {
+      componente.guardar();
+
+      expect(componente.mensajes()).toHaveLength(1);
+      expect(componente.formulario().valid()).toBe(true);
+    });
+
+    it('tras corregir los campos, «Guardar» ya no deja los mensajes de validación y hace la petición', () => {
+      const crear = vi.spyOn(api, 'crear').mockReturnValue(of({ data: mesa, messages: [] }));
+      componente.guardar();
+      expect(componente.mensajes()).toHaveLength(1);
+      expect(crear).not.toHaveBeenCalled();
+
+      componente.producto.set(nueva);
+      componente.guardar();
+
+      expect(crear).toHaveBeenCalledTimes(1);
+      expect(crear).toHaveBeenCalledWith(nueva);
+      expect(dialogRef.close).toHaveBeenCalledWith(true);
+      expect(componente.mensajes()).toEqual([]);
+    });
+
+    it.each<[string, Partial<ProductoFormularioValor>, string, string]>([
+      [
+        'una descripción de más de 200 caracteres',
+        { descripcion: 'x'.repeat(201) },
+        'descripcion',
+        'La descripción no puede tener más de 200 caracteres',
+      ],
+    ])('con %s no deja guardar y no llama a la API', (_caso, cambio, field, message) => {
       const crear = vi.spyOn(api, 'crear');
-      componente.producto.set({ nombre: 'Mesa', descripcion: 'x'.repeat(501) });
+      componente.producto.set({ ...nueva, ...cambio });
 
       componente.guardar();
 
-      expect(componente.mensajes()).toEqual([
-        { severity: 'ERROR', field: 'descripcion', message: 'La descripción no puede tener más de 500 caracteres' },
-      ]);
+      expect(componente.mensajes()).toEqual([{ severity: 'ERROR', field, message }]);
       expect(crear).not.toHaveBeenCalled();
     });
 
     it('«Guardar» llama a crear y, si va bien, cierra con true', () => {
       const crear = vi.spyOn(api, 'crear').mockReturnValue(of({ data: mesa, messages: [] }));
-      componente.producto.set({ nombre: 'Mesa', descripcion: 'De roble' });
+      componente.producto.set(nueva);
 
       componente.guardar();
 
-      expect(crear).toHaveBeenCalledWith({ nombre: 'Mesa', descripcion: 'De roble' });
+      expect(crear).toHaveBeenCalledWith(nueva);
       expect(dialogRef.close).toHaveBeenCalledWith(true);
     });
 
     it('si la API falla, muestra sus mensajes, no cierra y conserva lo escrito', () => {
-      const mensajes: ResultMessage[] = [{ severity: 'ERROR', message: 'Ya existe un producto con ese nombre' }];
+      const mensajes: ResultMessage[] = [
+        { severity: 'ERROR', field: 'nombre', message: 'Ya hay un producto con ese nombre' },
+      ];
       vi.spyOn(api, 'crear').mockReturnValue(throwError(() => peticionFallida(mensajes)));
-      componente.producto.set({ nombre: 'Mesa', descripcion: 'De roble' });
+      componente.producto.set(nueva);
 
       componente.guardar();
 
       expect(componente.mensajes()).toEqual(mensajes);
       expect(dialogRef.close).not.toHaveBeenCalled();
-      expect(componente.producto()).toEqual({ nombre: 'Mesa', descripcion: 'De roble' });
+      expect(componente.producto()).toEqual(nueva);
     });
 
     it('«Cancelar» cierra con false', () => {
@@ -134,14 +183,16 @@ describe('ProductoDetalle', () => {
   describe('modo edit', () => {
     beforeEach(async () => abrirEdit());
 
-    it('tiene el título «Editar producto» y los botones «Cancelar», «Guardar» y «Dar de baja»', () => {
+    it('tiene el título «Editar producto» y los botones «Cancelar», «Guardar» y «Borrar»', () => {
       expect((fixture.nativeElement as HTMLElement).textContent).toContain('Editar producto');
-      expect(botones()).toEqual(['Cancelar', 'Guardar', 'Dar de baja']);
+      expect(botones()).toEqual(['Cancelar', 'Guardar', 'Borrar']);
     });
 
     it('carga la entidad de la API, también el campo calculado', () => {
       expect(componente.producto()).toEqual(mesa);
-      expect((fixture.nativeElement as HTMLElement).textContent).toContain('Fecha de alta');
+      const texto = (fixture.nativeElement as HTMLElement).textContent;
+      expect(texto).toContain('Fecha de alta');
+      expect(texto).toContain('05/01/2026');
     });
 
     it('con una validación que falla rellena mensajes y no llama a la API', () => {
@@ -151,13 +202,42 @@ describe('ProductoDetalle', () => {
       componente.guardar();
 
       expect(componente.mensajes()).toEqual([
-        { severity: 'ERROR', field: 'nombre', message: 'El nombre es obligatorio' },
+        { severity: 'ERROR', field: 'nombre', message: 'Escribe el nombre' },
       ]);
       expect(modificar).not.toHaveBeenCalled();
     });
 
+    it('el formulario enlazado no lleva reglas: con los campos vacíos es válido y no hay mensajes hasta «Guardar»', () => {
+      componente.producto.set({ ...vacio, id: 7 });
+
+      expect(componente.formulario().valid()).toBe(true);
+      expect(componente.mensajes()).toEqual([]);
+    });
+
+    it('tras corregir los campos, «Guardar» ya no deja los mensajes de validación y hace la petición', () => {
+      const modificar = vi
+        .spyOn(api, 'modificar')
+        .mockReturnValue(of({ data: mesa, messages: [] }));
+      componente.producto.set({ ...mesa, nombre: '' });
+      componente.guardar();
+      expect(componente.mensajes()).toEqual([
+        { severity: 'ERROR', field: 'nombre', message: 'Escribe el nombre' },
+      ]);
+      expect(modificar).not.toHaveBeenCalled();
+
+      componente.producto.set(mesa);
+      componente.guardar();
+
+      expect(modificar).toHaveBeenCalledTimes(1);
+      expect(modificar).toHaveBeenCalledWith(7, mesa);
+      expect(dialogRef.close).toHaveBeenCalledWith(true);
+      expect(componente.mensajes()).toEqual([]);
+    });
+
     it('«Guardar» llama a modificar y, si va bien, cierra con true', () => {
-      const modificar = vi.spyOn(api, 'modificar').mockReturnValue(of({ data: mesa, messages: [] }));
+      const modificar = vi
+        .spyOn(api, 'modificar')
+        .mockReturnValue(of({ data: mesa, messages: [] }));
       componente.producto.set({ ...mesa, nombre: 'Mesa grande' });
 
       componente.guardar();
@@ -176,33 +256,38 @@ describe('ProductoDetalle', () => {
       expect(dialogRef.close).not.toHaveBeenCalled();
     });
 
-    it('«Dar de baja» pide confirmación y, si da false, no borra', async () => {
+    it('«Borrar» pide confirmación y, si da false, no borra', async () => {
       confirmacion.open.mockResolvedValue(false);
       const borrar = vi.spyOn(api, 'borrar');
 
-      await componente.darDeBaja();
+      await componente.borrar();
 
-      expect(confirmacion.open).toHaveBeenCalledWith({ titulo: '¿Dar de baja Mesa?' }, 'Esto no se puede deshacer.');
+      expect(confirmacion.open).toHaveBeenCalledWith(
+        { titulo: '¿Dar de baja a Mesa?' },
+        'Se borrará el producto. Esto no se puede deshacer.',
+      );
       expect(borrar).not.toHaveBeenCalled();
       expect(dialogRef.close).not.toHaveBeenCalled();
     });
 
-    it('«Dar de baja», si la confirmación da true, borra y cierra con true', async () => {
+    it('«Borrar», si la confirmación da true, borra y cierra con true', async () => {
       confirmacion.open.mockResolvedValue(true);
       const borrar = vi.spyOn(api, 'borrar').mockReturnValue(of({ data: null, messages: [] }));
 
-      await componente.darDeBaja();
+      await componente.borrar();
 
       expect(borrar).toHaveBeenCalledWith(7);
       expect(dialogRef.close).toHaveBeenCalledWith(true);
     });
 
     it('si la baja falla, muestra sus mensajes en el detalle y no cierra', async () => {
-      const mensajes: ResultMessage[] = [{ severity: 'ERROR', message: 'El producto tiene pedidos' }];
+      const mensajes: ResultMessage[] = [
+        { severity: 'ERROR', message: 'El producto tiene pedidos' },
+      ];
       confirmacion.open.mockResolvedValue(true);
       vi.spyOn(api, 'borrar').mockReturnValue(throwError(() => peticionFallida(mensajes)));
 
-      await componente.darDeBaja();
+      await componente.borrar();
 
       expect(componente.mensajes()).toEqual(mensajes);
       expect(dialogRef.close).not.toHaveBeenCalled();

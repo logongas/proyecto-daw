@@ -17,7 +17,9 @@ export class ProductoApi {
 
   // GET /api/Producto/7. Sin id (modo new) no hace ninguna petición.
   getProducto(id: Signal<number | undefined>) {
-    return httpResource<ApiResponse<Producto>>(() => (id() === undefined ? undefined : apiUrl('Producto', id())));
+    return httpResource<ApiResponse<Producto>>(() =>
+      id() === undefined ? undefined : apiUrl('Producto', id()),
+    );
   }
 
   // POST /api/Producto

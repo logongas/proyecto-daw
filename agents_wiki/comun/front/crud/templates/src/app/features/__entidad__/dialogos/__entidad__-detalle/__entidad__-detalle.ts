@@ -1,19 +1,16 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, linkedSignal, signal } from '@angular/core';
-import { form, FormField, maxLength, required } from '@angular/forms/signals';
+import { Component, inject, linkedSignal, signal, viewChild } from '@angular/core';
+import { form } from '@angular/forms/signals';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { mensajesError } from '../../../../api/api';
 import { __Entidad__Api } from '../../../../api/__entidad__/__entidad__-api';
-import { __Entidad__ } from '../../../../api/__entidad__/__entidad__.model';
-import { CampoEdicion } from '../../../../shared/ui/componentes/campo-edicion/campo-edicion';
-import { CampoLectura } from '../../../../shared/ui/componentes/campo-lectura/campo-lectura';
 import { Dialogo } from '../../../../shared/ui/componentes/dialogo/dialogo';
 import { Mensajes } from '../../../../shared/ui/componentes/mensajes/mensajes';
 import { Recurso } from '../../../../shared/ui/componentes/recurso/recurso';
 import { ConfirmacionService } from '../../../../shared/ui/dialogos/confirmacion/confirmacion-service';
-import { mensajesFormulario } from '../../../../util/formulario';
+import { __Entidad__Formulario, __Entidad__FormularioValor } from '../../componentes/__entidad__-formulario/__entidad__-formulario';
+import { AccionCrud, ModoFormulario, Validable } from '../../../../util/formulario';
 import { ResultMessage } from '../../../../util/result-message';
 
 /** Lo que recibe el diálogo. Sin `id` es el modo new; con `id`, el modo edit. */
@@ -23,7 +20,7 @@ export interface Datos__Entidad__Detalle {
 }
 
 @Component({
-  imports: [NgTemplateOutlet, FormField, Dialogo, Recurso, CampoEdicion, CampoLectura, Mensajes],
+  imports: [Dialogo, Recurso, Mensajes, __Entidad__Formulario],
   templateUrl: './__entidad__-detalle.html',
 })
 export class __Entidad__Detalle {
@@ -33,32 +30,43 @@ export class __Entidad__Detalle {
   private readonly confirmacion = inject(ConfirmacionService);
 
   readonly id = signal(this.datos.id);
-  readonly modo: 'new' | 'edit' = this.datos.id === undefined ? 'new' : 'edit';
+  readonly modo: ModoFormulario = this.datos.id === undefined ? 'new' : 'edit';
+  // La acción de «Guardar»: de ella, y no del modo, dependen las validaciones y la llamada a la API.
+  readonly accion: AccionCrud = this.modo === 'new' ? 'crear' : 'modificar';
 
   // En modo edit se vuelve a leer de la API; en modo new no hace ninguna petición.
   readonly recurso = this.__entidadCamel__Api.get__Entidad__(this.id);
-  readonly __entidadCamel__ = linkedSignal<__Entidad__>(
-    // CAMPOS: todos los campos editables de la entidad, vacíos
-    () => this.recurso.value()?.data ?? { nombre: '' },
+  readonly __entidadCamel__ = linkedSignal<__Entidad__FormularioValor>(
+    // CAMPOS: primero todos los campos editables, vacíos ('', nunca undefined) y en el orden de la pantalla (es el
+    // orden en que salen los mensajes de validación); luego lo que dice la API; y al final los campos de solo
+    // escritura, forzados a '' porque la API no los devuelve: `contrasena: ''`
+    () => ({ nombre: '', ...this.recurso.value()?.data }),
   );
 
-  // Todo validador lleva su message, con el nombre del campo dentro (ADR-04 de crud/ADR.md).
-  readonly formulario = form(this.__entidadCamel__, (p) => {
-    // CAMPOS: los validadores de cada campo (se repite), cada uno con su message
-    required(p.nombre, { message: 'El nombre es obligatorio' });
-    maxLength(p.nombre, 100, { message: 'El nombre no puede tener más de 100 caracteres' });
-  });
+  // Solo enlaza los campos, sin reglas: se validan dentro de cada acción, con las reglas de esa acción (ADR-07 de
+  // crud/ADR.md).
+  readonly formulario = form(this.__entidadCamel__);
+  // Quien valida: el componente del formulario (ADR-07). No está mientras se carga la entidad ni si la carga falla.
+  private readonly validable = viewChild<Validable>(__Entidad__Formulario);
 
   readonly mensajes = signal<ResultMessage[]>([]);
 
   guardar(): void {
-    // La validación se comprueba a mano y no con submit(): los errores van en mlt-mensajes, no en los campos.
-    if (this.formulario().invalid()) {
-      this.mensajes.set(mensajesFormulario(this.formulario));
+    const validable = this.validable();
+    if (!validable) {
+      // Sin formulario en pantalla no hay nada que guardar.
+      return;
+    }
+    // La validación se hace aquí, con las reglas de la acción, y no con submit(): los errores van en mlt-mensajes,
+    // no en los campos.
+    const mensajes = validable.validar(this.accion);
+    // Se escriben siempre: si la validación pasa, se borran los mensajes de la pulsación anterior.
+    this.mensajes.set(mensajes);
+    if (mensajes.length > 0) {
       return;
     }
     const __entidadCamel__ = this.__entidadCamel__();
-    const peticion = this.modo === 'new'
+    const peticion = this.accion === 'crear'
       ? this.__entidadCamel__Api.crear(__entidadCamel__)
       : this.__entidadCamel__Api.modificar(this.id()!, __entidadCamel__);
     peticion.subscribe({
@@ -67,10 +75,11 @@ export class __Entidad__Detalle {
     });
   }
 
-  async darDeBaja(): Promise<void> {
+  async borrar(): Promise<void> {
     const __entidadCamel__ = this.__entidadCamel__();
-    // CAMPOS: el campo que identifica la entidad en la pregunta
-    if (!(await this.confirmacion.open({ titulo: `¿Dar de baja ${__entidadCamel__.nombre}?` }, 'Esto no se puede deshacer.'))) {
+    // CAMPOS: la pregunta y su texto los fija la especificación, con el campo que identifica la entidad
+    const titulo = `¿Dar de baja a ${__entidadCamel__.nombre}?`;
+    if (!(await this.confirmacion.open({ titulo }, 'Esto no se puede deshacer.'))) {
       return;
     }
     this.__entidadCamel__Api.borrar(this.id()!).subscribe({

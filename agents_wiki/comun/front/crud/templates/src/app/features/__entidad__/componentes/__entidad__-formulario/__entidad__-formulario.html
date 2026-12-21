@@ -1,0 +1,8 @@
+<!-- CAMPOS: el orden de los campos y de los datos de solo lectura es el del wireframe de la especificación -->
+<!-- CAMPOS: los campos calculados, solo en edit y de solo lectura (se repite) -->
+@if (modo() === 'edit') {
+  <mlt-campo-lectura etiqueta="Fecha de alta" [valor]="valor().fechaAlta" />
+}
+<!-- CAMPOS: un campo editable por cada campo de la entidad (se repite); tipo="email" o tipo="password" si no es texto; una contraseña lleva autocompletado="new-password" -->
+<mlt-campo-edicion etiqueta="Nombre" [formField]="formulario().nombre" />
+<!-- CAMPOS: una nota bajo un campo es un <p class="nota">, en el modo en que se enseñe -->

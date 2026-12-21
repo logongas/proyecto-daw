@@ -1,0 +1,7 @@
+@if (cargando()) {
+  <mlt-cargando />
+}
+<mlt-mensajes [mensajes]="mensajes()" />
+@if (listo()) {
+  <ng-content />
+}

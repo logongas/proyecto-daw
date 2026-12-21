@@ -1,0 +1,42 @@
+@if (!cerrado() && secciones().length > 0) {
+  <div class="mensajes" [attr.role]="rol()">
+    <button type="button" class="mensajes__cerrar" aria-label="Cerrar" (click)="cerrar()">
+      <mat-icon aria-hidden="true">close</mat-icon>
+    </button>
+
+    @for (seccion of secciones(); track seccion.severidad) {
+      <section class="mensajes__seccion mensajes__seccion--{{ seccion.severidad.toLowerCase() }}">
+        <mat-icon class="mensajes__icono" aria-hidden="true">{{ seccion.icono }}</mat-icon>
+        <ul class="mensajes__lista">
+          @for (item of seccion.mensajes; track item.indice) {
+            <li class="mensajes__mensaje">
+              <span class="mensajes__oculto">{{ seccion.nombre }}: </span>
+              @if (item.mensaje.label) {
+                <strong class="mensajes__label">{{ item.mensaje.label }}:</strong>
+              }
+              <span class="mensajes__texto">{{ item.mensaje.message }}</span>
+              @if (item.mensaje.stacktrace) {
+                <button
+                  type="button"
+                  class="mensajes__traza-boton"
+                  [attr.aria-expanded]="trazasAbiertas().has(item.indice)"
+                  aria-label="Mostrar u ocultar la traza"
+                  (click)="alternarTraza(item.indice)"
+                >
+                  <mat-icon aria-hidden="true">{{
+                    trazasAbiertas().has(item.indice) ? 'arrow_drop_down' : 'arrow_right'
+                  }}</mat-icon>
+                </button>
+                @if (trazasAbiertas().has(item.indice)) {
+                  <textarea class="mensajes__traza" readonly rows="8" aria-label="Traza del error">{{
+                    item.mensaje.stacktrace
+                  }}</textarea>
+                }
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+}

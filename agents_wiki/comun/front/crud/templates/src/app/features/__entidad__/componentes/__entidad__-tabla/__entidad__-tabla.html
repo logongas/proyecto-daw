@@ -1,0 +1,4 @@
+<mlt-tabla [datos]="datos()" [pulsable]="pulsable()" (filaPulsada)="filaPulsada.emit($event)">
+  <!-- CAMPOS: una columna por cada campo que enseña el listado (se repite); el primero, destacada; las fechas, fecha; los importes, numerico -->
+  <mlt-columna campo="nombre" titulo="Nombre" destacada />
+</mlt-tabla>

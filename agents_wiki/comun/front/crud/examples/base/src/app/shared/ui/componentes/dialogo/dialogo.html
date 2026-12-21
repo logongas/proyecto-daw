@@ -1,0 +1,9 @@
+<div class="dialogo__cabecera">
+  <h2 mat-dialog-title class="dialogo__titulo">{{ titulo() }}</h2>
+  <button type="button" matIconButton [mat-dialog-close]="false" aria-label="Cerrar">
+    <mat-icon aria-hidden="true">close</mat-icon>
+  </button>
+</div>
+<div class="dialogo__contenido">
+  <ng-content />
+</div>

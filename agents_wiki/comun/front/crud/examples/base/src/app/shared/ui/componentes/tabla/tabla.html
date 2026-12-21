@@ -1,0 +1,28 @@
+<mat-card appearance="outlined" class="tabla">
+  <table mat-table [dataSource]="filas()">
+    @for (columna of columnas(); track columna.campo()) {
+      <ng-container [matColumnDef]="columna.campo()">
+        <th mat-header-cell *matHeaderCellDef [class.tabla__numerico]="columna.numerico()">{{ columna.titulo() }}</th>
+        <td
+          mat-cell
+          *matCellDef="let fila"
+          [class.tabla__numerico]="columna.numerico()"
+          [class.tabla__destacada]="columna.destacada()"
+        >
+          {{ valor(fila, columna) }}
+        </td>
+      </ng-container>
+    }
+
+    <tr mat-header-row *matHeaderRowDef="campos()"></tr>
+    <tr
+      mat-row
+      *matRowDef="let fila; columns: campos()"
+      [class.tabla__fila--pulsable]="pulsable()"
+      [attr.tabindex]="pulsable() ? 0 : null"
+      (click)="pulsar(fila)"
+      (keydown.enter)="pulsar(fila)"
+      (keydown.space)="pulsar(fila); $event.preventDefault()"
+    ></tr>
+  </table>
+</mat-card>

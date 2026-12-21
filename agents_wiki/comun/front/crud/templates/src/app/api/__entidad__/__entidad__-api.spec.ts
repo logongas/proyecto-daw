@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { signal } from '@angular/core';
+import { ApplicationRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -26,26 +26,26 @@ describe('__Entidad__Api', () => {
     http.verify();
   });
 
-  it('get__Entidad__s pide GET /api/__Entidad__', () => {
-    const recurso = TestBed.runInInjectionContext(() => api.get__Entidad__s());
+  it('get__EntidadesPascal__ pide GET /api/__Entidad__', async () => {
+    const recurso = TestBed.runInInjectionContext(() => api.get__EntidadesPascal__());
     TestBed.tick();
 
     const peticion = http.expectOne('/api/__Entidad__');
     expect(peticion.request.method).toBe('GET');
     peticion.flush({ data: [__entidadCamel__], messages: [] });
-    TestBed.tick();
+    await TestBed.inject(ApplicationRef).whenStable();
 
     expect(recurso.value()?.data).toEqual([__entidadCamel__]);
   });
 
-  it('get__Entidad__ pide GET /api/__Entidad__/7', () => {
+  it('get__Entidad__ pide GET /api/__Entidad__/7', async () => {
     const recurso = TestBed.runInInjectionContext(() => api.get__Entidad__(signal(7)));
     TestBed.tick();
 
     const peticion = http.expectOne('/api/__Entidad__/7');
     expect(peticion.request.method).toBe('GET');
     peticion.flush({ data: __entidadCamel__, messages: [] });
-    TestBed.tick();
+    await TestBed.inject(ApplicationRef).whenStable();
 
     expect(recurso.value()?.data).toEqual(__entidadCamel__);
   });

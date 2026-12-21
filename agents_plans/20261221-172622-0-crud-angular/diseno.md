@@ -321,7 +321,7 @@ export class ProductoDetalle {
     });
   }
 
-  async darDeBaja(): Promise<void> {
+  async borrar(): Promise<void> {
     const producto = this.producto();
     if (!(await this.confirmacion.open({ titulo: `¿Dar de baja ${producto.nombre}?` }, 'Esto no se puede deshacer.'))) {
       return;

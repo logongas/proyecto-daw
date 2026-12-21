@@ -13,7 +13,12 @@ describe('ProductoListado', () => {
   let http: HttpTestingController;
   let detalle: { open: ReturnType<typeof vi.fn> };
 
-  const mesa: Producto = { id: 7, nombre: 'Mesa', descripcion: 'De roble', fechaAlta: '2026-01-05' };
+  const mesa: Producto = {
+    id: 7,
+    nombre: 'Mesa',
+    descripcion: 'Mesa de comedor',
+    fechaAlta: '2026-01-05',
+  };
 
   beforeEach(async () => {
     detalle = { open: vi.fn() };
@@ -37,6 +42,23 @@ describe('ProductoListado', () => {
     http.verify();
   });
 
+  // Las columnas las prueba producto-tabla.spec.ts; aquí, que la tabla recibe las filas del recurso.
+  it('enseña en la tabla los productos que devuelve la API', () => {
+    const filas = (fixture.nativeElement as HTMLElement).querySelectorAll('tbody tr');
+
+    expect(filas.length).toBe(1);
+    expect(filas[0].textContent).toContain('Mesa de comedor');
+  });
+
+  it('pulsar una fila de la tabla abre el detalle con su id', () => {
+    detalle.open.mockResolvedValue(false);
+
+    const fila = fixture.nativeElement.querySelector('tbody tr') as HTMLElement;
+    fila.click();
+
+    expect(detalle.open).toHaveBeenCalledWith(7);
+  });
+
   it('«Nuevo producto» abre el detalle sin id', () => {
     detalle.open.mockResolvedValue(false);
 
@@ -44,14 +66,6 @@ describe('ProductoListado', () => {
     nuevo.click();
 
     expect(detalle.open).toHaveBeenCalledWith(undefined);
-  });
-
-  it('pulsar una fila abre el detalle con su id', async () => {
-    detalle.open.mockResolvedValue(false);
-
-    await componente.abrir(mesa);
-
-    expect(detalle.open).toHaveBeenCalledWith(7);
   });
 
   it('recarga el listado si el detalle devuelve true', async () => {

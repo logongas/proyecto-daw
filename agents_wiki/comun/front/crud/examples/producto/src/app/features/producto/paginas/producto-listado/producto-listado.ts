@@ -4,13 +4,12 @@ import { ProductoApi } from '../../../../api/producto/producto-api';
 import { Producto } from '../../../../api/producto/producto.model';
 import { Pagina } from '../../../../shared/ui/layout/pagina/pagina';
 import { Recurso } from '../../../../shared/ui/componentes/recurso/recurso';
-import { Columna } from '../../../../shared/ui/componentes/tabla/columna';
-import { Tabla } from '../../../../shared/ui/componentes/tabla/tabla';
 import { Titulo } from '../../../../shared/ui/componentes/titulo/titulo';
+import { ProductoTabla } from '../../componentes/producto-tabla/producto-tabla';
 import { ProductoDetalleService } from '../../dialogos/producto-detalle/producto-detalle-service';
 
 @Component({
-  imports: [Pagina, Titulo, Recurso, Tabla, Columna],
+  imports: [Pagina, Titulo, Recurso, ProductoTabla],
   templateUrl: './producto-listado.html',
 })
 export class ProductoListado {
