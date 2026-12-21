@@ -1,0 +1,11 @@
+<mlt-pagina>
+  <mlt-titulo tamanyo-xl titulo="__Entidades__" icono="inventory_2" />
+  <button boton (click)="abrir()">__nueva_entidad__</button>
+
+  <mlt-recurso [recurso]="recursoListado">
+    <mlt-tabla pulsable (filaPulsada)="abrir($event)">
+      <!-- CAMPOS: una columna por cada campo que enseña el listado (se repite) -->
+      <mlt-columna campo="nombre" titulo="Nombre" destacada />
+    </mlt-tabla>
+  </mlt-recurso>
+</mlt-pagina>

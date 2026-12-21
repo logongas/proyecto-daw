@@ -1,0 +1,11 @@
+<mlt-pagina>
+  <mlt-titulo tamanyo-xl titulo="Productos" icono="inventory_2" />
+  <button boton (click)="abrir()">Nuevo producto</button>
+
+  <mlt-recurso [recurso]="recursoListado">
+    <mlt-tabla pulsable (filaPulsada)="abrir($event)">
+      <mlt-columna campo="nombre" titulo="Nombre" destacada />
+      <mlt-columna campo="descripcion" titulo="Descripción" />
+    </mlt-tabla>
+  </mlt-recurso>
+</mlt-pagina>

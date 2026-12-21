@@ -1,5 +1,5 @@
 ---
-description: "Arquitectura de Angular de todas las aplicaciones: carpetas, nombres, tipos de util, cómo se leen las respuestas de la API, rutas, uso de Angular Material y quién importa de quién"
+description: "Arquitectura de Angular de todas las aplicaciones: carpetas, nombres, tipos de util, cómo se leen las respuestas de la API, cómo se muestran sus mensajes en la página con mlt-mensajes y se validan los formularios con Signal Forms, rutas, uso de Angular Material y quién importa de quién"
 ---
 
 # Arquitectura del front
@@ -73,6 +73,10 @@ Lo común a toda la app y de muy bajo nivel. Todas las carpetas pueden importar 
 - `ResultMessage`: un mensaje sobre el resultado de una operación, con `message` obligatorio y `severity`, `field`, `label`, `code` y `stacktrace` (solo en un `500`) opcionales (`severity?: 'ERROR' | 'WARNING' | 'INFO'`). Si falta `severity`, es `ERROR`; un campo que falta y uno que vale `null` se tratan igual.
 - `ApiResponse<T>`: el envoltorio de toda respuesta, también de las de error, `{ data: T; messages: ResultMessage[] }`. En un error, `data` es `null`.
 
+Y las funciones comunes de bajo nivel:
+
+- `formulario.ts`: `mensajesFormulario()`, que traduce los errores de un formulario de Signal Forms a una lista de `ResultMessage` ([ADR-04 del tema CRUD](crud/TEMA.md)). Lo usan todos los formularios (ver [mlt-mensajes](#mlt-mensajes)).
+
 ## api/
 
 Refleja la API Java: una carpeta por controller, sin `Controller` (`ProductoController` → `api/producto/`).
@@ -115,14 +119,57 @@ No hay un componente propio por cada componente de Material. Se crea solo si **M
 |------------|------------|------------|
 | `mlt-tabla` | `mat-card` y `mat-table` | Una línea por columna con `<mlt-columna>` |
 | `mlt-tarjeta` | `mat-card` | Título con icono y plegado |
-| `mlt-campo-edicion` | `mat-form-field` y `matInput` | Etiqueta, campo y ver la contraseña |
+| `mlt-campo-edicion` | `mat-form-field` y `matInput` | Etiqueta, campo y ver la contraseña. Implementa `FormValueControl` de Signal Forms: se enlaza con `[formField]` |
 | `mlt-cargando` | `mat-progress-bar` | Barra mientras carga, errores si falla y contenido al terminar |
 | `mlt-recurso` | `mlt-cargando` y `mlt-mensajes` | Recibe un `httpResource` de un `ApiResponse`, pasa su `data` al contenido y muestra sus `messages` |
 | `mlt-pagina` | HTML propio | Está en `layout/`. Marco de cada página: coloca uno debajo de otro su título y su contenido |
 | `mlt-dialogo` | `mat-dialog-close` | Marco de todos los diálogos: título y cerrar |
+| Diálogo de confirmación (`shared/ui/dialogos/confirmacion/`) | `mlt-dialogo` | Una pregunta con «Cancelar» y «Aceptar». `ConfirmacionService.open(config, texto)` devuelve `Promise<boolean>`: `true` solo con «Aceptar». Sirve para cualquier acción que haya que confirmar (la baja en un CRUD) |
 | `mlt-titulo`, `mlt-texto`, `mlt-mensajes`, `mlt-campo-lectura` | HTML propio | Material no tiene nada parecido |
 
 **Excepción: los botones.** `<button boton>` no usa `matButton`: tiene su propio CSS con BEM y tokens, con las medidas y estados de Material 3.
+
+### mlt-mensajes
+
+Muestra mensajes al usuario **dentro de la propia página** (o del diálogo) donde está, no en un aviso flotante (`MatSnackBar`) ni en un diálogo aparte. Lo normal es que muestre lo que devuelve la API en `messages` ([la lista `messages`](../api.md#la-lista-messages)): los errores de una operación que ha fallado y los `WARNING` e `INFO` de una que ha salido bien. Va en `shared/ui/componentes/mensajes/`.
+
+Recibe una lista de `ResultMessage` de `util/` en `mensajes`; un `string` suelto es un `ERROR` con ese texto, para los mensajes que monta el propio front. Con la lista vacía, `null` o `undefined` no pinta nada:
+
+```html
+<mlt-mensajes [mensajes]="mensajes()" />
+```
+
+- **Un solo panel**, con una sección por `severity`, en este orden: `ERROR`, `WARNING` e `INFO`. Cada sección lleva su icono de `mat-icon` (`error`, `warning`, `info`) una vez y debajo sus mensajes, uno por línea. Un mensaje sin `severity` es un `ERROR`.
+- **Cada línea** es el `message`. Si tiene `label`, va delante en negrita (`Código postal: No hemos podido verificar el código postal`). No se enseñan ni `code` ni `field`, que son para el código.
+- **La traza**: si el mensaje tiene `stacktrace` (un `500`), un botón con un triángulo la despliega y la pliega en un `<textarea readonly>`, que empieza plegada.
+- **Cerrar**: un botón con una × (`aria-label="Cerrar"`) oculta el panel. Cuando llega otra lista, aunque traiga los mismos mensajes, vuelve a salir con las trazas plegadas (`linkedSignal` de `mensajes`).
+- **Accesibilidad**: el panel lleva `role="alert"` si hay algún `ERROR` y `role="status"` si no. Cada línea empieza por el nombre de su sección (`Error:`, `Aviso:`, `Información:`), oculto a la vista pero leído por los lectores de pantalla, porque el icono es `aria-hidden`.
+
+Toda página, y todo diálogo, tiene su `mlt-mensajes`, y es el único sitio donde se enseñan los mensajes al usuario: las validaciones que fallan, también las del formulario, y cualquier otro aviso. No se ponen mensajes junto a cada campo. Va preferiblemente abajo, junto a los botones de acciones de la página; en un `mlt-dialogo`, dentro del diálogo, junto a sus botones.
+
+La página guarda en una señal `mensajes` lo último que tiene que enseñar, siempre como una lista de `ResultMessage`, el mismo formato que `messages` de la API. La rellenan dos:
+
+- **Angular**, con las validaciones que comprueba en el cliente antes de llamar a la API: cada una que falla es un `ResultMessage` con `severity` `ERROR`, en `field` el nombre del campo y en `message` el texto. Si alguna falla, no se llama a la API.
+- **La API**, al guardar: los `messages` de la respuesta si sale bien y `mensajesError()` de `api/api.ts` si falla:
+
+```typescript
+readonly mensajes = signal<ResultMessage[]>([]);
+
+guardar(): void {
+  if (this.formulario().invalid()) {
+    this.mensajes.set(mensajesFormulario(this.formulario));
+    return;
+  }
+  this.productoApi.crear(this.producto()).subscribe({
+    next: (respuesta) => this.mensajes.set(respuesta.messages),
+    error: (error: HttpErrorResponse) => this.mensajes.set(mensajesError(error)),
+  });
+}
+```
+
+El formulario es de Signal Forms (`formulario` es el `form()` de la señal `producto`, [ADR-02 del tema CRUD](crud/TEMA.md)) y la validación se comprueba a mano con `formulario().invalid()`, porque los errores no se pintan en los campos sino aquí. `mensajesFormulario()` (de `util/formulario.ts`) los convierte en `ResultMessage`. En un CRUD, al guardar bien se cierra el diálogo en vez de enseñar los `messages` (ver [CRUD en el front](crud/TEMA.md)).
+
+Los `messages` de una consulta hecha con `httpResource` no hace falta pasarlos a mano: los muestra `mlt-recurso`, que lleva dentro un `mlt-mensajes`.
 
 ### common/
 
@@ -147,6 +194,7 @@ Una carpeta por funcionalidad del menú, en singular (`producto/`, `pedido/`). C
 - Una página pide los datos a `api/` y coloca componentes de `shared/`. En las plantillas de `features/` no hay más Material que `mat-icon` y `mat-progress-bar`: el resto llega envuelto en un `mlt-*`.
 - Una funcionalidad puede usar los `componentes/` y `dialogos/` de otra. Sus `paginas/` no se importan nunca: se navega a ellas con el router.
 - Una funcionalidad con varias opciones de menú lleva una carpeta por parte (`administracion/categoria/`, `administracion/usuario/`).
+- Una funcionalidad que lista y mantiene una entidad (un CRUD) sigue [CRUD en el front](crud/TEMA.md): el listado es su página y el detalle, un diálogo.
 
 ```html
 <mlt-pagina>
@@ -171,12 +219,10 @@ export const routes: Routes = [
     path: '',
     loadComponent: () => import('./producto-listado/producto-listado').then((m) => m.ProductoListado),
   },
-  {
-    path: ':id',
-    loadComponent: () => import('./producto-formulario/producto-formulario').then((m) => m.ProductoFormulario),
-  },
 ];
 ```
+
+Una funcionalidad con más páginas añade más rutas. El detalle de un CRUD no tiene ruta: es un diálogo que se abre encima del listado ([ADR-01 del tema CRUD](crud/TEMA.md), [CRUD en el front](crud/TEMA.md)).
 
 `app.routes.ts` no conoce las páginas:
 
@@ -187,7 +233,7 @@ export const routes: Routes = [
 
 Cada aplicación documenta en su wiki su árbol de rutas: sus entradas (logins), sus marcos y qué zonas son públicas o privadas.
 
-Las URL del navegador van en plural y kebab-case (`/productos`, `/productos/7`, `/lineas-pedido`), aunque las carpetas vayan en singular. No son las de la API, que van en singular y PascalCase (`/api/Producto/7`, ver [las rutas de la API](../api.md#rutas)).
+Las URL del navegador van en plural y kebab-case (`/productos`, `/lineas-pedido`), aunque las carpetas vayan en singular. No son las de la API, que van en singular y PascalCase (`/api/Producto/7`, ver [las rutas de la API](../api.md#rutas)).
 
 ## Quién importa de quién
 

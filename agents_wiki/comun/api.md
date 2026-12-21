@@ -1,5 +1,5 @@
 ---
-description: "Contrato entre front y back de todas las aplicaciones: rutas REST con el nombre de la clase que devuelven, todas las respuestas, también las de error, con data y messages, y estado y excepción de cada error"
+description: "Contrato entre front y back de todas las aplicaciones: rutas REST con el nombre de la clase que devuelven, todas las respuestas, también las de error, con data y messages, verbos y respuestas de un CRUD, y estado y excepción de cada error"
 ---
 
 # API
@@ -43,6 +43,23 @@ Toda respuesta de la API, correcta (`2xx`) o de error (`4xx` y `5xx`), lleva sie
 | `messages` | La lista de mensajes sobre el resultado (ver [La lista `messages`](#la-lista-messages)). Va siempre, vacía si no hay ninguno. En una respuesta correcta solo hay `WARNING` e `INFO` |
 
 Las rutas que llaman otras aplicaciones no llevan este envoltorio: responden lo que diga la especificación de cada una, también en sus errores, salvo los de autenticación: los filtros de JWT y `X-API-Key` responden siempre con el envoltorio, en todas las rutas.
+
+## Operaciones de un CRUD
+
+Un mantenimiento (CRUD) usa siempre los mismos verbos sobre la ruta del recurso ([Rutas](#rutas)), y todas las respuestas llevan el envoltorio `{ data, messages }` de [Respuestas](#respuestas):
+
+| Operación | Verbo y ruta | `data` |
+|-----------|--------------|--------|
+| Listar | `GET /api/Producto` | La lista |
+| Leer uno | `GET /api/Producto/7` | La entidad |
+| Crear | `POST /api/Producto` (cuerpo: la entidad sin `id`) | La entidad creada, con su `id` y sus campos calculados |
+| Modificar | `PUT /api/Producto/7` (cuerpo: la entidad) | La entidad modificada |
+| Borrar | `DELETE /api/Producto/7` | `null`. No se responde `204` (ADR-05 de [las decisiones](ADR.md)) |
+
+- En el cuerpo de `POST` y `PUT` el back ignora el `id` y los campos calculados (la fecha de alta, por ejemplo): el `id` de un `PUT` es el de la ruta. El front usa un solo modelo para leer y para guardar (ADR-03 del tema [CRUD en el front](front/crud/TEMA.md)).
+- Si la operación no se puede hacer, responde un error de [Errores](#errores): `404` si no existe la entidad, `422` si incumple una regla de negocio (por ejemplo, borrar algo que tiene datos asociados).
+
+Cómo las usa el front (listado, detalle en diálogo y baja) lo cuenta [el CRUD en el front](front/crud/TEMA.md).
 
 ## Errores
 
