@@ -287,7 +287,7 @@ describe('TrabajadorDetalle', () => {
       await componente.borrar();
 
       expect(confirmacion.open).toHaveBeenCalledWith(
-        { titulo: '¿Dar de baja a Carmen Soler?' },
+        { titulo: '¿Borrar a Carmen Soler?' },
         'Se borrará el trabajador. Esto no se puede deshacer.',
       );
       expect(borrar).not.toHaveBeenCalled();
@@ -304,8 +304,8 @@ describe('TrabajadorDetalle', () => {
       expect(dialogRef.close).toHaveBeenCalledWith(true);
     });
 
-    it('si la baja falla (VAL-12: baja propia), muestra sus mensajes en el detalle y no cierra', async () => {
-      const mensajes: ResultMessage[] = [{ severity: 'ERROR', message: 'No puedes darte de baja a ti mismo' }];
+    it('si el borrado falla (VAL-12: borrado propio), muestra sus mensajes en el detalle y no cierra', async () => {
+      const mensajes: ResultMessage[] = [{ severity: 'ERROR', message: 'No puedes borrarte a ti mismo' }];
       confirmacion.open.mockResolvedValue(true);
       vi.spyOn(api, 'borrar').mockReturnValue(throwError(() => peticionFallida(mensajes)));
 

@@ -59,7 +59,7 @@ Un mantenimiento (CRUD) usa siempre los mismos verbos sobre la ruta del recurso 
 - En el cuerpo de `POST` y `PUT` el back ignora el `id` y los campos calculados (la fecha de alta, por ejemplo): el `id` de un `PUT` es el de la ruta. El front usa un solo modelo para leer y para guardar (ADR-03 del tema [CRUD en el front](front/crud/TEMA.md)).
 - Si la operación no se puede hacer, responde un error de [Errores](#errores): `404` si no existe la entidad, `422` si incumple una regla de negocio (por ejemplo, borrar algo que tiene datos asociados).
 
-Cómo las usa el front (listado, detalle en diálogo y baja) lo cuenta [el CRUD en el front](front/crud/TEMA.md).
+Cómo las usa el front (listado, detalle en diálogo y borrado) lo cuenta [el CRUD en el front](front/crud/TEMA.md).
 
 ## Errores
 

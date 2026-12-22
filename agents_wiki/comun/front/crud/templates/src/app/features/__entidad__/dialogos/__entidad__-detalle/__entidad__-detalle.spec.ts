@@ -261,7 +261,7 @@ describe('__Entidad__Detalle', () => {
       await componente.borrar();
 
       // CAMPOS: la pregunta y su texto, los de la especificación
-      expect(confirmacion.open).toHaveBeenCalledWith({ titulo: '¿Dar de baja a Mesa?' }, 'Esto no se puede deshacer.');
+      expect(confirmacion.open).toHaveBeenCalledWith({ titulo: '¿Borrar a Mesa?' }, 'Esto no se puede deshacer.');
       expect(borrar).not.toHaveBeenCalled();
       expect(dialogRef.close).not.toHaveBeenCalled();
     });
@@ -276,8 +276,8 @@ describe('__Entidad__Detalle', () => {
       expect(dialogRef.close).toHaveBeenCalledWith(true);
     });
 
-    // CAMPOS: una regla de negocio de la baja que falla, con el mensaje de la especificación (si la baja no puede fallar, quitar el test)
-    it('si la baja falla, muestra sus mensajes en el detalle y no cierra', async () => {
+    // CAMPOS: una regla de negocio del borrado que falla, con el mensaje de la especificación (si el borrado no puede fallar, quitar el test)
+    it('si el borrado falla, muestra sus mensajes en el detalle y no cierra', async () => {
       const mensajes: ResultMessage[] = [{ severity: 'ERROR', message: 'El __entidadCamel__ tiene pedidos' }];
       confirmacion.open.mockResolvedValue(true);
       vi.spyOn(api, 'borrar').mockReturnValue(throwError(() => peticionFallida(mensajes)));

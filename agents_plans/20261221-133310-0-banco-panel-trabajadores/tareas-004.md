@@ -48,8 +48,8 @@ la tarea acaba mal.
       `mlt-mensajes`), ESC-12 (cancelar el alta), ESC-13 (cambiar apellidos sin tocar la contraseña: después
       Carmen sigue entrando con `carmen2026` y la fecha de alta no cambia), ESC-14 (cambiar la contraseña:
       después entra con `nuevaclave26`), ESC-15, ESC-16, ESC-17, ESC-24, ESC-25 (errores de modificación: no
-      cambia nada), ESC-18 (baja de Carmen; luego se puede dar de alta otra con su email), ESC-19 (cancelar la
-      baja vuelve al detalle) y ESC-20 (Luis no se puede dar de baja: se cierra la confirmación, el mensaje sale
+      cambia nada), ESC-18 (borrado de Carmen; luego se puede dar de alta otra con su email), ESC-19 (cancelar la
+      borrado vuelve al detalle) y ESC-20 (Luis no se puede borrar: se cierra la confirmación, el mensaje sale
       en su detalle y sigue conectado). Comprobar también las reglas de pantalla R-11 a R-15: el listado se ve
       detrás del diálogo, «Guardar» cierra sin mensaje y el listado sale al día, la contraseña sale vacía en
       edit (RUI-12) y la fecha de alta y la nota solo en edit (RUI-11). Al acabar, dejar la base de datos solo
@@ -60,7 +60,7 @@ la tarea acaba mal.
 - [✅] **Comprobar que todo funciona.** Desde la raíz, en este orden: `just stop` (si estaba arrancada),
       `just build`, `just test-offline-fast`, `just start`, `just info` (todo `running`),
       `just test-online-fast`, un recorrido corto con `playwright-cli` (entrar, dar de alta un trabajador,
-      modificarlo, darlo de baja, salir) sin errores en la consola, y `just stop`. Comprobar que `git status` no
+      modificarlo, borrarlo, salir) sin errores en la consola, y `just stop`. Comprobar que `git status` no
       lleva a git nada que no debe (`.env`, `.run/`, `node_modules/`, `target/`, `dist/`). Todo en verde; si
       no, arreglarlo y apuntarlo en el registro.
 

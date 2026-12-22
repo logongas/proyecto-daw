@@ -1,5 +1,5 @@
 ---
-description: Arquitectura común de un CRUD (mantenimiento) en Angular - listado, detalle en diálogo con modos new y edit, Signal Forms, confirmación de baja y verbos de la API - y las páginas, plantillas y ejemplos de la wiki que la documentan.
+description: Arquitectura común de un CRUD (mantenimiento) en Angular - listado, detalle en diálogo con modos new y edit, Signal Forms, confirmación de borrado y verbos de la API - y las páginas, plantillas y ejemplos de la wiki que la documentan.
 sources:
   - resource: /agents_wiki/comun/front/arquitectura.md
   - resource: /agents_wiki/comun/api.md
@@ -18,7 +18,7 @@ Todas las aplicaciones del proyecto (tienda, fábrica, proveedores, banco, trans
 mantenimientos: trabajadores, clientes, productos, bancos... Hoy la wiki cuenta la arquitectura
 general del front (carpetas, `api/` con `httpResource`, `mlt-recurso`, `mlt-tabla`, `mlt-mensajes`,
 rutas), pero **no dice cómo se hace un CRUD**: qué ficheros tiene, cómo se pasa del listado al
-detalle, cómo se valida, cómo se guarda y cómo se da de baja. Las reglas de pantalla de un CRUD solo
+detalle, cómo se valida, cómo se guarda y cómo se borra. Las reglas de pantalla de un CRUD solo
 están en la especificación del banco (R-09, R-11 a R-15 de
 `agents_plans/20261221-133310-0-banco-panel-trabajadores/spec.md`), y valen solo para él.
 
@@ -55,13 +55,13 @@ ninguna aplicación (todavía no hay código Angular en el repositorio).
     `mlt-mensajes`, abajo junto a los botones; validaciones de Angular y de la API en el mismo
     formato; si una validación falla, lo escrito se conserva.
   - R-11: el detalle es siempre un diálogo encima del listado, que sigue detrás, al crear y al pulsar
-    una fila; modos «new» y «edit»; tras dar de baja también se cierra y se ve el listado al día.
+    una fila; modos «new» y «edit»; tras borrar también se cierra y se ve el listado al día.
   - R-12: modo new, título «Nuevo <entidad>», campos vacíos, botones «Cancelar» y «Guardar»; modo
-    edit, «Editar <entidad>», con «Cancelar», «Guardar» y «Dar de baja».
+    edit, «Editar <entidad>», con «Cancelar», «Guardar» y «Borrar».
   - R-13: «Cancelar» cierra sin guardar, en los dos modos.
   - R-14: un solo «Guardar» que en los dos modos guarda y, si va bien, cierra y se ve el listado al
     día, sin ningún mensaje.
-  - R-15: antes de dar de baja sale una confirmación encima, solo una pregunta con «Cancelar» y
+  - R-15: antes de borrar sale una confirmación encima, solo una pregunta con «Cancelar» y
     «Aceptar», que se cierra con cualquiera de los dos y no lleva `mlt-mensajes`; si la acción
     falla, el mensaje sale en el `mlt-mensajes` de la pantalla desde la que se pidió.
   - En el spec, el detalle en modo edit **vuelve a leer** la entidad de la API al cargar.
@@ -82,7 +82,7 @@ ninguna aplicación (todavía no hay código Angular en el repositorio).
 ### Qué es un CRUD
 
 Un CRUD (o **mantenimiento**) es la funcionalidad que lista una entidad y permite darla de alta,
-verla, modificarla y darla de baja. En el front son siempre estos ficheros (ejemplo `producto`):
+verla, modificarla y borrarla. En el front son siempre estos ficheros (ejemplo `producto`):
 
 ```
 src/app/
@@ -117,14 +117,14 @@ Las de R-09 y R-11 a R-15 del Contexto, dichas para cualquier entidad:
   - Título: «Nuevo <entidad>» en new y «Editar <entidad>» en edit.
   - new: campos vacíos; botones «Cancelar» y «Guardar».
   - edit: vuelve a leer la entidad de la API al abrirse; botones «Cancelar», «Guardar» y «Dar de
-    baja».
+    borrado».
   - «Cancelar» cierra sin guardar. «Guardar» es uno solo: guarda (alta o modificación) y, si va
     bien, cierra y el listado se recarga, sin ningún mensaje.
   - Un `mlt-mensajes` abajo, junto a los botones, con las validaciones de Angular y de la API en el
     mismo formato. Si algo falla, el diálogo sigue abierto y lo escrito se conserva.
-- **Dar de baja**: pide antes confirmación con el diálogo común de confirmación (encima del
+- **Borrar**: pide antes confirmación con el diálogo común de confirmación (encima del
   detalle). La confirmación es solo una pregunta, con «Cancelar» y «Aceptar», se cierra con
-  cualquiera de los dos y no lleva `mlt-mensajes`. Si la baja va bien, se cierra el detalle y el
+  cualquiera de los dos y no lleva `mlt-mensajes`. Si el borrado va bien, se cierra el detalle y el
   listado se recarga; si falla, el mensaje sale en el `mlt-mensajes` del detalle.
 
 ### API: verbos y respuestas de un CRUD
@@ -212,7 +212,7 @@ Por eso **todo validador lleva su `message`**, con el nombre del campo dentro.
   la pregunta, «Cancelar» y «Aceptar» con `[mat-dialog-close]`, `role: 'alertdialog'`, sin
   `mlt-mensajes`) y `ConfirmacionService.open(config: ConfiguracionDialogo, texto: string):
   Promise<boolean>`: `true` solo con «Aceptar»; «Cancelar», ×, Escape o pulsar fuera dan `false`.
-  Es genérico: sirve para cualquier acción que haya que confirmar, no solo para dar de baja.
+  Es genérico: sirve para cualquier acción que haya que confirmar, no solo para borrar.
 
 ### features/: rutas y listado
 
@@ -259,7 +259,7 @@ export class ProductoListado {
 ### features/: el detalle
 
 El servicio solo recibe el `id` y pone él el título según el modo, porque el título lo fija la regla
-de pantalla y no quien lo abre. Devuelve `true` si se ha guardado o dado de baja (el listado tiene
+de pantalla y no quien lo abre. Devuelve `true` si se ha guardado o borrado (el listado tiene
 que recargarse) y `false` si se ha cancelado o cerrado.
 
 ```typescript
@@ -323,7 +323,7 @@ export class ProductoDetalle {
 
   async borrar(): Promise<void> {
     const producto = this.producto();
-    if (!(await this.confirmacion.open({ titulo: `¿Dar de baja ${producto.nombre}?` }, 'Esto no se puede deshacer.'))) {
+    if (!(await this.confirmacion.open({ titulo: `¿Borrar ${producto.nombre}?` }, 'Esto no se puede deshacer.'))) {
       return;
     }
     this.productoApi.borrar(this.id()!).subscribe({
@@ -343,7 +343,7 @@ La plantilla: `mlt-dialogo` con `datos.titulo`; en modo edit, el formulario dent
 `ng-template` evita repetirlo). Los campos calculados (fecha de alta) solo en edit, con
 `mlt-campo-lectura`. Cada campo editable es un `mlt-campo-edicion [formField]`. Abajo,
 `mlt-mensajes [mensajes]="mensajes()"` y los botones «Cancelar», «Guardar» y, solo en edit, «Dar de
-baja».
+borrado».
 
 - La validación se comprueba a mano al pulsar «Guardar» (`formulario().invalid()`) y no con
   `submit()` de Signal Forms, porque los errores no se pintan en los campos sino en `mlt-mensajes`.
@@ -361,7 +361,7 @@ Cada CRUD lleva estos tres `.spec.ts`, cada uno con su plantilla:
 - **`<entidad>-detalle.spec.ts`**: título y botones de cada modo; en edit carga la entidad; con una
   validación que falla, rellena `mensajes` y no llama a la API; «Guardar» llama a `crear` en new y a
   `modificar` en edit y, si va bien, cierra con `true`; si la API falla, muestra sus mensajes y no
-  cierra; «Dar de baja» no borra si la confirmación da `false`, y si da `true` borra y cierra con
+  cierra; «Borrar» no borra si la confirmación da `false`, y si da `true` borra y cierra con
   `true`; «Cancelar» cierra con `false`.
 
 ### Huecos de las plantillas
@@ -388,7 +388,7 @@ campo.
   `description`, índice de los ficheros del tema al principio). Contenido: qué es un CRUD («también
   llamado mantenimiento»); la estructura de ficheros; las reglas de pantalla; el servicio y el modelo
   de `api/`; `mensajesFormulario()`; `mlt-campo-edicion` con `[formField]` y la confirmación; rutas y
-  listado; el detalle y su flujo (guardar, dar de baja, cancelar); los tests; los huecos de las
+  listado; el detalle y su flujo (guardar, borrar, cancelar); los tests; los huecos de las
   plantillas y cómo se genera un CRUD nuevo con ellas. Todo como en el «Cuerpo» de este plan,
   enlazando a `../arquitectura.md` y a `../../api.md` en vez de repetir lo que ya dicen, y citando
   los ADR de `ADR.md` del tema donde se aplican. Hecho: existe, su frontmatter es YAML válido y su
@@ -484,7 +484,7 @@ ADR propuestos para `comun/front/crud/ADR.md`:
 ```markdown
 ## ADR-01 · El detalle de un CRUD es un diálogo sobre el listado, sin ruta propia
 
-**Contexto:** un CRUD necesita una pantalla para dar de alta, ver, modificar y dar de baja cada
+**Contexto:** un CRUD necesita una pantalla para dar de alta, ver, modificar y borrar cada
 registro, y hay que decidir si es una página con su ruta o algo que se abre desde el listado.
 **Decisión:** el detalle es un diálogo (`features/<entidad>/dialogos/<entidad>-detalle/`) que se abre
 encima del listado, con dos modos: `new` (sin `id`) y `edit` (con `id`). Sirve a la vez para ver y
@@ -493,7 +493,7 @@ para modificar, con un solo botón «Guardar». El listado es la única ruta de 
 detrás y hay que volver a él y recargarlo a mano. Un detalle de solo lectura con una pantalla de
 edición aparte: una pantalla de más para lo mismo.
 **Consecuencias:** las URL de la aplicación no llevan a un registro concreto. El servicio del
-detalle devuelve `true` cuando el listado tiene que recargarse (se ha guardado o dado de baja).
+detalle devuelve `true` cuando el listado tiene que recargarse (se ha guardado o borrado).
 
 ## ADR-02 · Los formularios se hacen con Signal Forms
 

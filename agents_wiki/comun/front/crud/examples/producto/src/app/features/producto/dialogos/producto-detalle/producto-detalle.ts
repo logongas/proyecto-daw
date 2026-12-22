@@ -77,7 +77,7 @@ export class ProductoDetalle {
 
   async borrar(): Promise<void> {
     const producto = this.producto();
-    const titulo = `¿Dar de baja a ${producto.nombre}?`;
+    const titulo = `¿Borrar a ${producto.nombre}?`;
     if (
       !(await this.confirmacion.open(
         { titulo },

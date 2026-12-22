@@ -147,7 +147,7 @@ export class ProductoApi {
 
 Los datos se leen de `data` (`recurso.value()?.data`). Ningún interceptor desenvuelve la respuesta.
 
-Las operaciones que cambian algo en el servidor (alta, modificación, baja, entrar, salir) no son un `httpResource`: usan `HttpClient` y devuelven el `Observable<ApiResponse<T>>` entero, al que se suscribe quien llama para cerrar el diálogo o mostrar `mensajesError()`. Un servicio sin lista ni detalle, como el de la sesión (`api/sesion/`), solo tiene de estos.
+Las operaciones que cambian algo en el servidor (alta, modificación, borrado, entrar, salir) no son un `httpResource`: usan `HttpClient` y devuelven el `Observable<ApiResponse<T>>` entero, al que se suscribe quien llama para cerrar el diálogo o mostrar `mensajesError()`. Un servicio sin lista ni detalle, como el de la sesión (`api/sesion/`), solo tiene de estos.
 
 ## Proxy de la API
 
@@ -199,7 +199,7 @@ No hay un componente propio por cada componente de Material. Se crea solo si **M
 | `mlt-recurso` | `mlt-cargando` y `mlt-mensajes` | Recibe un `httpResource` de un `ApiResponse`: la barra mientras carga, sus `messages` (o `mensajesError()` si falla) y el contenido solo cuando hay respuesta, al que pasa su `data` |
 | `mlt-pagina` | HTML propio | Está en `layout/`. Marco de cada página: coloca uno debajo de otro su título y su contenido |
 | `mlt-dialogo` | `mat-dialog-close` | Marco de todos los diálogos: título y cerrar (× y Escape; pulsar fuera no cierra) |
-| Diálogo de confirmación (`shared/ui/dialogos/confirmacion/`) | `mlt-dialogo` | Una pregunta con «Cancelar» y «Aceptar». `ConfirmacionService.open(config, texto)` devuelve `Promise<boolean>`: `true` solo con «Aceptar». Sirve para cualquier acción que haya que confirmar (la baja en un CRUD) |
+| Diálogo de confirmación (`shared/ui/dialogos/confirmacion/`) | `mlt-dialogo` | Una pregunta con «Cancelar» y «Aceptar». `ConfirmacionService.open(config, texto)` devuelve `Promise<boolean>`: `true` solo con «Aceptar». Sirve para cualquier acción que haya que confirmar (el borrado en un CRUD) |
 | `mlt-titulo`, `mlt-texto`, `mlt-mensajes`, `mlt-campo-lectura` | HTML propio | Material no tiene nada parecido |
 
 **Excepción: los botones.** `<button boton>` no usa `matButton`: tiene su propio CSS con BEM y tokens, con las medidas y estados de Material 3. Ese CSS es global y va por atributo en `styles/s04_components/_boton.scss` (`button[boton]`), así que **no se importa en los `imports` de ningún componente**: Angular ignora en silencio un atributo que no casa con ninguna directiva y un componente con `styles` propios no llegaría a los botones de los demás. La directiva `boton` solo añade la clase `c-boton` y es opcional.

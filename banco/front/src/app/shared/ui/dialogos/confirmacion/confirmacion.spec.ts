@@ -7,7 +7,7 @@ import { Confirmacion, DatosConfirmacion } from './confirmacion';
 import { ConfirmacionService } from './confirmacion-service';
 
 describe('Confirmacion', () => {
-  const datos: DatosConfirmacion = { titulo: '¿Dar de baja Mesa?', texto: 'Esto no se puede deshacer.' };
+  const datos: DatosConfirmacion = { titulo: '¿Borrar Mesa?', texto: 'Esto no se puede deshacer.' };
   let dialogRef: { close: ReturnType<typeof vi.fn> };
 
   function botones(elemento: HTMLElement): HTMLButtonElement[] {
@@ -29,7 +29,7 @@ describe('Confirmacion', () => {
     fixture.detectChanges();
     const elemento: HTMLElement = fixture.nativeElement;
 
-    expect(elemento.textContent).toContain('¿Dar de baja Mesa?');
+    expect(elemento.textContent).toContain('¿Borrar Mesa?');
     expect(elemento.textContent).toContain('Esto no se puede deshacer.');
   });
 
@@ -76,12 +76,12 @@ describe('ConfirmacionService', () => {
   it('abre la confirmación como alertdialog con el título y el texto', async () => {
     dialog.open.mockReturnValue({ afterClosed: () => of(true) });
 
-    await servicio.open({ titulo: '¿Dar de baja Mesa?' }, 'Esto no se puede deshacer.');
+    await servicio.open({ titulo: '¿Borrar Mesa?' }, 'Esto no se puede deshacer.');
 
     expect(dialog.open).toHaveBeenCalledWith(
       Confirmacion,
       expect.objectContaining({
-        data: { titulo: '¿Dar de baja Mesa?', texto: 'Esto no se puede deshacer.' },
+        data: { titulo: '¿Borrar Mesa?', texto: 'Esto no se puede deshacer.' },
         role: 'alertdialog',
       }),
     );

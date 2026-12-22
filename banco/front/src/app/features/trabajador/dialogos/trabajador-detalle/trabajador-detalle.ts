@@ -74,7 +74,7 @@ export class TrabajadorDetalle {
 
   async borrar(): Promise<void> {
     const trabajador = this.trabajador();
-    const titulo = `¿Dar de baja a ${trabajador.nombre} ${trabajador.apellidos}?`;
+    const titulo = `¿Borrar a ${trabajador.nombre} ${trabajador.apellidos}?`;
     if (!(await this.confirmacion.open({ titulo }, 'Se borrará el trabajador. Esto no se puede deshacer.'))) {
       return;
     }

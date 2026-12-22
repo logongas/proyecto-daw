@@ -263,7 +263,7 @@ describe('ProductoDetalle', () => {
       await componente.borrar();
 
       expect(confirmacion.open).toHaveBeenCalledWith(
-        { titulo: '¿Dar de baja a Mesa?' },
+        { titulo: '¿Borrar a Mesa?' },
         'Se borrará el producto. Esto no se puede deshacer.',
       );
       expect(borrar).not.toHaveBeenCalled();
@@ -280,7 +280,7 @@ describe('ProductoDetalle', () => {
       expect(dialogRef.close).toHaveBeenCalledWith(true);
     });
 
-    it('si la baja falla, muestra sus mensajes en el detalle y no cierra', async () => {
+    it('si el borrado falla, muestra sus mensajes en el detalle y no cierra', async () => {
       const mensajes: ResultMessage[] = [
         { severity: 'ERROR', message: 'El producto tiene pedidos' },
       ];

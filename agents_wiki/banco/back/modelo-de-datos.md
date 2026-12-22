@@ -1,5 +1,5 @@
 ---
-description: "Tablas de la base de datos del banco y sus migraciones de Flyway: tabla trabajador sin baja lógica, índices únicos y trabajador inicial"
+description: "Tablas de la base de datos del banco y sus migraciones de Flyway: tabla trabajador sin borrado lógico, índices únicos y trabajador inicial"
 ---
 
 # Modelo de datos
@@ -20,7 +20,7 @@ Una fila por trabajador del panel (módulo `trabajador`). Migración `V1__trabaj
 | `contrasena` | `VARCHAR(100)`, obligatoria | El hash BCrypt, nunca la contraseña en claro (un hash BCrypt son 60 caracteres) |
 | `fecha_alta` | `DATE`, obligatoria | El día del alta, que no cambia nunca |
 
-- **Sin baja lógica**: no hay columna de «dado de baja». Dar de baja un trabajador borra su fila (`DELETE`), y su email y su DNI se pueden volver a usar.
+- **Sin borrado lógico**: no hay columna de «borrado». Borrar un trabajador borra su fila (`DELETE`), y su email y su DNI se pueden volver a usar.
 - **Índices únicos** `uk_trabajador_email` y `uk_trabajador_dni`: no hay dos trabajadores con el mismo email ni con el mismo DNI. El servicio ya lo comprueba y responde `422` con un mensaje por campo; el índice es la última barrera si dos altas coinciden a la vez.
 - Los nombres de columna son `snake_case` (`fecha_alta`); los de los campos Java, `camelCase` (`fechaAlta`). La conversión se hace a mano en el DAO (`TrabajadorDaoImpl`).
 

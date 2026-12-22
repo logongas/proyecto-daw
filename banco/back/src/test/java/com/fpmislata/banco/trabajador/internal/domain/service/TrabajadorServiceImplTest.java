@@ -214,8 +214,8 @@ class TrabajadorServiceImplTest {
     @Test
     void borrarseAsiMismoEstaProhibido() {
         BusinessRuleException e = assertThrows(BusinessRuleException.class, () -> service.borrar(luis.id(), luis.id()));
-        assertEquals("BAJA_PROPIA", mensajes(e).get(0).code());
-        assertEquals("No puedes darte de baja a ti mismo", mensajes(e).get(0).message());
+        assertEquals("BORRADO_PROPIO", mensajes(e).get(0).code());
+        assertEquals("No puedes borrarte a ti mismo", mensajes(e).get(0).message());
         assertTrue(repository.buscarPorId(luis.id()).isPresent());
     }
 

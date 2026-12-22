@@ -70,13 +70,13 @@ con sentido común y **se apunta en [tareas/registro.md](tareas/registro.md)**.
     nombre, apellidos, DNI y email (VAL-01, VAL-13, VAL-14, VAL-02 y sus gemelos de modificar), `pattern`
     `^\d{8}[A-Z]$` «El DNI no es válido», `email` «El email no es válido», contraseña `required` «Escribe la
     contraseña» **solo en modo new** y `minLength(8)` «La contraseña debe tener al menos 8 caracteres» (en edit
-    vacía se permite, VAL-11); botones «Cancelar», «Guardar» y, en edit, «Dar de baja».
-  - P-06 confirmación de baja con el `ConfirmacionService`: título «¿Dar de baja a <nombre> <apellidos>?» y
+    vacía se permite, VAL-11); botones «Cancelar», «Guardar» y, en edit, «Borrar».
+  - P-06 confirmación de borrado con el `ConfirmacionService`: título «¿Borrar a <nombre> <apellidos>?» y
     texto «Se borrará el trabajador. Esto no se puede deshacer.»; si la API responde el `422` de VAL-12, el
     mensaje sale en el `mlt-mensajes` del detalle, que sigue abierto (ESC-20).
   - Tests de las plantillas (`trabajador-listado.spec.ts`, `trabajador-detalle.spec.ts`) rellenados con los
     campos y validadores del trabajador, más: la contraseña sale vacía en edit; en edit con la contraseña vacía
-    sí guarda; un `422` de baja propia se enseña y no cierra.
+    sí guarda; un `422` de borrado propio se enseña y no cierra.
   - **Hecho cuando**: `npx ng build` y `npx ng test --watch=false` en `banco/front` pasan.
 
 - [✅] **Comprobar la fase.** Desde la raíz: `just build`, `just test-offline-fast`, `just start`,
@@ -87,8 +87,8 @@ con sentido común y **se apunta en [tareas/registro.md](tareas/registro.md)**.
 
 - [✅] **Actualizar la wiki de la fase**, con el skill `k-wiki` y a partir del código real, lo que pide la
       sección «Documentación» de la [spec](spec.md) para el dominio y las pantallas:
-      `banco/dominio/glosario.md` (trabajador, panel, dar de baja), `banco/dominio/usuarios.md` (el trabajador,
-      sus datos, quién gestiona a quién, nadie se da de baja a sí mismo, el inicial) y
+      `banco/dominio/glosario.md` (trabajador, panel, borrar), `banco/dominio/usuarios.md` (el trabajador,
+      sus datos, quién gestiona a quién, nadie se borra a sí mismo, el inicial) y
       `banco/dominio/pantallas/TEMA.md` (portada, entrar al panel, panel con su menú, CRUD de trabajadores);
       `banco/front/arquitectura.md` (árbol de rutas, zonas públicas y privadas, marco del panel, login,
       `core/auth` con `GET /api/Sesion`), `banco/front/glosario.md` si hace falta, y las correcciones de

@@ -205,13 +205,13 @@ class TrabajadorControllerTest {
 
     @Test
     void borrarseASiMismoEs422() throws Exception {
-        doThrow(new BusinessRuleException(ResultMessage.error("id", "BAJA_PROPIA", "No puedes darte de baja a ti mismo")))
+        doThrow(new BusinessRuleException(ResultMessage.error("id", "BORRADO_PROPIO", "No puedes borrarte a ti mismo")))
                 .when(useCase).borrar(1, 1);
 
         mvc.perform(delete("/api/Trabajador/1")
                         .requestAttr(SesionActual.ATRIBUTO, new SesionActual(TipoUsuario.TRABAJADOR, 1)))
                 .andExpect(status().isUnprocessableContent())
-                .andExpect(jsonPath("$.messages[0].message").value("No puedes darte de baja a ti mismo"));
+                .andExpect(jsonPath("$.messages[0].message").value("No puedes borrarte a ti mismo"));
     }
 
 }

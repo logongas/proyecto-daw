@@ -23,7 +23,7 @@ Un CRUD de [los verbos comunes](../../comun/api.md#operaciones-de-un-crud) sobre
 | Leer | `GET /api/Trabajador/{id}` | | El trabajador |
 | Alta | `POST /api/Trabajador` | `nombre`, `apellidos`, `dni`, `email` y `contrasena` | El trabajador creado, con su `id` y `fechaAlta` de hoy |
 | Modificación | `PUT /api/Trabajador/{id}` | Lo mismo, con `contrasena` opcional | El trabajador modificado |
-| Baja | `DELETE /api/Trabajador/{id}` | | `null` |
+| Borrado | `DELETE /api/Trabajador/{id}` | | `null` |
 
 - El `id` y la `fechaAlta` del cuerpo se ignoran: el `id` es el de la ruta y la fecha de alta no cambia.
 - **Contraseña**: en el alta es obligatoria. En la modificación, vacía o ausente conserva la que tenía; si se escribe, la sustituye. Tiene al menos 8 caracteres si se escribe.
@@ -52,7 +52,7 @@ Un `id` que no es un número también es un `400` (`FORMATO_INVALIDO`).
 | `DNI_INVALIDO` | `dni` | No son 8 dígitos y la letra mayúscula que le corresponde (`DniUtil`, que además rechaza los NIF de prueba `00000000T`, `00000001R` y `99999999R`). Se comprueba antes que los duplicados y, si falla, sale solo |
 | `EMAIL_DUPLICADO` | `email` | Otro trabajador ya tiene ese email |
 | `DNI_DUPLICADO` | `dni` | Otro trabajador ya tiene ese DNI |
-| `BAJA_PROPIA` | global | Se da de baja el trabajador conectado: nadie se da de baja a sí mismo. Se comprueba antes que el `404` |
+| `BORRADO_PROPIO` | global | Se intenta borrar el trabajador conectado: nadie se borra a sí mismo. Se comprueba antes que el `404` |
 
 `EMAIL_DUPLICADO` y `DNI_DUPLICADO` van juntos en la misma respuesta si ocurren a la vez. Modificar un trabajador sin cambiarle el email o el DNI no es un duplicado.
 

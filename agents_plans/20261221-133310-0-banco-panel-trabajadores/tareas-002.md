@@ -33,15 +33,15 @@ spec.
     `DniUtil.isValid`, CC-02 fecha de alta de hoy, contraseña cifrada con BCrypt), leer uno (`NotFoundException`
     si no existe), listar, modificar (VAL-10 y VAL-20 permitiendo el email y el DNI propios, VAL-19, RN-02
     contraseña vacía o nula conserva la anterior, RN-03 la fecha de alta no cambia), borrar (VAL-12: si el id es
-    el del trabajador conectado, `BusinessRuleException` «No puedes darte de baja a ti mismo»; RN-04) y
+    el del trabajador conectado, `BusinessRuleException` «No puedes borrarte a ti mismo»; RN-04) y
     comprobar credenciales (VAL-23 «No hay ningún trabajador con ese email» en `email`, VAL-24 «La contraseña no
     es correcta» en `contrasena`). Errores de negocio con `BusinessRuleException` y un `ResultMessage` con
-    `field` y un `code` en mayúsculas (`EMAIL_DUPLICADO`, `DNI_DUPLICADO`, `DNI_INVALIDO`, `BAJA_PROPIA`,
+    `field` y un `code` en mayúsculas (`EMAIL_DUPLICADO`, `DNI_DUPLICADO`, `DNI_INVALIDO`, `BORRADO_PROPIO`,
     `EMAIL_NO_EXISTE`, `CONTRASENA_INCORRECTA`). El cifrado BCrypt, en una clase pequeña de `shared.util`
     (el dominio solo importa `shared.util` y `shared.exception`).
   - Tests unitarios del servicio (con Mockito o un repositorio falso en memoria): cada VAL, RN y RES de la spec
     con los ejemplos de la spec (34567890V válido, 34567890A y 3456789V no; email y DNI duplicados en alta y en
-    modificación; guardar sin cambiar el propio email/DNI; contraseña vacía al modificar; baja propia).
+    modificación; guardar sin cambiar el propio email/DNI; contraseña vacía al modificar; borrado propio).
   - **Hecho cuando**: `mvn -q test` en `banco/back` pasa (también los tests de arquitectura) y, con la base de
     datos arrancada (`just start`), el back arranca sin errores de Flyway y la tabla tiene al Administrador
     (`mariadb -h127.0.0.1 -P3307 -ubanco -pbanco banco -e 'select * from trabajador'`).
@@ -117,7 +117,7 @@ spec.
       `/api/Sesion`, `just stop`. Todo en verde; si no, arreglarlo y apuntarlo en el registro.
 
 - [✅] **Actualizar la wiki de la fase**, con el skill `k-wiki` y a partir del código real:
-      `banco/back/modelo-de-datos.md` (nueva: tabla `trabajador`, sin baja lógica, índices únicos, trabajador
+      `banco/back/modelo-de-datos.md` (nueva: tabla `trabajador`, sin borrado lógico, índices únicos, trabajador
       inicial por migración), `banco/back/seguridad.md` (cómo es de verdad la sesión: cookie `sesion`, JWT HS256
       sin `exp`, `banco.jwt.clave`, filtro, rutas públicas, BCrypt, `ComprobadorUsuario`),
       `banco/comun/api.md` (rutas de `Trabajador` y `Sesion` con sus cuerpos, respuestas y `code` de error),

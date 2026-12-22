@@ -46,7 +46,7 @@ public record TarjetaCargo(String idOperacion) {
 }
 ```
 
-`importe` es lo cobrado entero, sin comisión; `referencia`, el número de pedido de la tienda, que va en el movimiento, con la fecha de llegada. El abono se ignora si el banco no tiene ese `fuc`, si la `terminal` no es de ese comercio, si el comercio está de baja y su cuenta está cerrada (ADR-03 de [`comun/ADR.md`](../ADR.md)), o si ya se abonó ese `idOperacion`.
+`importe` es lo cobrado entero, sin comisión; `referencia`, el número de pedido de la tienda, que va en el movimiento, con la fecha de llegada. El abono se ignora si el banco no tiene ese `fuc`, si la `terminal` no es de ese comercio, si el comercio está borrado y su cuenta está cerrada (ADR-03 de [`comun/ADR.md`](../ADR.md)), o si ya se abonó ese `idOperacion`.
 
 ```java
 public record ComercioAbono(String idOperacion, String fuc, String terminal, BigDecimal importe, String referencia) {

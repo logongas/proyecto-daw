@@ -78,7 +78,7 @@ export class __Entidad__Detalle {
   async borrar(): Promise<void> {
     const __entidadCamel__ = this.__entidadCamel__();
     // CAMPOS: la pregunta y su texto los fija la especificación, con el campo que identifica la entidad
-    const titulo = `¿Dar de baja a ${__entidadCamel__.nombre}?`;
+    const titulo = `¿Borrar a ${__entidadCamel__.nombre}?`;
     if (!(await this.confirmacion.open({ titulo }, 'Esto no se puede deshacer.'))) {
       return;
     }

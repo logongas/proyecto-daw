@@ -61,7 +61,7 @@ public class TrabajadorServiceImpl implements TrabajadorService {
     @Override
     public void borrar(long id, long idConectado) {
         if (id == idConectado) {
-            throw new BusinessRuleException(ResultMessage.error(null, "BAJA_PROPIA", "No puedes darte de baja a ti mismo"));
+            throw new BusinessRuleException(ResultMessage.error(null, "BORRADO_PROPIO", "No puedes borrarte a ti mismo"));
         }
         leer(id);
         repository.borrar(id);

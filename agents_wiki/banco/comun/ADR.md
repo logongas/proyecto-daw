@@ -20,9 +20,9 @@ description: "Decisiones que afectan a front y back"
 
 ## ADR-03 · Un abono que no se puede ingresar se ignora
 
-**Contexto:** la especificación dice que los mensajes de VISA se hacen siempre. Pero un `comercio.abono` puede llegar para un FUC que el banco no tiene, para una terminal que no es de ese comercio, o para un comercio de baja cuya cuenta ya se ha cerrado (un comercio de baja no impide cerrar su cuenta). En esos casos no hay una cuenta abierta en la que ingresarlo.
+**Contexto:** la especificación dice que los mensajes de VISA se hacen siempre. Pero un `comercio.abono` puede llegar para un FUC que el banco no tiene, para una terminal que no es de ese comercio, o para un comercio borrado cuya cuenta ya se ha cerrado (un comercio borrado no impide cerrar su cuenta). En esos casos no hay una cuenta abierta en la que ingresarlo.
 **Decisión:** en esos tres casos el abono se ignora y el dinero no entra en ninguna cuenta, aunque VISA dé el pago por autorizado. Es una desviación consciente de la especificación.
-**Alternativas descartadas:** no dejar cerrar una cuenta en la que cobre un comercio, aunque esté de baja, porque obliga a la empresa a cambiar de cuenta un comercio que ya no usa; ingresarlo en la cuenta cerrada, porque rompe la regla de que una cuenta cerrada tiene siempre saldo 0 €.
+**Alternativas descartadas:** no dejar cerrar una cuenta en la que cobre un comercio, aunque esté borrado, porque obliga a la empresa a cambiar de cuenta un comercio que ya no usa; ingresarlo en la cuenta cerrada, porque rompe la regla de que una cuenta cerrada tiene siempre saldo 0 €.
 **Consecuencias:** se aplica en [colas](integraciones/colas.md#bancocomercioabonobanco).
 
 ## ADR-04 · VISA no es un cliente: su API key es una sola, pública, para todo el proyecto

@@ -5,7 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { ConfiguracionDialogo } from '../../componentes/dialogo/dialogo';
 import { Confirmacion, DatosConfirmacion } from './confirmacion';
 
-/** Genérico: sirve para cualquier acción que haya que confirmar, no solo para dar de baja. */
+/** Genérico: sirve para cualquier acción que haya que confirmar, no solo para borrar. */
 @Injectable({ providedIn: 'root' })
 export class ConfirmacionService {
   private readonly dialog = inject(MatDialog);

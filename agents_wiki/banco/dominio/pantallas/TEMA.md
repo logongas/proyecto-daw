@@ -10,7 +10,7 @@ El recorrido que hay hecho: la portada, la entrada al panel, el panel con su men
 
 - [Portada y entrada al panel](acceso.md): la portada pública, «Entrar al panel» con sus mensajes por campo, y salir.
 - [Panel](panel.md): la pantalla principal con la cabecera, el menú lateral con sus opciones activas y desactivadas, y la bienvenida.
-- [Trabajadores](trabajadores.md): el listado, el detalle en modo new y edit, las validaciones con sus textos y la baja con confirmación.
+- [Trabajadores](trabajadores.md): el listado, el detalle en modo new y edit, las validaciones con sus textos y el borrado con confirmación.
 
 ## Cómo se recorren
 

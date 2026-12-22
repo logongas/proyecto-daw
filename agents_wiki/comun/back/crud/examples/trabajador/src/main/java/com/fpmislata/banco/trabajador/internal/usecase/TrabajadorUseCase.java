@@ -36,7 +36,7 @@ public class TrabajadorUseCase {
         return service.modificar(id, datos, contrasena);
     }
 
-    /** @param idConectado el trabajador que hace la baja (el de la sesión) */
+    /** @param idConectado el trabajador que borra (el de la sesión) */
     @Transactional
     public void borrar(long id, long idConectado) {
         service.borrar(id, idConectado);

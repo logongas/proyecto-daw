@@ -1,5 +1,5 @@
 ---
-description: Quién usa el panel del banco hoy, el trabajador, con qué datos se guarda, qué puede hacer, quién gestiona a quién, que nadie se da de baja a sí mismo y cuál es el trabajador inicial
+description: Quién usa el panel del banco hoy, el trabajador, con qué datos se guarda, qué puede hacer, quién gestiona a quién, que nadie se borra a sí mismo y cuál es el trabajador inicial
 ---
 
 # Usuarios
@@ -26,12 +26,12 @@ Un trabajador puede:
 - Ver el listado de trabajadores, ordenado por apellidos y, con los mismos apellidos, por nombre.
 - Dar de alta un trabajador.
 - Modificar el nombre, los apellidos, el DNI, el email y la contraseña de **cualquier** trabajador, no solo los suyos. En la modificación la contraseña es opcional: si se deja vacía, se conserva la que tenía.
-- Dar de baja a un trabajador, que lo borra.
+- Borrar a un trabajador.
 
-**Nadie se da de baja a sí mismo.** Así el panel nunca se queda sin trabajadores. Si el trabajador conectado intenta darse de baja, el botón «Borrar» de su detalle está disponible y pide la confirmación como con cualquier otro, pero al aceptarla sale «No puedes darte de baja a ti mismo» en su propio detalle y no se borra nada.
+**Nadie se borra a sí mismo.** Así el panel nunca se queda sin trabajadores. Si el trabajador conectado intenta borrarse, el botón «Borrar» de su detalle está disponible y pide la confirmación como con cualquier otro, pero al aceptarla sale «No puedes borrarte a ti mismo» en su propio detalle y no se borra nada.
 
 ## El trabajador inicial
 
 Al instalar el banco existe un solo trabajador, para poder entrar la primera vez: Administrador Banco Mislata, DNI `12345678Z`, email `admin@bancomislata.es`, contraseña `admin1234` y fecha de alta el día de la instalación. El motivo de que no sea `admin` / `admin` está en el [ADR-02](../comun/ADR.md).
 
-Es un trabajador como los demás: se puede modificar y, desde la sesión de otro trabajador, dar de baja.
+Es un trabajador como los demás: se puede modificar y, desde la sesión de otro trabajador, borrar.

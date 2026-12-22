@@ -7,7 +7,7 @@ import { DatosProductoDetalle, ProductoDetalle } from './producto-detalle';
 /**
  * Única forma de abrir el detalle. Solo recibe el `id` y pone él el título según el modo,
  * porque el título lo fija la regla de pantalla y no quien lo abre.
- * Devuelve `true` si se ha guardado o dado de baja (el listado tiene que recargarse)
+ * Devuelve `true` si se ha guardado o borrado (el listado tiene que recargarse)
  * y `false` si se ha cancelado o cerrado.
  */
 @Injectable({ providedIn: 'root' })

@@ -1,5 +1,5 @@
 ---
-description: La gestión de los trabajadores en el panel, con el listado, el detalle en modo new y edit con sus campos y validaciones, y la baja con confirmación y sus mensajes
+description: La gestión de los trabajadores en el panel, con el listado, el detalle en modo new y edit con sus campos y validaciones, y el borrado con confirmación y sus mensajes
 ---
 
 # Trabajadores
@@ -56,14 +56,14 @@ Solo el servidor comprueba lo que sigue, y sus mensajes salen en el mismo panel:
 
 Si el DNI no es válido, el servidor no llega a comprobar si el email o el DNI están repetidos. Si los dos están repetidos, salen los dos mensajes a la vez.
 
-Si mientras tanto otro trabajador lo ha dado de baja, al abrir, guardar o borrar su detalle sale «No existe el trabajador» seguido de su número interno.
+Si mientras tanto otro trabajador lo ha borrado, al abrir, guardar o borrar su detalle sale «No existe el trabajador» seguido de su número interno.
 
-## Dar de baja
+## Borrar
 
 El botón «Borrar» del detalle (modo edit) abre una confirmación encima del diálogo:
 
-- Título «¿Dar de baja a Carmen Soler?» (con el nombre y los apellidos del trabajador).
+- Título «¿Borrar a Carmen Soler?» (con el nombre y los apellidos del trabajador).
 - Texto «Se borrará el trabajador. Esto no se puede deshacer.»
 - Botones «Cancelar» y «Aceptar». Con «Aceptar» se borra, se cierra el detalle y el listado sale al día.
 
-Si es el trabajador conectado, la confirmación se cierra y en el panel de mensajes del detalle, que sigue abierto, sale «No puedes darte de baja a ti mismo». No se borra nada.
+Si es el trabajador conectado, la confirmación se cierra y en el panel de mensajes del detalle, que sigue abierto, sale «No puedes borrarte a ti mismo». No se borra nada.

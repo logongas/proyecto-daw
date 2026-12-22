@@ -20,7 +20,7 @@ public interface TrabajadorService {
      */
     Trabajador modificar(long id, Trabajador datos, String contrasena);
 
-    /** @param idConectado el trabajador que da de baja: no puede ser el mismo */
+    /** @param idConectado el trabajador que borra: no puede ser el mismo */
     void borrar(long id, long idConectado);
 
     /** Devuelve el trabajador si el email existe y la contraseña (en claro) es la suya. */

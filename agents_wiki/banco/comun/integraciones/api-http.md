@@ -120,7 +120,7 @@ public record ComercioVisa(String fuc, String nombre, List<String> terminales) {
 }
 ```
 
-**404** sin cuerpo: el banco no tiene ese comercio (también si está dado de baja).
+**404** sin cuerpo: el banco no tiene ese comercio (también si está borrado).
 
 ## POST /api/visa/tarjetas/retenciones
 

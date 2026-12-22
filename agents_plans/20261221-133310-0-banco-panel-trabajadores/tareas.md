@@ -206,8 +206,8 @@ Ninguna: el usuario pidió que no se le preguntara y las dudas se han resuelto e
 - **Datos iniciales** (`banco/comun/compilar-y-arrancar.md`, ADR-05 de `banco/comun/ADR.md`): dicen que Flyway
   crea la fila del banco propio; aquí no hay entidad Banco (fuera de alcance de la spec), así que solo se crea
   el trabajador inicial.
-- **Texto de la confirmación de baja** (ejemplo del tema CRUD: «¿Dar de baja <nombre>?» / «Esto no se puede
-  deshacer.»): manda P-06 de la spec, «¿Dar de baja a Carmen Soler?» / «Se borrará el trabajador. Esto no se
+- **Texto de la confirmación de borrado** (ejemplo del tema CRUD: «¿Borrar <nombre>?» / «Esto no se puede
+  deshacer.»): manda P-06 de la spec, «¿Borrar a Carmen Soler?» / «Se borrará el trabajador. Esto no se
   puede deshacer.».
 
 ## Descartado

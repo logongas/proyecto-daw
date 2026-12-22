@@ -42,7 +42,7 @@ public interface TrabajadorHttpApi {
     ApiResponse<TrabajadorResponse> modificar(@PathVariable("id") long id,
                                               @Valid @RequestBody TrabajadorModificacionRequest request);
 
-    @Operation(summary = "Da de baja un trabajador; 404 si no existe, 422 si es el conectado")
+    @Operation(summary = "Borra un trabajador; 404 si no existe, 422 si es el conectado")
     @DeleteMapping("/{id}")
     ApiResponse<Void> borrar(@PathVariable("id") long id,
                              @Parameter(hidden = true) @RequestAttribute(SesionActual.ATRIBUTO) SesionActual sesion);
