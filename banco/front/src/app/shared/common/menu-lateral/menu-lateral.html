@@ -1,6 +1,6 @@
 <mat-nav-list aria-label="Menú del panel">
   @for (opcion of antes; track opcion.texto) {
-    <a mat-list-item class="menu-lateral__opcion--desactivada" [disabled]="true">
+    <a mat-list-item class="menu-lateral__opcion--desactivada" role="link" [attr.aria-label]="opcion.texto" [disabled]="true">
       <mat-icon matListItemIcon aria-hidden="true">{{ opcion.icono }}</mat-icon>
       {{ opcion.texto }}
     </a>
@@ -12,7 +12,7 @@
   </a>
 
   @for (opcion of despues; track opcion.texto) {
-    <a mat-list-item class="menu-lateral__opcion--desactivada" [disabled]="true">
+    <a mat-list-item class="menu-lateral__opcion--desactivada" role="link" [attr.aria-label]="opcion.texto" [disabled]="true">
       <mat-icon matListItemIcon aria-hidden="true">{{ opcion.icono }}</mat-icon>
       {{ opcion.texto }}
     </a>
