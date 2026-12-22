@@ -8,7 +8,7 @@
     "estado": "borrador"
   },
   "titulo": "Banco Mislata · Panel y trabajadores",
-  "resumen": "La portada del banco lleva al panel de los trabajadores con «Acceso de trabajadores». La pantalla de entrada pide email y contraseña y los comprueba; el trabajador queda conectado hasta que sale. El panel tiene un menú lateral con todas sus opciones; solo funcionan «Trabajadores» y «Salir». En «Trabajadores» se ve el listado, se da de alta un trabajador, se modifican sus datos (nombre, apellidos, DNI, email y contraseña) en su detalle y se le da de baja, que lo borra.",
+  "resumen": "La portada del banco lleva al panel de los trabajadores con «Acceso de trabajadores». La pantalla de entrada pide email y contraseña y los comprueba; el trabajador queda conectado hasta que sale. El panel tiene un menú lateral con todas sus opciones; solo funcionan «Trabajadores» y «Salir». En «Trabajadores» se ve el listado, se da de alta un trabajador, se modifican sus datos (nombre, apellidos, DNI, email y contraseña) en su detalle y se borra.",
   "problema": "Hace falta una primera versión del panel del banco que se pueda construir y probar de principio a fin sin esperar a las demás entidades del banco, y que deje ya la estructura del panel (menú lateral) sobre la que se añadirán las demás opciones.",
   "actores": [
     {
@@ -59,7 +59,7 @@
     },
     {
       "id": "R-07",
-      "texto": "El trabajador da de baja a un trabajador, después de confirmarlo; nadie se da de baja a sí mismo, así el panel nunca se queda sin trabajadores.",
+      "texto": "El trabajador borra a un trabajador, después de confirmarlo; nadie se borra a sí mismo, así el panel nunca se queda sin trabajadores.",
       "prioridad": "imprescindible"
     },
     {
@@ -74,12 +74,12 @@
     },
     {
       "id": "R-11",
-      "texto": "El detalle de una entidad es siempre un diálogo encima de su listado, que sigue detrás, tanto al crear uno nuevo como al pulsar uno del listado. Tiene dos modos: «new», para dar de alta, y «edit», para ver y cambiar uno que existe. Tras dar de baja también se cierra y se ve el listado al día.",
+      "texto": "El detalle de una entidad es siempre un diálogo encima de su listado, que sigue detrás, tanto al crear uno nuevo como al pulsar uno del listado. Tiene dos modos: «new», para dar de alta, y «edit», para ver y cambiar uno que existe. Tras borrar también se cierra y se ve el listado al día.",
       "prioridad": "imprescindible"
     },
     {
       "id": "R-12",
-      "texto": "En modo new el título del diálogo es «Nuevo <entidad>», los campos salen vacíos y los botones son «Cancelar» y «Guardar»; en modo edit, «Editar <entidad>», con «Cancelar», «Guardar» y «Dar de baja».",
+      "texto": "En modo new el título del diálogo es «Nuevo <entidad>», los campos salen vacíos y los botones son «Cancelar» y «Guardar»; en modo edit, «Editar <entidad>», con «Cancelar», «Guardar» y «Borrar».",
       "prioridad": "imprescindible"
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "id": "R-15",
-      "texto": "Antes de dar de baja, o de cualquier otra acción que necesite que el usuario la confirme, sale un diálogo de confirmación encima de la pantalla desde la que se pide. Es solo una pregunta, siempre con los mismos botones, «Cancelar» y «Aceptar», sea cual sea la acción: se cierra siempre al pulsar cualquiera de los dos y no lleva `mlt-mensajes`. Si la acción falla, el mensaje sale en el `mlt-mensajes` de la pantalla desde la que se pidió, que sigue abierta.",
+      "texto": "Antes de borrar, o de cualquier otra acción que necesite que el usuario la confirme, sale un diálogo de confirmación encima de la pantalla desde la que se pide. Es solo una pregunta, siempre con los mismos botones, «Cancelar» y «Aceptar», sea cual sea la acción: se cierra siempre al pulsar cualquiera de los dos y no lleva `mlt-mensajes`. Si la acción falla, el mensaje sale en el `mlt-mensajes` de la pantalla desde la que se pidió, que sigue abierta.",
       "prioridad": "imprescindible"
     },
     {
@@ -178,7 +178,7 @@
           },
           {
             "id": "RES-02",
-            "texto": "Siempre hay al menos un trabajador: lo garantiza VAL-12, porque quien da de baja está conectado y no puede darse de baja a sí mismo"
+            "texto": "Siempre hay al menos un trabajador: lo garantiza VAL-12, porque quien borra está conectado y no puede borrarse a sí mismo"
           },
           {
             "id": "RES-03",
@@ -429,11 +429,11 @@
             "valida": [
               {
                 "id": "VAL-12",
-                "texto": "No es el trabajador conectado (el idUsuario de la sesión): nadie se da de baja a sí mismo",
-                "mensaje": "No puedes darte de baja a ti mismo",
+                "texto": "No es el trabajador conectado (el idUsuario de la sesión): nadie se borra a sí mismo",
+                "mensaje": "No puedes borrarte a ti mismo",
                 "ejemplos": [
-                  "Luis, conectado, da de baja a Carmen → se borra",
-                  "Luis, conectado, se da de baja a sí mismo → no se borra"
+                  "Luis, conectado, borra a Carmen → se borra",
+                  "Luis, conectado, se borra a sí mismo → no se borra"
                 ]
               }
             ],
@@ -499,7 +499,7 @@
             "id": "RES-06",
             "texto": "Si tipoUsuario es TRABAJADOR, idUsuario es el de un trabajador que existe",
             "ejemplos": [
-              "sesión del trabajador 3 y el trabajador 3 se ha dado de baja → no hay sesión"
+              "sesión del trabajador 3 y el trabajador 3 se ha borrado → no hay sesión"
             ]
           }
         ],
@@ -807,6 +807,12 @@
               "texto": "Pulsa «Hazte cliente»",
               "ocurreEn": "P-01",
               "esAccion": true
+            },
+            {
+              "n": "2",
+              "texto": "Pulsa «Entrar»",
+              "ocurreEn": "P-01",
+              "esAccion": true
             }
           ],
           "espera": [
@@ -847,7 +853,7 @@
             },
             {
               "n": "3",
-              "texto": "Pulsa «Clientes» en el menú",
+              "texto": "Pulsa «Clientes», «Bloqueados», «Límites», «Bancos» y «Mis datos» en el menú",
               "ocurreEn": "P-03",
               "esAccion": true
             }
@@ -932,7 +938,7 @@
             "RUI-05",
             "RES-08"
           ],
-          "partida": "Existen Administrador Banco Mislata (12345678Z, admin@bancomislata.es, alta el 01/09/2026), Luis Martínez (23456789D, luis@bancomislata.es, alta el 20/09/2026) y Carmen Soler (34567890V, carmen@bancomislata.es, alta el 15/09/2026)",
+          "partida": "Existen Administrador Banco Mislata (12345678Z, admin@bancomislata.es), Carmen Soler (34567890V, carmen@bancomislata.es) y Luis Martínez (23456789D, luis@bancomislata.es), dados de alta en ese orden",
           "pasos": [
             {
               "n": "1",
@@ -953,7 +959,7 @@
           ],
           "espera": [
             {
-              "texto": "Salen los tres, ordenados por apellidos: Administrador Banco Mislata, Luis Martínez y Carmen Soler, cada uno con sus apellidos, su DNI, su email y su fecha de alta"
+              "texto": "Salen ordenados por apellidos, no por orden de alta: Administrador Banco Mislata, Luis Martínez y Carmen Soler, cada uno con sus apellidos, su DNI, su email y su fecha de alta (dd/MM/yyyy)"
             },
             {
               "texto": "No sale la contraseña de ninguno"
@@ -1024,7 +1030,7 @@
             "CC-01",
             "CC-02"
           ],
-          "partida": "Solo existe el Administrador; hoy es el 21/12/2026",
+          "partida": "Solo existe el Administrador",
           "pasos": [
             {
               "n": "1",
@@ -1050,7 +1056,7 @@
               "texto": "Se cierra el diálogo y en el listado salen el Administrador y Carmen Soler"
             },
             {
-              "texto": "Carmen Soler sale con su DNI 34567890V, su email carmen@bancomislata.es y la fecha de alta 21/12/2026"
+              "texto": "Carmen Soler sale con su DNI 34567890V, su email carmen@bancomislata.es y la fecha de alta de hoy (dd/MM/yyyy)"
             }
           ]
         },
@@ -1087,7 +1093,7 @@
               "texto": "Sigue en el alta con lo escrito, y ve «Ya hay un trabajador con ese email» en los mensajes"
             },
             {
-              "texto": "En el listado sigue habiendo dos trabajadores"
+              "texto": "En el listado no sale ningún Luis Gómez y Luis Martínez sigue con luis@bancomislata.es"
             }
           ]
         },
@@ -1288,7 +1294,7 @@
           ],
           "espera": [
             {
-              "texto": "Vuelve al listado, en el que solo está el Administrador"
+              "texto": "Vuelve al listado, en el que no sale Carmen"
             }
           ]
         }
@@ -1357,7 +1363,7 @@
             "VAL-10",
             "VAL-20"
           ],
-          "partida": "Existe Carmen Soler (34567890V, carmen@bancomislata.es, contraseña carmen2026, alta el 15/09/2026)",
+          "partida": "Existe Carmen Soler (34567890V, carmen@bancomislata.es, contraseña carmen2026)",
           "pasos": [
             {
               "n": "1",
@@ -1380,7 +1386,7 @@
           ],
           "espera": [
             {
-              "texto": "Se cierra el diálogo y en el listado Carmen sale con los apellidos Soler Ruiz; la fecha de alta sigue siendo 15/09/2026"
+              "texto": "Se cierra el diálogo y en el listado Carmen sale con los apellidos Soler Ruiz; la fecha de alta no cambia"
             },
             {
               "texto": "Su contraseña sigue siendo carmen2026"
@@ -1599,7 +1605,7 @@
     },
     {
       "id": "CU-05",
-      "nombre": "Dar de baja a un trabajador",
+      "nombre": "Borrar a un trabajador",
       "actor": "Trabajador",
       "actores": [
         "Trabajador"
@@ -1632,7 +1638,7 @@
         },
         {
           "n": "3",
-          "texto": "En el detalle del trabajador pulsa «Dar de baja»",
+          "texto": "En el detalle del trabajador pulsa «Borrar»",
           "pantalla": "P-06",
           "ocurreEn": "P-05",
           "esAccion": true
@@ -1666,7 +1672,7 @@
       "escenarios": [
         {
           "id": "ESC-18",
-          "nombre": "Da de baja a Carmen",
+          "nombre": "Borra a Carmen",
           "tipo": "feliz",
           "prueba": [
             "RN-04"
@@ -1689,7 +1695,7 @@
             },
             {
               "n": "3",
-              "texto": "Pulsa «Dar de baja»",
+              "texto": "Pulsa «Borrar»",
               "pantalla": "P-06",
               "ocurreEn": "P-05",
               "esAccion": true
@@ -1708,7 +1714,7 @@
           ],
           "espera": [
             {
-              "texto": "Vuelve al listado y solo sale el Administrador"
+              "texto": "Vuelve al listado y Carmen Soler ya no sale"
             },
             {
               "texto": "Se puede dar de alta otro trabajador con carmen@bancomislata.es"
@@ -1717,7 +1723,7 @@
         },
         {
           "id": "ESC-19",
-          "nombre": "Se arrepiente de la baja",
+          "nombre": "Se arrepiente del borrado",
           "tipo": "alternativa",
           "partida": "Existen el Administrador y Carmen Soler; el Administrador está conectado en el panel",
           "pasos": [
@@ -1737,7 +1743,7 @@
             },
             {
               "n": "3",
-              "texto": "Pulsa «Dar de baja»",
+              "texto": "Pulsa «Borrar»",
               "pantalla": "P-06",
               "ocurreEn": "P-05",
               "esAccion": true
@@ -1758,13 +1764,13 @@
         },
         {
           "id": "ESC-20",
-          "nombre": "No se puede dar de baja a sí mismo",
+          "nombre": "No se puede borrar a sí mismo",
           "tipo": "error",
           "prueba": [
             "VAL-12",
             "RES-02"
           ],
-          "partida": "Existen el Administrador y Luis Martínez; Luis está conectado en el panel",
+          "partida": "Existen el Administrador y Luis Martínez (luis@bancomislata.es, contraseña luis2026); Luis está conectado en el panel",
           "pasos": [
             {
               "n": "1",
@@ -1782,7 +1788,7 @@
             },
             {
               "n": "3",
-              "texto": "Pulsa «Dar de baja»",
+              "texto": "Pulsa «Borrar»",
               "pantalla": "P-06",
               "ocurreEn": "P-05",
               "esAccion": true
@@ -1801,7 +1807,7 @@
           ],
           "espera": [
             {
-              "texto": "Se cierra el diálogo de confirmación, sigue en su detalle y ve «No puedes darte de baja a ti mismo» en los mensajes"
+              "texto": "Se cierra el diálogo de confirmación, sigue en su detalle y ve «No puedes borrarte a ti mismo» en los mensajes"
             },
             {
               "texto": "Luis sigue en el listado y sigue conectado"
@@ -2290,7 +2296,7 @@
             "destino": "P-04"
           },
           {
-            "nombre": "Dar de baja",
+            "nombre": "Borrar",
             "destino": "P-06"
           }
         ],
@@ -2393,7 +2399,7 @@
               {
                 "tipo": "boton",
                 "textos": [
-                  "Dar de baja"
+                  "Borrar"
                 ],
                 "destino": "P-06"
               }
@@ -2423,8 +2429,8 @@
       },
       {
         "id": "P-06",
-        "nombre": "Dar de baja al trabajador",
-        "dialogo": "¿Dar de baja a Carmen Soler?",
+        "nombre": "Borrar al trabajador",
+        "dialogo": "¿Borrar a Carmen Soler?",
         "datos": [
           "Trabajador"
         ],
@@ -2477,7 +2483,7 @@
         ]
       }
     ],
-    "textoDiagramas": "P-03 es el marco del panel: P-04 se abre en su zona central, con la cabecera y el menú lateral de P-03 siempre a la vista (RUI-04). P-05 es un diálogo sobre P-04 (R-11), y P-06, el de confirmar la baja, otro sobre P-05 (R-15).",
+    "textoDiagramas": "P-03 es el marco del panel: P-04 se abre en su zona central, con la cabecera y el menú lateral de P-03 siempre a la vista (RUI-04). P-05 es un diálogo sobre P-04 (R-11), y P-06, el de confirmar el borrado, otro sobre P-05 (R-15).",
     "diagramas": [
       {
         "nombre": "Acceso",

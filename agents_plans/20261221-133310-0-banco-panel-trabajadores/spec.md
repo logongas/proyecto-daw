@@ -19,7 +19,7 @@ y gestionar los trabajadores, que es la única opción del panel que no depende 
 
 El resto del menú se ve, para que la pantalla principal del panel quede ya con su forma final, pero desactivado:
 se irá activando en especificaciones posteriores. La entrada al panel comprueba el email y la contraseña: así se
-sabe qué trabajador está conectado y se impide que se dé de baja a sí mismo.
+sabe qué trabajador está conectado y se impide que se borre a sí mismo.
 
 ## Contexto
 
@@ -43,7 +43,7 @@ sabe qué trabajador está conectado y se impide que se dé de baja a sí mismo.
 La portada del banco lleva al panel de los trabajadores con «Acceso de trabajadores». La pantalla de entrada
 pide email y contraseña y los comprueba; el trabajador queda conectado hasta que sale. El panel tiene un menú lateral con todas sus
 opciones; solo funcionan «Trabajadores» y «Salir». En «Trabajadores» se ve el listado, se da de alta un
-trabajador, se modifican sus datos (nombre, apellidos, DNI, email y contraseña) en su detalle y se le da de baja, que lo borra.
+trabajador, se modifican sus datos (nombre, apellidos, DNI, email y contraseña) en su detalle y se borra.
 
 ## Problema
 
@@ -71,14 +71,14 @@ Trabajador
 | R-04 | El trabajador ve el listado de trabajadores con su nombre, sus apellidos, su DNI, su email y su fecha de alta. | imprescindible   |
 | R-05 | El trabajador da de alta un trabajador con su nombre, sus apellidos, su DNI, su email y su contraseña. | imprescindible   |
 | R-06 | El trabajador modifica el nombre, los apellidos, el DNI, el email y la contraseña de cualquier trabajador. | imprescindible   |
-| R-07 | El trabajador da de baja a un trabajador, después de confirmarlo; nadie se da de baja a sí mismo, así el panel nunca se queda sin trabajadores. | imprescindible   |
+| R-07 | El trabajador borra a un trabajador, después de confirmarlo; nadie se borra a sí mismo, así el panel nunca se queda sin trabajadores. | imprescindible   |
 | R-08 | «Salir» vuelve a la portada.                                                                           | imprescindible   |
 | R-09 | Todas las pantallas, salvo los diálogos de confirmación (R-15), enseñan sus mensajes en un solo panel, `mlt-mensajes`, preferiblemente abajo, junto a sus botones: las validaciones que fallan, tanto las que comprueba Angular antes de llamar a la API como las que devuelve la API, en el mismo formato, y cualquier otro aviso. Si una validación falla, lo escrito se conserva. | imprescindible   |
-| R-11 | El detalle de una entidad es siempre un diálogo encima de su listado, que sigue detrás, tanto al crear uno nuevo como al pulsar uno del listado. Tiene dos modos: «new», para dar de alta, y «edit», para ver y cambiar uno que existe. Tras dar de baja también se cierra y se ve el listado al día. | imprescindible   |
-| R-12 | En modo new el título del diálogo es «Nuevo <entidad>», los campos salen vacíos y los botones son «Cancelar» y «Guardar»; en modo edit, «Editar <entidad>», con «Cancelar», «Guardar» y «Dar de baja». | imprescindible   |
+| R-11 | El detalle de una entidad es siempre un diálogo encima de su listado, que sigue detrás, tanto al crear uno nuevo como al pulsar uno del listado. Tiene dos modos: «new», para dar de alta, y «edit», para ver y cambiar uno que existe. Tras borrar también se cierra y se ve el listado al día. | imprescindible   |
+| R-12 | En modo new el título del diálogo es «Nuevo <entidad>», los campos salen vacíos y los botones son «Cancelar» y «Guardar»; en modo edit, «Editar <entidad>», con «Cancelar», «Guardar» y «Borrar». | imprescindible   |
 | R-13 | «Cancelar» cierra el diálogo y vuelve al listado sin guardar lo escrito, en los dos modos. | imprescindible   |
 | R-14 | Hay un solo botón «Guardar», que hace lo mismo en los dos modos: guarda (da de alta en modo new y guarda los cambios en modo edit) y, si va bien, cierra el diálogo y se ve el listado al día, sin ningún mensaje. | imprescindible   |
-| R-15 | Antes de dar de baja, o de cualquier otra acción que necesite que el usuario la confirme, sale un diálogo de confirmación encima de la pantalla desde la que se pide. Es solo una pregunta, siempre con los mismos botones, «Cancelar» y «Aceptar», sea cual sea la acción: se cierra siempre al pulsar cualquiera de los dos y no lleva `mlt-mensajes`. Si la acción falla, el mensaje sale en el `mlt-mensajes` de la pantalla desde la que se pidió, que sigue abierta. | imprescindible   |
+| R-15 | Antes de borrar, o de cualquier otra acción que necesite que el usuario la confirme, sale un diálogo de confirmación encima de la pantalla desde la que se pide. Es solo una pregunta, siempre con los mismos botones, «Cancelar» y «Aceptar», sea cual sea la acción: se cierra siempre al pulsar cualquiera de los dos y no lleva `mlt-mensajes`. Si la acción falla, el mensaje sale en el `mlt-mensajes` de la pantalla desde la que se pidió, que sigue abierta. | imprescindible   |
 | R-10 | Las opciones Clientes, Bloqueados, Límites, Bancos y Mis datos del panel.                             | fuera de alcance |
 
 ## Entidades
@@ -97,7 +97,7 @@ Trabajador
     RES-01 · El email es único: no hay dos trabajadores con el mismo email
       mensaje: "Ya hay un trabajador con ese email"
       ejemplo: ya existe luis@bancomislata.es → no se puede dar de alta otro con ese email
-    RES-02 · Siempre hay al menos un trabajador: lo garantiza VAL-12, porque quien da de baja está conectado y no puede darse de baja a sí mismo
+    RES-02 · Siempre hay al menos un trabajador: lo garantiza VAL-12, porque quien borra está conectado y no puede borrarse a sí mismo
     RES-03 · El DNI es único: no hay dos trabajadores con el mismo DNI
       mensaje: "Ya hay un trabajador con ese DNI"
       ejemplo: ya existe 23456789D → no se puede dar de alta otro con ese DNI
@@ -220,10 +220,10 @@ Trabajador · Borrar
   actor: Trabajador
   requisitos: R-07
   valida:
-    VAL-12 · No es el trabajador conectado (el idUsuario de la sesión): nadie se da de baja a sí mismo
-      mensaje: "No puedes darte de baja a ti mismo"
-      ejemplo: Luis, conectado, da de baja a Carmen → se borra
-      ejemplo: Luis, conectado, se da de baja a sí mismo → no se borra
+    VAL-12 · No es el trabajador conectado (el idUsuario de la sesión): nadie se borra a sí mismo
+      mensaje: "No puedes borrarte a ti mismo"
+      ejemplo: Luis, conectado, borra a Carmen → se borra
+      ejemplo: Luis, conectado, se borra a sí mismo → no se borra
   hace:
     RN-04 · Borra el trabajador: su email y su DNI se pueden volver a usar
 ```
@@ -242,7 +242,7 @@ Sesion
     RES-07 · El token no lleva fecha de caducidad (exp), al menos por ahora: vale mientras no se borre la cookie
       ejemplo: token creado el 01/09/2026 y sin salir desde entonces → el 21/12/2026 sigue siendo una sesión
     RES-06 · Si tipoUsuario es TRABAJADOR, idUsuario es el de un trabajador que existe
-      ejemplo: sesión del trabajador 3 y el trabajador 3 se ha dado de baja → no hay sesión
+      ejemplo: sesión del trabajador 3 y el trabajador 3 se ha borrado → no hay sesión
 ```
 
 ```accion
@@ -372,6 +372,7 @@ ESC-03 · Las opciones de clientes de la portada están desactivadas
   partida: Está en la portada
   pasos:
     1. Pulsa «Hazte cliente»
+    2. Pulsa «Entrar»
   espera:
     - «Hazte cliente» y «Entrar» se ven desactivados y pulsarlos no hace nada
     - Sigue en la portada
@@ -386,7 +387,7 @@ ESC-04 · Las opciones del menú que no se han hecho están desactivadas
   pasos:
     1. Pulsa «Acceso de trabajadores» -> P-02
     2. Escribe «admin@bancomislata.es» y «admin1234» y pulsa «Entrar» [Sesion.Crear] -> P-03
-    3. Pulsa «Clientes» en el menú
+    3. Pulsa «Clientes», «Bloqueados», «Límites», «Bancos» y «Mis datos» en el menú
   espera:
     - Clientes, Bloqueados, Límites, Bancos y Mis datos se ven desactivadas y pulsarlas no hace nada
     - Sigue en la pantalla principal del panel
@@ -419,12 +420,12 @@ ESC-06 · Ve el listado de trabajadores
   caso: CU-02
   tipo: feliz
   prueba: CC-02, RUI-05, RES-08
-  partida: Existen Administrador Banco Mislata (12345678Z, admin@bancomislata.es, alta el 01/09/2026), Luis Martínez (23456789D, luis@bancomislata.es, alta el 20/09/2026) y Carmen Soler (34567890V, carmen@bancomislata.es, alta el 15/09/2026)
+  partida: Existen Administrador Banco Mislata (12345678Z, admin@bancomislata.es), Carmen Soler (34567890V, carmen@bancomislata.es) y Luis Martínez (23456789D, luis@bancomislata.es), dados de alta en ese orden
   pasos:
     1. Pulsa «Trabajadores» en el menú -> P-04
     2. Ve el listado [Trabajador.Leer]
   espera:
-    - Salen los tres, ordenados por apellidos: Administrador Banco Mislata, Luis Martínez y Carmen Soler, cada uno con sus apellidos, su DNI, su email y su fecha de alta
+    - Salen ordenados por apellidos, no por orden de alta: Administrador Banco Mislata, Luis Martínez y Carmen Soler, cada uno con sus apellidos, su DNI, su email y su fecha de alta (dd/MM/yyyy)
     - No sale la contraseña de ninguno
 ```
 
@@ -446,13 +447,13 @@ ESC-07 · Da de alta a Carmen
   caso: CU-03
   tipo: feliz
   prueba: RN-01, CC-01, CC-02
-  partida: Solo existe el Administrador; hoy es el 21/12/2026
+  partida: Solo existe el Administrador
   pasos:
     1. Pulsa «Nuevo trabajador» -> P-05
     2. Escribe «Carmen», «Soler», «34567890V», «carmen@bancomislata.es» y «carmen2026» y pulsa «Guardar» [Trabajador.Crear] -> P-04
   espera:
     - Se cierra el diálogo y en el listado salen el Administrador y Carmen Soler
-    - Carmen Soler sale con su DNI 34567890V, su email carmen@bancomislata.es y la fecha de alta 21/12/2026
+    - Carmen Soler sale con su DNI 34567890V, su email carmen@bancomislata.es y la fecha de alta de hoy (dd/MM/yyyy)
 ```
 
 ```escenario
@@ -466,7 +467,7 @@ ESC-08 · Alta con un email que ya existe
     2. Escribe «Luis», «Gómez», «45678901G», «luis@bancomislata.es» y «luisgomez1» y pulsa «Guardar» [Trabajador.Crear]
   espera:
     - Sigue en el alta con lo escrito, y ve «Ya hay un trabajador con ese email» en los mensajes
-    - En el listado sigue habiendo dos trabajadores
+    - En el listado no sale ningún Luis Gómez y Luis Martínez sigue con luis@bancomislata.es
 ```
 
 ```escenario
@@ -544,7 +545,7 @@ ESC-12 · Cancela el alta
     1. Pulsa «Nuevo trabajador» -> P-05
     2. Escribe «Carmen» y pulsa «Cancelar» -> P-04
   espera:
-    - Vuelve al listado, en el que solo está el Administrador
+    - Vuelve al listado, en el que no sale Carmen
 ```
 
 ```caso-uso
@@ -565,12 +566,12 @@ ESC-13 · Cambia el nombre sin tocar la contraseña
   caso: CU-04
   tipo: feliz
   prueba: RN-02, RN-03, VAL-10, VAL-20
-  partida: Existe Carmen Soler (34567890V, carmen@bancomislata.es, contraseña carmen2026, alta el 15/09/2026)
+  partida: Existe Carmen Soler (34567890V, carmen@bancomislata.es, contraseña carmen2026)
   pasos:
     1. Pulsa «Carmen Soler» -> P-05
     2. Cambia los apellidos a «Soler Ruiz», deja la contraseña vacía y pulsa «Guardar» [Trabajador.Modificar] -> P-04
   espera:
-    - Se cierra el diálogo y en el listado Carmen sale con los apellidos Soler Ruiz; la fecha de alta sigue siendo 15/09/2026
+    - Se cierra el diálogo y en el listado Carmen sale con los apellidos Soler Ruiz; la fecha de alta no cambia
     - Su contraseña sigue siendo carmen2026
 ```
 
@@ -655,14 +656,14 @@ ESC-25 · Pone un DNI mal escrito
 ```
 
 ```caso-uso
-CU-05 · Dar de baja a un trabajador
+CU-05 · Borrar a un trabajador
   actor: Trabajador
   requisitos: R-07, R-11, R-15
   pantallas: P-03, P-04, P-05, P-06
   pasos:
     1. En el menú lateral pulsa «Trabajadores» -> P-04
     2. En el listado pulsa el trabajador -> P-05
-    3. En el detalle del trabajador pulsa «Dar de baja» -> P-06
+    3. En el detalle del trabajador pulsa «Borrar» -> P-06
     4. Pulsa «Aceptar» en el diálogo de confirmación [Trabajador.Borrar] -> P-04
     5. Ve el listado sin ese trabajador
   alternativas:
@@ -670,7 +671,7 @@ CU-05 · Dar de baja a un trabajador
 ```
 
 ```escenario
-ESC-18 · Da de baja a Carmen
+ESC-18 · Borra a Carmen
   caso: CU-05
   tipo: feliz
   prueba: RN-04
@@ -678,40 +679,40 @@ ESC-18 · Da de baja a Carmen
   pasos:
     1. En el menú lateral pulsa «Trabajadores» -> P-04
     2. En el listado pulsa Carmen Soler -> P-05
-    3. Pulsa «Dar de baja» -> P-06
+    3. Pulsa «Borrar» -> P-06
     4. Pulsa «Aceptar» [Trabajador.Borrar] -> P-04
   espera:
-    - Vuelve al listado y solo sale el Administrador
+    - Vuelve al listado y Carmen Soler ya no sale
     - Se puede dar de alta otro trabajador con carmen@bancomislata.es
 ```
 
 ```escenario
-ESC-19 · Se arrepiente de la baja
+ESC-19 · Se arrepiente del borrado
   caso: CU-05
   tipo: alternativa
   partida: Existen el Administrador y Carmen Soler; el Administrador está conectado en el panel
   pasos:
     1. En el menú lateral pulsa «Trabajadores» -> P-04
     2. En el listado pulsa Carmen Soler -> P-05
-    3. Pulsa «Dar de baja» -> P-06
+    3. Pulsa «Borrar» -> P-06
     4. Pulsa «Cancelar» -> P-05
   espera:
     - Vuelve al detalle de Carmen Soler y Carmen sigue en el listado
 ```
 
 ```escenario
-ESC-20 · No se puede dar de baja a sí mismo
+ESC-20 · No se puede borrar a sí mismo
   caso: CU-05
   tipo: error
   prueba: VAL-12, RES-02
-  partida: Existen el Administrador y Luis Martínez; Luis está conectado en el panel
+  partida: Existen el Administrador y Luis Martínez (luis@bancomislata.es, contraseña luis2026); Luis está conectado en el panel
   pasos:
     1. En el menú lateral pulsa «Trabajadores» -> P-04
     2. En el listado pulsa Luis Martínez -> P-05
-    3. Pulsa «Dar de baja» -> P-06
+    3. Pulsa «Borrar» -> P-06
     4. Pulsa «Aceptar» [Trabajador.Borrar] -> P-05
   espera:
-    - Se cierra el diálogo de confirmación, sigue en su detalle y ve «No puedes darte de baja a ti mismo» en los mensajes
+    - Se cierra el diálogo de confirmación, sigue en su detalle y ve «No puedes borrarte a ti mismo» en los mensajes
     - Luis sigue en el listado y sigue conectado
 ```
 
@@ -770,15 +771,15 @@ P-05 Detalle del trabajador
   - [Contraseña] campo
   - [Cancelar] -> P-04 Listado de trabajadores, en los dos modos, sin guardar
   - [Guardar] en los dos modos guarda y cierra el diálogo -> P-04 Listado de trabajadores
-  - [Dar de baja] -> P-06 Dar de baja al trabajador
+  - [Borrar] -> P-06 Borrar al trabajador
 
-P-06 Dar de baja al trabajador
+P-06 Borrar al trabajador
   - [Aceptar] -> P-04 Listado de trabajadores
   - [Cancelar] -> P-05 Detalle del trabajador
 ```
 
 P-03 es el marco del panel: P-04 se abre en su zona central, con la cabecera y el menú lateral de P-03 siempre a
-la vista (RUI-04). P-05 es un diálogo sobre P-04 (R-11), y P-06, el de confirmar la baja, otro sobre P-05 (R-15).
+la vista (RUI-04). P-05 es un diálogo sobre P-04 (R-11), y P-06, el de confirmar el borrado, otro sobre P-05 (R-15).
 
 ## Pantallas
 
@@ -839,16 +840,16 @@ fila: [campo "DNI"]
 fila: [campo "Email"]
 fila: [campo "Contraseña"]
 fila: [nota "Déjala vacía para no cambiarla"]
-fila: [boton "Cancelar" -> P-04] [boton "Guardar"] [boton "Dar de baja" -> P-06]
+fila: [boton "Cancelar" -> P-04] [boton "Guardar"] [boton "Borrar" -> P-06]
 fila: [nota "mlt-mensajes"]
 ui: RUI-11 · La fecha de alta y la nota de la contraseña solo salen en modo edit
 ui: RUI-12 · El campo «Contraseña» sale siempre vacío, también en modo edit (RES-08)
 ```
 
 ```wireframe
-P-06 Dar de baja al trabajador
+P-06 Borrar al trabajador
 datos: Trabajador
-dialogo: ¿Dar de baja a Carmen Soler?
+dialogo: ¿Borrar a Carmen Soler?
 fila: [texto "Se borrará el trabajador. Esto no se puede deshacer."]
 fila: [boton "Cancelar" -> P-05] [boton "Aceptar" lanza=Trabajador.Borrar -> P-04]
 ```
@@ -875,7 +876,7 @@ Ninguna.
 
 - Solo entran la portada, la entrada al panel, la pantalla principal del panel con el menú lateral y el CRUD de trabajadores (lo pidió el usuario).
 - La entrada al panel comprueba el email y la contraseña, con un mensaje para cada fallo («No hay ningún trabajador con ese email», «La contraseña no es correcta»); sin bloqueo por intentos fallidos. El trabajador conectado sale arriba (cambio pedido desde la revisión, para poder aplicar la regla siguiente).
-- Nadie se da de baja a sí mismo: el botón «Dar de baja» está también en su propio detalle y, al confirmar, se cierra la confirmación y sale «No puedes darte de baja a ti mismo» en los mensajes de su detalle.
+- Nadie se borra a sí mismo: el botón «Borrar» está también en su propio detalle y, al confirmar, se cierra la confirmación y sale «No puedes borrarte a ti mismo» en los mensajes de su detalle.
 - En el menú lateral, las opciones que no se hacen se ven desactivadas; la pantalla principal del panel es una bienvenida breve, no el listado de clientes de la wiki.
 - «Salir» funciona y vuelve a la portada; «Hazte cliente» y «Entrar» de la portada, desactivados.
 - CRUD completo: cualquier trabajador modifica el nombre, los apellidos, el DNI, el email y la contraseña de cualquiera, en un detalle editable (se aparta de la wiki, donde solo se cambian los propios en «Mis datos»).
@@ -883,7 +884,7 @@ Ninguna.
 - El trabajador lleva además apellidos y DNI, editables y en el listado (petición desde la revisión).
 - El DNI es requerido, único y con la letra que le corresponde; los apellidos, requeridos.
 - Validaciones: nombre y email requeridos, email con formato de email y único, contraseña de al menos 8 caracteres.
-- La baja pide confirmación y borra el trabajador.
+- El borrado pide confirmación y borra el trabajador.
 - La aplicación arranca con un solo trabajador, el inicial: nombre «Administrador», apellidos «Banco Mislata», DNI 12345678Z (cumple RES-04), email admin@bancomislata.es, contraseña admin1234 y la fecha de alta del día en que se instala; así cumple las validaciones.
 - La especificación se guarda en `agents_plans/` de la raíz del repositorio.
 - Todos los mensajes al usuario salen en el componente común `mlt-mensajes` (ver `comun/front/arquitectura.md` de la wiki), uno por pantalla o diálogo, preferiblemente abajo junto a sus botones, y no junto a cada campo. La pantalla guarda en su señal `mensajes` una lista con el formato de `messages` de la API: la rellena la API con su respuesta o Angular con las validaciones que comprueba antes de llamarla (petición desde la revisión).
@@ -896,11 +897,11 @@ Ninguna.
 La wiki del banco no tiene páginas de negocio (`dominio/`) ni modelo de datos: se crean al aplicarla, en
 `agents_wiki/banco/`, con lo que dice esta especificación, y se enlazan en `index.md`:
 
-- `dominio/glosario.md`: trabajador, panel y dar de baja (borra el trabajador).
-- `dominio/usuarios.md`: el trabajador, con nombre, apellidos, DNI, email, contraseña y fecha de alta; cualquier trabajador gestiona a cualquiera; nadie se da de baja a sí mismo; el inicial es admin@bancomislata.es / admin1234.
-- `dominio/pantallas/TEMA.md`: portada, entrar al panel (un mensaje por campo), pantalla principal con el menú lateral (solo Trabajadores y Salir activas) y el CRUD de trabajadores (listado, una pantalla de detalle en modo new o edit, y baja con confirmación).
+- `dominio/glosario.md`: trabajador, panel y borrar (borra el trabajador).
+- `dominio/usuarios.md`: el trabajador, con nombre, apellidos, DNI, email, contraseña y fecha de alta; cualquier trabajador gestiona a cualquiera; nadie se borra a sí mismo; el inicial es admin@bancomislata.es / admin1234.
+- `dominio/pantallas/TEMA.md`: portada, entrar al panel (un mensaje por campo), pantalla principal con el menú lateral (solo Trabajadores y Salir activas) y el CRUD de trabajadores (listado, una pantalla de detalle en modo new o edit, y borrado con confirmación).
 - `back/seguridad.md`: la sesión es una cookie con un token JWT firmado con una clave del servidor, con el id y el tipo (TRABAJADOR o CLIENTE) del usuario; no caduca; no se guarda en la base de datos.
-- `back/modelo-de-datos.md`: la tabla Trabajador (id, nombre, apellidos, dni, email, contrasena, fechaAlta), sin baja lógica: la baja borra la fila.
+- `back/modelo-de-datos.md`: la tabla Trabajador (id, nombre, apellidos, dni, email, contrasena, fechaAlta), sin borrado lógico: borrar un trabajador borra su fila.
 
 ## Dudas pendientes
 
@@ -908,13 +909,13 @@ Ninguna.
 
 ## Descartado
 
-- Entrada al panel sin comprobar el email ni la contraseña: no permite saber quién está conectado ni impedir que alguien se dé de baja a sí mismo.
+- Entrada al panel sin comprobar el email ni la contraseña: no permite saber quién está conectado ni impedir que alguien se borre a sí mismo.
 - Mensaje genérico «Email o contraseña incorrectos»: se prefirió un mensaje para cada fallo.
-- Quitar «Dar de baja» del propio detalle: se prefirió el botón con el error en su detalle.
+- Quitar «Borrar» del propio detalle: se prefirió el botón con el error en su detalle.
 - Pantalla principal del panel = listado de trabajadores: se prefirió una bienvenida propia.
 - Opciones del menú con un aviso «En construcción»: se prefirió desactivarlas.
 - Detalle de solo consulta y una pantalla de edición aparte: una pantalla de más; el detalle es editable.
-- Baja lógica (marcar como dado de baja): la wiki no tiene ese campo; se borra.
+- Borrado lógico (marcar como borrado): la wiki no tiene ese campo; se borra.
 - Trabajador inicial admin / admin, como la wiki: no cumple el formato de email ni el mínimo de 8 caracteres.
 - Datos iniciales con Luis Martínez y Carmen Soler: arranca solo con el Administrador.
 
