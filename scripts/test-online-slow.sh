@@ -5,4 +5,10 @@ set -euo pipefail
 source "$(dirname "$0")/lib/comun.sh"
 
 exigir_app_arrancada
-sin_implementar
+puerto_ocupado "$front_port" || { echo "El front no está arrancado: lanza antes start" >&2; exit 1; }
+
+salida=$(mktemp -d)
+trap 'rm -rf "$salida"' EXIT
+cd "$raiz/banco/front"   # la carpeta del playwright.config.ts
+[ -d node_modules ] || npm ci
+E2E_BASE_URL="$front_url" PLAYWRIGHT_HTML_OPEN=never npx playwright test --output="$salida"

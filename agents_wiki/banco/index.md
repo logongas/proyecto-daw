@@ -8,8 +8,8 @@ El código está en `banco/back` y `banco/front`; lo que todavía no está hecho
 
 ## Dominio
 
-- [Glosario del dominio](dominio/glosario.md) — Las palabras del negocio del banco que ya están hechas (trabajador, panel, sesión, dar de baja, baja propia, trabajador inicial) y qué significan
-- [Usuarios](dominio/usuarios.md) — Quién usa el panel del banco hoy, el trabajador, con qué datos se guarda, qué puede hacer, quién gestiona a quién, que nadie se da de baja a sí mismo y cuál es el trabajador inicial
+- [Glosario del dominio](dominio/glosario.md) — Las palabras del negocio del banco que ya están hechas (trabajador, panel, sesión, borrar, borrado propio, trabajador inicial) y qué significan
+- [Usuarios](dominio/usuarios.md) — Quién usa el panel del banco hoy, el trabajador, con qué datos se guarda, qué puede hacer, quién gestiona a quién, que nadie se borra a sí mismo y cuál es el trabajador inicial
 - [Pantallas](dominio/pantallas/TEMA.md) — Las pantallas del banco que están hechas, qué enseña cada una y qué pasa al usar sus botones, desde la portada hasta el CRUD de trabajadores, y cómo se enseñan los mensajes en todas
 
 ## Común
@@ -20,7 +20,7 @@ El código está en `banco/back` y `banco/front`; lo que todavía no está hecho
 - [Integraciones](comun/integraciones/TEMA.md) — Contrato con VISA, otros bancos y empresas: API HTTP, colas de RabbitMQ, mensajes y escenarios
 - [Compilar y arrancar](comun/compilar-y-arrancar.md) — Carpetas del código, recetas de just, puertos y .env, MariaDB en Docker, cómo se lanzan y se paran los servicios, y la configuración: propiedades de Spring, datos propios del banco y RabbitMQ
 - [Despliegue](comun/despliegue.md) — Cómo se despliega la aplicación
-- [Tests e2e](comun/e2e.md) — Cómo se probó la aplicación del banco en el navegador con playwright-cli (arranque con just, datos de partida por la propia app y por SQL, qué escenarios se recorrieron y cómo) y que todavía no hay tests e2e automáticos
+- [Tests e2e](comun/e2e.md) — Los tests e2e automáticos del banco (Playwright en banco/front/e2e, config, seed y fixture de errores, cómo se lanzan con just test-online-slow o sueltos) y cómo se prueba en el navegador con playwright-cli (arranque con just, datos de partida por la propia app y por SQL, qué escenarios se recorrieron a mano y cómo)
 - [Git](comun/git.md) — Commits, ramas e issues
 
 ## Front
@@ -36,7 +36,7 @@ El código está en `banco/back` y `banco/front`; lo que todavía no está hecho
 
 - [Decisiones del back](back/ADR.md) — Decisiones que afectan solo al back: la sesión en una cookie HttpOnly con un JWT sin caducidad y GET /api/Sesion, que sin sesión responde 200 con data null, para saber quién está conectado
 - [Arquitectura del back](back/arquitectura.md) — Lo propio del back del banco: versiones y dependencias, paquete raíz, los módulos shared, trabajador y sesion, acceso a datos con JdbcClient, OpenAPI y tests
-- [Modelo de datos](back/modelo-de-datos.md) — Tablas de la base de datos del banco y sus migraciones de Flyway: tabla trabajador sin baja lógica, índices únicos y trabajador inicial
+- [Modelo de datos](back/modelo-de-datos.md) — Tablas de la base de datos del banco y sus migraciones de Flyway: tabla trabajador sin borrado lógico, índices únicos y trabajador inicial
 - [Glosario del back](back/glosario.md) — Las palabras propias del back y qué significan: sesión, sesión actual y trabajador conectado
 - [Seguridad](back/seguridad.md) — Autenticación, permisos y API key: cómo es la sesión del trabajador (cookie sesion con un JWT HS256 sin caducidad, filtro de /api, rutas públicas, BCrypt, clave del servidor) y qué exige la especificación para clientes, empresas y VISA, que todavía no está hecho
 - [Repositorios](back/repository/TEMA.md) — Cómo se crea un repositorio y sus plantillas

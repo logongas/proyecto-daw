@@ -8,7 +8,7 @@ El código del banco está en `banco/back` (Spring Boot, Maven) y `banco/front` 
 
 ## Herramientas
 
-Java 21, Maven, Node con npm (Angular 22 y su CLI se instalan con `npm ci` y se lanzan con `npx ng`), Docker, `just`, `curl` y `ss` (si no está, como en Git Bash, los scripts prueban el puerto con `/dev/tcp`). Los scripts usan el cliente `mariadb` de dentro del contenedor (`docker exec`); el del ordenador solo hace falta para lanzar SQL a mano (ver [e2e](e2e.md#datos-de-partida)).
+Java 21, Maven, Node con npm (Angular 22 y su CLI, y Playwright, se instalan con `npm ci` y se lanzan con `npx ng` y `npx playwright`; el Chromium de Playwright se instala una vez con `npx playwright install chromium` en `banco/front`), Docker, `just`, `curl` y `ss` (si no está, como en Git Bash, los scripts prueban el puerto con `/dev/tcp`). Los scripts usan el cliente `mariadb` de dentro del contenedor (`docker exec`); el del ordenador solo hace falta para lanzar SQL a mano (ver [e2e](e2e.md#datos-de-partida)).
 
 ## Recetas
 
@@ -21,7 +21,8 @@ Java 21, Maven, Node con npm (Angular 22 y su CLI se instalan con `npm ci` y se 
 | `just info` | JSON con la URL de cada servicio (`back`, `front` y `db`) y si está arrancado (`running`). Sale con 0 aunque estén parados |
 | `just test-offline-fast` | `mvn -q test` en `banco/back` y `npx ng test --watch=false` en `banco/front`; falla si falla cualquiera |
 | `just test-online-fast` | Smoke test con la app arrancada (falla si no lo está, no la arranca), solo con `curl` y `grep` (sin `jq`): `401` sin cookie, `GET /api/Sesion` sin cookie (`200` con `data: null`), entrar con el trabajador inicial, `GET /api/Sesion`, `GET /api/Trabajador` sin `contrasena`, salir y `401` otra vez. Es de solo lectura (no crea ni borra datos), guarda la cookie en `.run/` y sale con distinto de 0 si algo falla |
-| El resto de `test-*` (`test-offline-slow`, `test-offline-long-running`, `test-online-slow` y `test-online-long-running`) | `sin_implementar`: fallan a propósito. No hay tests de mutación, e2e ni exploratorios |
+| `just test-online-slow` | Los tests e2e de Playwright con la app arrancada (falla si no lo están el back y el front, no la arranca): `npx playwright test` en `banco/front` con `E2E_BASE_URL` = la URL del front, `PLAYWRIGHT_HTML_OPEN=never` y una carpeta temporal en `--output`. Sale con distinto de 0 si falla algún test (ver [e2e](e2e.md)) |
+| El resto de `test-*` (`test-offline-slow`, `test-offline-long-running` y `test-online-long-running`) | `sin_implementar`: fallan a propósito. No hay tests de mutación ni exploratorios |
 
 Las recetas propias que no son del contrato van en `justfile.extension`, que el `justfile` importa; hoy no tiene ninguna.
 
