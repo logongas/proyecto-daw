@@ -9,3 +9,8 @@ test-results/
 playwright-report/
 blob-report/
 .playwright-cli/
+# >>> agent-kit (lo gestiona agent-kit-install.sh, no editar) >>>
+/.claude/skills/angular-developer
+/.claude/skills/angular-material-developer
+/.claude/skills/java-spring-framework
+# <<< agent-kit <<<

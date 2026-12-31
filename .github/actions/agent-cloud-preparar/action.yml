@@ -1,0 +1,33 @@
+# Deja un runner Ubuntu listo para compilar, probar y arrancar este proyecto. La usan los jobs
+# "trabajar" (donde programa el agente) y "comprobar" de agent-cloud, y la sacan de la rama por
+# defecto: un cambio aquí no vale hasta que está en ella.
+#
+# Los programas los pone el instalador de agent-kit, según el agents.config.json de la rama de trabajo
+# ("logongas/agent-kit"): los de la base (Node, pnpm, just...) y los de sus "grupos" (java, angular,
+# nestjs), con la versión de "java". Las dependencias del proyecto, los navegadores de Playwright y lo
+# demás los instala la receta setup del justfile, que agent-cloud lanza después.
+#
+# Normalmente no hay que tocarla. Si el proyecto necesita otro runtime, se añade aquí su paso.
+name: Preparar Ubuntu para agent-cloud
+description: Instala los programas que necesita el proyecto en un runner Ubuntu.
+
+inputs:
+  proyecto:
+    description: Carpeta del proyecto, relativa al espacio de trabajo.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Instalar los programas
+      shell: bash
+      working-directory: ${{ inputs.proyecto }}
+      run: bash "$GITHUB_WORKSPACE/kit/agent-kit-install.sh" --only-tools
+
+    # Para los tests de front que usan Google Chrome (Karma, por ejemplo). El runner ya lo trae.
+    - name: Apuntar dónde está Google Chrome
+      shell: bash
+      run: |
+        if chrome=$(command -v google-chrome); then
+          echo "CHROME_BIN=$chrome" >> "$GITHUB_ENV"
+        fi
