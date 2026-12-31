@@ -22,7 +22,7 @@ Un test suelto o una carpeta se lanzan desde `banco/front`, con la URL del front
 ```bash
 cd banco/front
 salida=$(mktemp -d)
-E2E_BASE_URL=<url de front en just info> PLAYWRIGHT_HTML_OPEN=never npx playwright test e2e/panel-trabajadores --output="$salida"
+E2E_BASE_URL=<url de front en just info> PLAYWRIGHT_HTML_OPEN=never pnpm exec playwright test e2e/panel-trabajadores --output="$salida"
 rm -rf "$salida"
 ```
 

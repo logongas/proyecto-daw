@@ -8,20 +8,24 @@ El código del banco está en `banco/back` (Spring Boot, Maven) y `banco/front` 
 
 ## Herramientas
 
-Java 21, Maven, Node con npm (Angular 22 y su CLI, y Playwright, se instalan con `npm ci` y se lanzan con `npx ng` y `npx playwright`; el Chromium de Playwright se instala una vez con `npx playwright install chromium` en `banco/front`), Docker, `just`, `curl` y `ss` (si no está, como en Git Bash, los scripts prueban el puerto con `/dev/tcp`). Los scripts usan el cliente `mariadb` de dentro del contenedor (`docker exec`); el del ordenador solo hace falta para lanzar SQL a mano (ver [e2e](e2e.md#datos-de-partida)).
+Hay que tener instalados Java 21, Maven, Node (una versión que admita Angular 22), Docker, `just`, `curl` y `ss` (si no está, como en Git Bash, los scripts prueban el puerto con `/dev/tcp`). Los scripts usan el cliente `mariadb` de dentro del contenedor (`docker exec`); el del ordenador solo hace falta para lanzar SQL a mano (ver [e2e](e2e.md#datos-de-partida)).
+
+Lo demás lo instala `just setup`, que se lanza al clonar el repositorio, al crear un worktree y cuando cambian las dependencias. En el front se usa `pnpm`, no `npm`: su versión está en `packageManager` de `banco/front/package.json`, se commitea `pnpm-lock.yaml`, y Angular y Playwright se lanzan con `pnpm exec ng` y `pnpm exec playwright`. pnpm no ejecuta los scripts de instalación de una dependencia si no está en `allowBuilds` de `banco/front/pnpm-workspace.yaml`.
 
 ## Recetas
 
 | Receta | Qué hace |
 |--------|----------|
 | `just` (sin receta) | `scripts/help.sh`: explica las variables del `.env`, enseña sus valores actuales y lista las recetas |
-| `just build` | `mvn -q -DskipTests package` en `banco/back` (deja `target/banco-<versión>.jar`) y `npm ci` (solo si falta `node_modules`) y `npx ng build` en `banco/front` |
+| `just setup` | Comprueba los runtimes (falla y dice cuál falta o no vale) e instala lo demás: `pnpm` si no está, las dependencias de Maven y del front, el Chromium de Playwright (y comprueba que arranca) y la imagen de MariaDB. Se puede repetir |
+| `just build` | `mvn -q -DskipTests package` en `banco/back` (deja `target/banco-<versión>.jar`) y `pnpm install --frozen-lockfile` (solo si falta `node_modules`) y `pnpm exec ng build` en `banco/front` |
 | `just start` | Arranca MariaDB, el back y el front, en este orden, y vuelve cuando responden. Si algún servicio ya está arrancado, no lo toca |
 | `just stop` | Para el front, el back y el contenedor de MariaDB (no lo borra: los datos se conservan) |
 | `just info` | JSON con la URL de cada servicio (`back`, `front` y `db`) y si está arrancado (`running`). Sale con 0 aunque estén parados |
-| `just test-offline-fast` | `mvn -q test` en `banco/back` y `npx ng test --watch=false` en `banco/front`; falla si falla cualquiera |
+| `just reset-database-develop` | Borra todos los datos de la base de datos, solo si es la de desarrollo (ver [Vaciar la base de datos](#vaciar-la-base-de-datos)) |
+| `just test-offline-fast` | `mvn -q test` en `banco/back` y `pnpm exec ng test --watch=false` en `banco/front`; falla si falla cualquiera |
 | `just test-online-fast` | Smoke test con la app arrancada (falla si no lo está, no la arranca), solo con `curl` y `grep` (sin `jq`): `401` sin cookie, `GET /api/Sesion` sin cookie (`200` con `data: null`), entrar con el trabajador inicial, `GET /api/Sesion`, `GET /api/Trabajador` sin `contrasena`, salir y `401` otra vez. Es de solo lectura (no crea ni borra datos), guarda la cookie en `.run/` y sale con distinto de 0 si algo falla |
-| `just test-online-slow` | Los tests e2e de Playwright con la app arrancada (falla si no lo están el back y el front, no la arranca): `npx playwright test` en `banco/front` con `E2E_BASE_URL` = la URL del front, `PLAYWRIGHT_HTML_OPEN=never` y una carpeta temporal en `--output`. Sale con distinto de 0 si falla algún test (ver [e2e](e2e.md)) |
+| `just test-online-slow` | Los tests e2e de Playwright con la app arrancada (falla si no lo están el back y el front, no la arranca): `pnpm exec playwright test` en `banco/front` con `E2E_BASE_URL` = la URL del front, `PLAYWRIGHT_HTML_OPEN=never` y una carpeta temporal en `--output`. Sale con distinto de 0 si falla algún test (ver [e2e](e2e.md)) |
 | El resto de `test-*` (`test-offline-slow`, `test-offline-long-running` y `test-online-long-running`) | `sin_implementar`: fallan a propósito. No hay tests de mutación ni exploratorios |
 
 Las recetas propias que no son del contrato van en `justfile.extension`, que el `justfile` importa; hoy no tiene ninguna.
@@ -50,8 +54,22 @@ DB_PORT=3307
 
 La base de datos es el contenedor `proyecto-daw-banco-db` (`mariadb:11`), con base `banco`, usuario `banco` y contraseña `banco`, y el puerto `${DB_PORT}:3306`:
 
-- La primera vez, `docker run -d --name proyecto-daw-banco-db -p ${DB_PORT}:3306 -e MARIADB_RANDOM_ROOT_PASSWORD=1 -e MARIADB_DATABASE=banco -e MARIADB_USER=banco -e MARIADB_PASSWORD=banco mariadb:11`; después, `docker start`. Así los datos se conservan entre arranques; para empezar de cero se borra el contenedor con `docker rm`.
+- La primera vez, `start` lo crea con `docker create`, le copia `scripts/db-desarrollo/` en `/docker-entrypoint-initdb.d/` (la marca de desarrollo) y lo arranca; después, solo `docker start`. Así los datos se conservan entre arranques; para empezar de cero, `just reset-database-develop`.
 - Se sabe que acepta conexiones con una consulta real (`docker exec ... mariadb -ubanco -pbanco banco -e 'select 1'`, en bucle). Un `ping` no vale: responde durante la inicialización temporal del contenedor, antes de crear el usuario.
+
+#### Vaciar la base de datos
+
+`just reset-database-develop` borra y vuelve a crear la base `banco`; las tablas y los datos iniciales los pone Flyway en el siguiente `just start`. Necesita la app parada; si MariaDB está parada, la arranca y la vuelve a parar. No borra nada si no comprueba que es la de desarrollo:
+
+- La URL es de `localhost` y el contenedor publica MariaDB en `DB_PORT`.
+- El servidor tiene la marca de desarrollo: otra base de datos, vacía, llamada `entorno_desarrollo`. La crea `scripts/db-desarrollo/marca.sql`, que MariaDB ejecuta solo al estrenar el contenedor. No va en las migraciones, que también se aplican en producción.
+
+Si a un contenedor le falta la marca, la pone a mano una persona, que es quien sabe si es el de desarrollo, con el contenedor arrancado:
+
+```bash
+clave=$(docker logs proyecto-daw-banco-db 2>&1 | sed -n 's/.*GENERATED ROOT PASSWORD: //p')
+docker exec -i proyecto-daw-banco-db mariadb -uroot -p"$clave" < scripts/db-desarrollo/marca.sql
+```
 
 ### El front en desarrollo
 

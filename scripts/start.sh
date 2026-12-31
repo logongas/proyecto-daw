@@ -14,12 +14,15 @@ else
     if docker container inspect "$db_contenedor" >/dev/null 2>&1; then
         docker start "$db_contenedor" >/dev/null
     else
-        docker run -d --name "$db_contenedor" -p "${db_port}:3306" \
+        docker create --name "$db_contenedor" -p "${db_port}:3306" \
             -e MARIADB_RANDOM_ROOT_PASSWORD=1 -e MARIADB_DATABASE=banco \
-            -e MARIADB_USER="$db_user" -e MARIADB_PASSWORD="$db_password" mariadb:11 >/dev/null
+            -e MARIADB_USER="$db_user" -e MARIADB_PASSWORD="$db_password" "$db_imagen" >/dev/null
+        # La marca de desarrollo, que exige reset-database-develop: MariaDB la crea solo si estrena los datos.
+        docker cp -q "$raiz/scripts/db-desarrollo/." "$db_contenedor:/docker-entrypoint-initdb.d/"
+        docker start "$db_contenedor" >/dev/null
     fi
 fi
-esperar db "docker exec $db_contenedor mariadb -u$db_user -p$db_password banco -e 'select 1' >/dev/null 2>&1" 90
+esperar_db
 
 # --- back: el jar que deja `build` ---
 if puerto_ocupado "$back_port"; then
@@ -38,7 +41,7 @@ if puerto_ocupado "$front_port"; then
 else
     (
         cd "$raiz/banco/front"
-        setsid npx ng serve --port "$front_port" --proxy-config proxy.conf.mjs >"$run_dir/front.log" 2>&1 </dev/null &
+        setsid pnpm exec ng serve --port "$front_port" --proxy-config proxy.conf.mjs >"$run_dir/front.log" 2>&1 </dev/null &
         echo $! >"$run_dir/front.pid"
     )
 fi

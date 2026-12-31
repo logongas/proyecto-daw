@@ -43,9 +43,9 @@ Los tests e2e (de Playwright) no van en `src/` sino en `front/e2e/`: ver [tests 
 `ng new` pregunta cosas por consola; con estos flags no pregunta nada:
 
 ```bash
-npx ng new front --style=scss --ssr=false --prefix=mlt --routing --skip-git --package-manager=npm \
+pnpm dlx @angular/cli@22 new front --style=scss --ssr=false --prefix=mlt --routing --skip-git --package-manager=pnpm \
   --test-runner=vitest --zoneless --ai-config=none --interactive=false
-cd front && npx ng add @angular/material --skip-confirmation --interactive=false
+cd front && pnpm exec ng add @angular/material --skip-confirmation --interactive=false
 ```
 
 Lo que genera el CLI no es lo que pide esta arquitectura, y hay que cambiarlo:

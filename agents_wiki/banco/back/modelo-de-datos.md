@@ -32,4 +32,4 @@ La contraseña va en la migración como el hash BCrypt de `admin1234` (`$2a$10$.
 
 ## Cómo se cambia el esquema
 
-Una migración que ya se ha aplicado no se edita: se añade una nueva con el número siguiente. Para empezar de cero en local se borra el contenedor de MariaDB (ver [compilar y arrancar](../comun/compilar-y-arrancar.md#mariadb-en-docker)).
+Una migración que ya se ha aplicado no se edita: se añade una nueva con el número siguiente. Para empezar de cero en local se lanza `just reset-database-develop` (ver [compilar y arrancar](../comun/compilar-y-arrancar.md#vaciar-la-base-de-datos)).

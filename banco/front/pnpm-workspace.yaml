@@ -1,0 +1,6 @@
+# Dependencias que pueden ejecutar su script de instalación (pnpm no deja a ninguna si no está aquí).
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true

@@ -41,7 +41,7 @@ description: "Decisiones que afectan a front y back"
 
 ## ADR-06 · Cada aplicación va en su carpeta y el `justfile` está en la raíz del repositorio
 
-**Contexto:** el repositorio guarda todas las aplicaciones del proyecto (tienda, fábrica, banco...), cada una con su back y su front. El contrato del skill `k-just` pide un `justfile` en la raíz con las recetas `build`, `start`, `stop`, `info` y `test-*`, sin argumentos.
+**Contexto:** el repositorio guarda todas las aplicaciones del proyecto (tienda, fábrica, banco...), cada una con su back y su front. El contrato del skill `k-just` pide un `justfile` en la raíz con las recetas `setup`, `build`, `start`, `stop`, `info`, `reset-database-develop` y `test-*`, sin argumentos.
 **Decisión:** el código del banco está en `banco/back` (Maven) y `banco/front` (Angular), y el `justfile` y sus `scripts/` están en la raíz del repositorio. Por ahora solo manejan el banco, y los puertos por defecto son los del contrato (8080, 4200 y 3306); si están ocupados, se cambian en un `.env` de la raíz que no se commitea.
 **Alternativas descartadas:** un `justfile` dentro de `banco/`, porque el contrato de `k-just` lo quiere en la raíz; `back/` y `front/` directamente en la raíz, porque chocarían con las demás aplicaciones del repositorio.
 **Consecuencias:** cuando llegue otra aplicación al repositorio habrá que replantear las recetas (qué hace `build` o `start` con varias aplicaciones). Se aplica en [compilar y arrancar](compilar-y-arrancar.md).

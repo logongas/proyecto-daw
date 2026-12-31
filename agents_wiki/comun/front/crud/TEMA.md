@@ -418,7 +418,7 @@ Cada CRUD lleva estos cinco `.spec.ts`, cada uno con su plantilla:
 - **`<entidad>-listado.spec.ts`**: la tabla enseña lo que devuelve la API (las columnas ya las prueba la tabla); pulsar una fila abre el detalle con su `id`; «Nuevo» lo abre sin `id`; si el detalle devuelve `true`, recarga el listado, y si devuelve `false`, no.
 - **`<entidad>-detalle.spec.ts`**: título y botones de cada modo; new empieza con todos los campos vacíos (`''`, no `undefined`) y no hace ninguna petición; en edit carga la entidad y los campos calculados; **todo vacío da exactamente la lista de mensajes de la especificación, en el orden de los campos**; el formulario enlazado no lleva reglas (con todo vacío es válido y no hay mensajes hasta pulsar «Guardar», y sigue válido después de una validación que falla); tras corregir los campos, «Guardar» borra los mensajes de la pulsación anterior y hace la petición una sola vez; un `it.each` por los demás validadores (cada uno da su único mensaje y no llama a la API); las reglas que solo son de una acción se prueban en el modo que hace esa acción; «Guardar» llama a `crear` en new y a `modificar` en edit y, si va bien, cierra con `true`; si la API falla, muestra sus mensajes y no cierra ni pierde lo escrito; «Borrar» no borra si la confirmación da `false`, y si da `true` borra y cierra con `true` (con la pregunta de la especificación); si el borrado falla, muestra sus mensajes y no cierra; «Cancelar» cierra con `false`.
 
-Comandos: `npx ng test --watch=false` y `npx ng build`; las órdenes de la aplicación están en su `justfile`.
+Comandos: `pnpm exec ng test --watch=false` y `pnpm exec ng build`; las órdenes de la aplicación están en su `justfile`.
 
 ## Generar un CRUD nuevo con las plantillas
 
@@ -445,7 +445,7 @@ Pasos, en este orden. Con ellos, sustituidos los huecos y sin tocar los `CAMPOS`
    ```
 
    y, si el menú lateral tenía la opción desactivada, activarla (`routerLink` y `routerLinkActive`, sin `[disabled]`).
-6. **Comprobar**: `grep -rn "CAMPOS\|__" src/app/api/<entidad> src/app/features/<entidad>` no debe devolver nada; `npx ng build` y `npx ng test --watch=false` en verde.
+6. **Comprobar**: `grep -rn "CAMPOS\|__" src/app/api/<entidad> src/app/features/<entidad>` no debe devolver nada; `pnpm exec ng build` y `pnpm exec ng test --watch=false` en verde.
 7. **Probar en el navegador** ([Probar en el navegador](#probar-en-el-navegador)).
 
 ### Huecos de las plantillas
