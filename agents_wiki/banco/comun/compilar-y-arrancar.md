@@ -46,7 +46,10 @@ Los puertos por defecto del contrato son 8080 (back), 4200 (front) y 3306 (Maria
 BACK_PORT=8180
 FRONT_PORT=4280
 DB_PORT=3307
+ENTORNO=desarrollo
 ```
+
+`ENTORNO=desarrollo` dice que la máquina es de desarrollo. Sin ella todo funciona, pero la base de datos no se puede borrar con `just reset-database-develop`. En producción no se pone (ver [Vaciar la base de datos](#vaciar-la-base-de-datos)).
 
 `start.sh` exporta `BACK_PORT`, `FRONT_PORT` y `DB_PORT` explícitamente a los servicios: el back las lee en `application.properties` y el proxy del front, en `process.env.BACK_PORT`.
 
@@ -54,22 +57,15 @@ DB_PORT=3307
 
 La base de datos es el contenedor `proyecto-daw-banco-db` (`mariadb:11`), con base `banco`, usuario `banco` y contraseña `banco`, y el puerto `${DB_PORT}:3306`:
 
-- La primera vez, `start` lo crea con `docker create`, le copia `scripts/db-desarrollo/` en `/docker-entrypoint-initdb.d/` (la marca de desarrollo) y lo arranca; después, solo `docker start`. Así los datos se conservan entre arranques; para empezar de cero, `just reset-database-develop`.
+- La primera vez, `start` lo crea con `docker run`; después, solo `docker start`. Así los datos se conservan entre arranques; para empezar de cero, `just reset-database-develop`.
 - Se sabe que acepta conexiones con una consulta real (`docker exec ... mariadb -ubanco -pbanco banco -e 'select 1'`, en bucle). Un `ping` no vale: responde durante la inicialización temporal del contenedor, antes de crear el usuario.
 
 #### Vaciar la base de datos
 
-`just reset-database-develop` borra y vuelve a crear la base `banco`; las tablas y los datos iniciales los pone Flyway en el siguiente `just start`. Necesita la app parada; si MariaDB está parada, la arranca y la vuelve a parar. No borra nada si no comprueba que es la de desarrollo:
+`just reset-database-develop` borra y vuelve a crear la base `banco`; las tablas y los datos iniciales los pone Flyway en el siguiente `just start`. Necesita la app parada; si MariaDB está parada, la arranca y la vuelve a parar. Solo borra si se cumple todo esto; si no, falla sin tocar nada:
 
+- El `.env` tiene `ENTORNO=desarrollo`. Es lo único que dice si la máquina es de desarrollo ([ADR-08](ADR.md)): sin la variable, o con otro valor, no lo es.
 - La URL es de `localhost` y el contenedor publica MariaDB en `DB_PORT`.
-- El servidor tiene la marca de desarrollo: otra base de datos, vacía, llamada `entorno_desarrollo`. La crea `scripts/db-desarrollo/marca.sql`, que MariaDB ejecuta solo al estrenar el contenedor. No va en las migraciones, que también se aplican en producción.
-
-Si a un contenedor le falta la marca, la pone a mano una persona, que es quien sabe si es el de desarrollo, con el contenedor arrancado:
-
-```bash
-clave=$(docker logs proyecto-daw-banco-db 2>&1 | sed -n 's/.*GENERATED ROOT PASSWORD: //p')
-docker exec -i proyecto-daw-banco-db mariadb -uroot -p"$clave" < scripts/db-desarrollo/marca.sql
-```
 
 ### El front en desarrollo
 

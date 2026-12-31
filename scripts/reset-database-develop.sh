@@ -9,6 +9,8 @@ if puerto_ocupado "$back_port"; then
     echo "La app está arrancada: lanza antes stop" >&2
     exit 1
 fi
+# Antes de arrancar nada; exigir_bd_desarrollo lo vuelve a comprobar.
+entorno_desarrollo || { echo "ERROR: no se borra nada: el .env no tiene ENTORNO=desarrollo" >&2; exit 1; }
 
 if ! puerto_ocupado "$db_port"; then
     if ! docker container inspect "$db_contenedor" >/dev/null 2>&1; then
@@ -24,6 +26,6 @@ fi
 
 exigir_bd_desarrollo
 
-# La marca está en otra base de datos: este borrado no se la lleva. Las tablas y los datos iniciales los pone Flyway.
+# Las tablas y los datos iniciales los pone Flyway.
 db_sql "drop database if exists banco; create database banco"
 echo "Base de datos borrada: el siguiente start crea las tablas y los datos iniciales"

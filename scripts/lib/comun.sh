@@ -29,27 +29,25 @@ exigir_app_arrancada() {
     puerto_ocupado "$back_port" || { echo "La app no está arrancada: lanza antes start" >&2; exit 1; }
 }
 
-# Sale con 0 si la base de datos lleva dentro la marca de desarrollo. La marca es otra base de datos, vacía, que
-# se llama entorno_desarrollo y solo la pone scripts/db-desarrollo/ al crear el contenedor. Se lee con db_sql, la misma
-# conexión con la que luego se borra. Si no se puede leer, no está marcada.
-bd_marcada_desarrollo() {
-    local marca
-    db_contenedor_en_puerto || return 1
-    marca=$(db_sql "select schema_name from information_schema.schemata where schema_name = 'entorno_desarrollo'") || return 1
-    [ "$marca" = "entorno_desarrollo" ]
-}
+# Sale con 0 si el .env de la raíz dice que esta máquina es de desarrollo. Sin la variable, no lo es.
+entorno_desarrollo() { [ "${ENTORNO:-}" = "desarrollo" ]; }
 
 # Sale del script con error si no es seguro que la base de datos es la de desarrollo. En la duda, no se borra.
-# 1. db_url apunta a esta máquina, sin más servidores ni parámetros (que podrían cambiar el servidor).
-# 2. La propia base de datos lleva la marca: la URL sola no basta, porque localhost puede ser un túnel a producción.
+# 1. El .env de esta máquina dice que es de desarrollo.
+# 2. db_url apunta a esta máquina, sin más servidores ni parámetros (que podrían cambiar el servidor).
+# 3. El contenedor del que se borra es el de db_url.
 exigir_bd_desarrollo() {
+    if ! entorno_desarrollo; then
+        echo "ERROR: no se borra nada: el .env no tiene ENTORNO=desarrollo" >&2
+        exit 1
+    fi
     local local_re='^(jdbc:)?[a-z0-9+]+://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?/[A-Za-z0-9_-]+$'
     if ! [[ "$db_url" =~ $local_re ]]; then
         echo "ERROR: no se borra nada: $db_url no es una base de datos de esta máquina" >&2
         exit 1
     fi
-    if ! bd_marcada_desarrollo; then
-        echo "ERROR: no se borra nada: $db_url no tiene la marca de desarrollo (o no se ha podido leer)" >&2
+    if ! db_contenedor_en_puerto; then
+        echo "ERROR: no se borra nada: el contenedor $db_contenedor no es el de $db_url" >&2
         exit 1
     fi
 }

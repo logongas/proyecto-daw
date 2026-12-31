@@ -14,12 +14,9 @@ else
     if docker container inspect "$db_contenedor" >/dev/null 2>&1; then
         docker start "$db_contenedor" >/dev/null
     else
-        docker create --name "$db_contenedor" -p "${db_port}:3306" \
+        docker run -d --name "$db_contenedor" -p "${db_port}:3306" \
             -e MARIADB_RANDOM_ROOT_PASSWORD=1 -e MARIADB_DATABASE=banco \
             -e MARIADB_USER="$db_user" -e MARIADB_PASSWORD="$db_password" "$db_imagen" >/dev/null
-        # La marca de desarrollo, que exige reset-database-develop: MariaDB la crea solo si estrena los datos.
-        docker cp -q "$raiz/scripts/db-desarrollo/." "$db_contenedor:/docker-entrypoint-initdb.d/"
-        docker start "$db_contenedor" >/dev/null
     fi
 fi
 esperar_db

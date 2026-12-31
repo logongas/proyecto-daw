@@ -53,3 +53,9 @@ description: "Decisiones que afectan a front y back"
 **Alternativas descartadas:** un mensaje global `CREDENCIALES_INCORRECTAS`, porque no dice qué falla y la especificación pide un mensaje por campo; un `401`, porque queda para cuando falta la sesión en una ruta protegida y el front lo trataría como sesión caducada.
 **Consecuencias:** quien conoce un email puede saber si pertenece a un trabajador (se acepta: es el panel interno del banco y lo pide la especificación). El front muestra cada mensaje en su `mlt-mensajes`, como cualquier otro `422`. Se aplica en la [API de la sesión](api.md#sesion).
 
+## ADR-08 · Que la máquina es de desarrollo lo dice solo `ENTORNO` en el `.env`
+
+**Contexto:** `just reset-database-develop` borra todos los datos y no puede hacerlo en producción. Que la base de datos esté en `localhost` no basta para saberlo, porque también lo está en la máquina de producción.
+**Decisión:** solo se borra si el `.env` de la raíz, que no se sube a git, tiene `ENTORNO=desarrollo`. Sin la variable, o con otro valor, no se borra.
+**Alternativas descartadas:** guardar además una marca dentro de la base de datos, porque repite el mismo dato en dos sitios, y si la pone `just start` al crear la base de datos, la tendría también una de producción creada así.
+**Consecuencias:** el `.env` de desarrollo no se copia a producción. Se aplica en [compilar y arrancar](compilar-y-arrancar.md#vaciar-la-base-de-datos).
