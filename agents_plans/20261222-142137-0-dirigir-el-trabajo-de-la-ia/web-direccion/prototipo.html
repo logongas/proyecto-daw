@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección · Prototipo</title>
+<style>
+  /* Aspecto de human-markdown: pizarra, índigo como principal y ámbar para avisos */
+  :root {
+    --p1:#0F172B; --p2:#1D293D; --p3:#314158; --p4:#45556C; --p5:#62748E; --p6:#90A1B9; --p7:#CAD5E2; --p8:#E2E8F0; --p9:#F1F5F9;
+    --pri3:#432DD7; --pri4:#4F39F6; --pri9:#E0E7FF;
+    --av2:#894B00; --av6:#FDC700; --av9:#FEF9C2;
+    --bien:#006c10; --bien9:#E3F6E5; --mal:#b42324; --mal9:#FDECEC;
+    --sombra:0 1px 2px rgba(20,24,40,.06), 0 4px 16px rgba(20,24,40,.06);
+    --cab:64px; --menu:248px;
+  }
+  * { box-sizing:border-box; }
+  html { color-scheme:light; }
+  body { margin:0; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--p9); color:var(--p1); -webkit-font-smoothing:antialiased; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  :focus-visible { outline:2px solid var(--pri4); outline-offset:2px; }
+  main:focus-visible { outline:none; }
+  svg.i { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  a { color:var(--pri3); }
+  code { font:13px/1.4 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; background:var(--p9); padding:1px 5px; border-radius:5px; overflow-wrap:anywhere; }
+  .tenue { color:var(--p4); }
+  .num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  [hidden] { display:none !important; }
+
+  header { position:sticky; top:0; z-index:20; min-height:var(--cab); display:flex; align-items:center; gap:12px; padding:8px 16px; background:#fff; border-bottom:1px solid var(--p8); }
+  .logo { flex:none; width:32px; height:32px; border-radius:12px; background:var(--pri4); color:#fff; font-size:13px; font-weight:800; line-height:32px; text-align:center; }
+  .marca { line-height:1.2; font-weight:800; font-size:16px; }
+  .marca small { display:block; font-size:12px; font-weight:400; color:var(--p4); }
+  .inventado { padding:4px 10px; border-radius:999px; background:var(--av9); color:var(--av2); font-size:12px; font-weight:600; white-space:nowrap; }
+  .der { margin-left:auto; display:flex; align-items:center; gap:10px; }
+  .der label { font-size:13px; color:var(--p4); display:flex; align-items:center; gap:6px; }
+  select { font-size:14px; padding:7px 10px; border:1px solid var(--p7); border-radius:8px; background:#fff; max-width:190px; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:36px; padding:6px 14px; border:1px solid var(--p7); border-radius:8px; background:#fff; color:var(--p2); font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; white-space:nowrap; }
+  .btn:hover { background:var(--p9); border-color:var(--p6); }
+  .btn.pri { background:var(--pri4); border-color:var(--pri4); color:#fff; }
+  .btn.pri:hover { background:var(--pri3); }
+  .btn.txt { border-color:transparent; background:none; color:var(--pri3); padding:6px 8px; }
+  .btn.txt:hover { background:var(--pri9); }
+  .btn.ico { width:40px; padding:0; border-color:transparent; background:none; }
+  .btn:disabled { opacity:.5; cursor:default; }
+
+  .app { display:flex; min-height:calc(100vh - var(--cab)); }
+  aside { position:sticky; top:var(--cab); height:calc(100vh - var(--cab)); width:var(--menu); flex:none; overflow-y:auto; background:#fff; border-right:1px solid var(--p8); padding:8px; }
+  aside .grupo { margin:16px 12px 4px; font-size:12px; font-weight:700; color:var(--p4); }
+  aside a { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:12px; color:var(--p3); text-decoration:none; font-size:14px; }
+  aside a:hover { background:var(--p9); color:var(--p1); }
+  aside a[aria-current] { background:var(--pri9); color:var(--pri3); font-weight:600; }
+  aside a .n { margin-left:auto; min-width:22px; padding:0 7px; border-radius:999px; background:var(--av6); color:var(--p1); font-size:12px; font-weight:700; text-align:center; }
+  aside a .n.gris { background:var(--p8); color:var(--p3); }
+  #abrirMenu { display:none; } .velo { display:none; }
+
+  main { flex:1; min-width:0; padding:24px 32px 64px; outline:none; }
+  main > * { max-width:1180px; }
+  h1 { font-size:22px; line-height:1.3; margin:0 0 4px; text-wrap:balance; }
+  .intro { margin:0 0 20px; color:var(--p4); max-width:760px; }
+  h2 { font-size:16px; margin:0; }
+  h3 { font-size:14px; margin:0; }
+  .caja { background:#fff; border:1px solid var(--p8); border-radius:16px; box-shadow:var(--sombra); }
+  .bandeja { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:28px; align-items:start; }
+
+  /* Lanzar un encargo */
+  .lanzar { padding:16px; margin-bottom:28px; }
+  .lanzar label.g { font-weight:700; display:block; margin-bottom:6px; }
+  textarea { width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--p7); border-radius:10px; background:#fff; resize:vertical; }
+  .lanzar .fila { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; margin-top:12px; }
+  .campo { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--p3); }
+  .seg { display:inline-flex; border:1px solid var(--p7); border-radius:8px; overflow:hidden; background:var(--p9); }
+  .seg button { border:0; background:none; padding:6px 12px; min-height:34px; font-size:14px; color:var(--p4); cursor:pointer; }
+  .seg button + button { border-left:1px solid var(--p7); }
+  .seg button:hover { color:var(--p1); }
+  .seg button[aria-pressed=true] { background:#fff; color:var(--pri3); font-weight:700; box-shadow:inset 0 -2px 0 var(--pri4); }
+  .seg button:focus-visible { outline-offset:-2px; }
+  .lanzar .fila .pri { margin-left:auto; }
+
+  /* Grupos de la bandeja */
+  .grupoB { margin-bottom:28px; }
+  .grupoB > .t { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-bottom:10px; }
+  .fuente { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; padding:2px 9px; border-radius:999px; }
+  .fuente svg { width:14px; height:14px; }
+  .fuente.script { background:var(--bien9); color:var(--bien); }
+  .fuente.ia { background:var(--pri9); color:var(--pri3); }
+  .asunto { padding:14px 16px; }
+  .asunto + .asunto { border-top:1px solid var(--p8); }
+  .asunto .de { display:flex; flex-wrap:wrap; gap:2px 8px; font-size:13px; color:var(--p4); margin-bottom:3px; }
+  .asunto .de a { color:var(--p3); text-decoration-color:var(--p6); }
+  .asunto .que { font-size:16px; font-weight:600; line-height:1.4; }
+  .asunto p { margin:4px 0 0; }
+  .acc { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .asunto.resuelto { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 16px; font-size:14px; color:var(--p4); }
+  .asunto.resuelto svg { color:var(--bien); }
+  .asunto.resuelto .btn { margin-left:auto; min-height:30px; }
+  .escribir { margin-top:10px; padding:12px; border-radius:10px; background:var(--p9); }
+  .escribir label { display:block; font-size:14px; font-weight:600; margin-bottom:6px; }
+  .alerta { display:inline-flex; gap:6px; align-items:center; font-size:13px; font-weight:600; color:var(--av2); background:var(--av9); border-radius:8px; padding:2px 8px; }
+  .alerta svg { width:15px; height:15px; }
+  .cambio { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .cambio > div { padding:8px 12px; border-radius:10px; background:var(--p9); font-size:14px; }
+  .cambio b { display:block; font-size:12px; color:var(--p4); }
+  .cambio .ahora { background:var(--av9); } .cambio .ahora b { color:var(--av2); }
+
+  .lat h2 { margin-bottom:10px; }
+  .lat .caja + h2 { margin-top:24px; }
+  .mini { display:block; padding:12px 14px; color:inherit; text-decoration:none; }
+  .mini + .mini { border-top:1px solid var(--p8); }
+  .mini:hover { background:var(--p9); } .mini:first-child { border-radius:16px 16px 0 0; } .mini:last-child { border-radius:0 0 16px 16px; } .mini:only-child { border-radius:16px; }
+  .mini .f { font-weight:600; font-size:14px; line-height:1.35; }
+  .mini .d { font-size:13px; color:var(--p4); display:flex; justify-content:space-between; gap:8px; margin-top:4px; }
+  .barra { height:6px; border-radius:99px; background:var(--pri9); overflow:hidden; margin-top:8px; }
+  .barra i { display:block; height:100%; background:var(--pri4); border-radius:99px; }
+  .vacio { padding:22px 16px; color:var(--p4); }
+
+  /* Estados */
+  .est { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; white-space:nowrap; }
+  .est::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--p6); }
+  .est.espera { color:var(--av2); } .est.espera::before { background:var(--av6); }
+  .est.marcha { color:var(--pri3); } .est.marcha::before { background:var(--pri4); }
+  .est.vuelto { color:var(--av2); } .est.vuelto::before { background:#fff; border:2px solid var(--av2); }
+  .est.hecho { color:var(--bien); } .est.hecho::before { background:var(--bien); }
+  .est.frenado { color:var(--mal); } .est.frenado::before { background:var(--mal); border-radius:2px; }
+
+  /* Tablas */
+  .tabla { overflow-x:auto; margin-bottom:24px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--p8); vertical-align:top; }
+  th { font-size:13px; color:var(--p4); font-weight:600; white-space:nowrap; }
+  tbody tr:last-child td { border-bottom:0; }
+  td .btn { min-height:32px; padding:3px 10px; }
+  .filtro { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-bottom:12px; }
+
+  /* Ya existe: no se repite */
+  .yaexiste { background:#fff; border:1px dashed var(--p6); border-radius:16px; padding:16px 18px; margin-bottom:24px; }
+  .yaexiste .t { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .yaexiste .t svg { color:var(--pri4); }
+  .yaexiste .dos { display:grid; grid-template-columns:1fr 1fr; gap:8px 28px; margin-top:10px; }
+  .yaexiste ul { margin:4px 0 0; padding-left:18px; } .yaexiste li { margin:3px 0; }
+  .yaexiste .acc { margin-top:12px; }
+
+  /* Ciclo de vida del encargo */
+  .volver { display:inline-block; margin-bottom:10px; font-size:14px; }
+  .cabE { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:flex-start; margin-bottom:20px; }
+  .cabE > div:first-child { flex:1 1 460px; }
+  .cabE .acc { margin-top:0; }
+  .datos { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px; color:var(--p4); margin-top:6px; }
+  .ciclo { padding:18px 16px 0; margin-bottom:28px; overflow:hidden; }
+  .via { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); position:relative; }
+  .via button { position:relative; border:0; background:none; cursor:pointer; padding:0 4px 14px; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:14px; font-weight:600; color:var(--p2); border-bottom:3px solid transparent; }
+  .via button::before { content:""; position:absolute; top:14px; right:50%; width:100%; height:3px; background:var(--p8); }
+  .via button:first-child::before { display:none; }
+  .via button.hecha::before, .via button.actual::before, .via button.saltada.pasada::before { background:var(--pri4); }
+  .via .bola { position:relative; z-index:1; width:31px; height:31px; border-radius:50%; display:grid; place-items:center; background:#fff; border:2px solid var(--p7); color:var(--p4); }
+  .via .hecha .bola { background:var(--pri4); border-color:var(--pri4); color:#fff; }
+  .via .actual .bola { border-color:var(--pri4); color:var(--pri4); box-shadow:0 0 0 4px var(--pri9); }
+  .via .saltada .bola { border-style:dashed; }
+  .via small { font-weight:400; font-size:12px; color:var(--p4); }
+  .via .para { position:absolute; z-index:2; top:-10px; left:calc(50% + 12px); color:var(--av2); background:var(--av9); border-radius:6px; display:grid; padding:2px; }
+  .via .para svg { width:15px; height:15px; }
+  .via button[aria-selected=true] { border-bottom-color:var(--pri4); color:var(--pri3); }
+  .via button:focus-visible { outline-offset:-2px; }
+  .panelE { border-top:1px solid var(--p8); margin:0 -16px; padding:16px 20px 20px; }
+  .panelE p { margin:6px 0; max-width:760px; }
+  .panelE .yaexiste { margin:14px 0 0; background:var(--p9); }
+  .dosE { display:grid; grid-template-columns:1fr 1fr; gap:8px 28px; max-width:900px; }
+  .dosE ul { margin:4px 0; padding-left:18px; }
+  pre { margin:10px 0 0; padding:14px 16px; background:var(--p9); border-radius:10px; font:13px/1.55 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .vuelve h2 { margin-bottom:10px; }
+  .bloque { display:grid; grid-template-columns:230px minmax(0,1fr); gap:4px 20px; padding:16px; }
+  .bloque + .bloque { border-top:1px solid var(--p8); }
+  .bloque h3 { margin-bottom:4px; }
+  .bloque .asunto { padding:0 0 14px; } .bloque .asunto + .asunto { padding-top:14px; } .bloque .asunto:last-child { padding-bottom:0; }
+  .bloque .asunto.resuelto { padding:4px 0; }
+  .bloque ul { margin:0; padding-left:18px; }
+
+  /* Enséñamelo */
+  dialog { border:1px solid var(--p8); border-radius:16px; padding:0; color:var(--p1); width:min(1000px,calc(100vw - 32px)); max-height:calc(100vh - 32px); box-shadow:0 24px 60px rgba(15,23,43,.28); }
+  dialog::backdrop { background:rgba(15,23,43,.45); }
+  dialog .cd { display:flex; align-items:flex-start; gap:12px; padding:16px 14px 10px 20px; }
+  dialog .cd > div { flex:1; }
+  dialog .cu { padding:0 20px 20px; }
+  .visor { display:grid; grid-template-columns:300px minmax(0,1fr); gap:18px; }
+  .visor ol { list-style:none; margin:0; padding:0; }
+  .visor li button { width:100%; text-align:left; border:0; background:none; padding:9px 12px; border-radius:10px; cursor:pointer; display:flex; gap:10px; font-size:14px; }
+  .visor li button:hover { background:var(--p9); }
+  .visor li button[aria-current] { background:var(--pri9); color:var(--pri3); font-weight:600; }
+  .falsa { border:1px solid var(--p7); border-radius:12px; overflow:hidden; background:#f7faf8; position:relative; min-height:350px; font-size:13px; }
+  .falsa .fb { background:#0b5d4e; color:#fff; padding:10px 14px; font-weight:700; display:flex; justify-content:space-between; }
+  .falsa .fc { padding:14px; } .falsa .fh { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .falsa table { font-size:13px; background:#fff; } .falsa th, .falsa td { padding:7px 9px; }
+  .falsa .fbtn { background:#0b5d4e; color:#fff; border-radius:6px; padding:5px 11px; font-weight:600; display:inline-block; }
+  .falsa .fbtn.b { background:#fff; color:#0b5d4e; box-shadow:inset 0 0 0 1px #0b5d4e; }
+  .falsa .foco { outline:3px solid var(--av6); outline-offset:2px; border-radius:6px; }
+  .falsa .fm { position:absolute; inset:0; background:rgba(15,23,43,.4); display:grid; place-items:center; }
+  .falsa .fd { background:#fff; border-radius:10px; padding:16px; width:min(330px,90%); }
+  .falsa .fd .c { border:1px solid var(--p7); border-radius:6px; padding:5px 9px; margin-top:7px; min-height:30px; }
+  .falsa .fd .c.mal { border-color:var(--mal); } .falsa .fe { color:var(--mal); margin-top:3px; }
+  .falsa .fd .p { display:flex; justify-content:flex-end; gap:8px; margin-top:13px; }
+
+  #toast { position:fixed; z-index:60; left:50%; bottom:24px; transform:translateX(-50%); background:var(--p1); color:#fff; padding:11px 18px; border-radius:10px; font-size:14px; max-width:min(560px,calc(100vw - 32px)); opacity:0; pointer-events:none; transition:opacity .15s; }
+  #toast.ver { opacity:1; }
+
+  @media (max-width:1100px) { .bandeja { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:900px) {
+    #abrirMenu { display:inline-flex; }
+    aside { position:fixed; z-index:40; left:0; top:0; height:100vh; visibility:hidden; transform:translateX(-100%); transition:transform .2s, visibility .2s; }
+    body.menu aside { transform:none; visibility:visible; }
+    body.menu .velo { display:block; position:fixed; inset:0; z-index:35; background:rgba(15,23,43,.35); }
+    main { padding:20px 16px 56px; }
+    .yaexiste .dos, .dosE, .visor, .bloque { grid-template-columns:minmax(0,1fr); }
+  }
+  @media (max-width:640px) {
+    .inventado, .marca small, .der label span, #nuevo span { display:none; }
+    .cambio { grid-template-columns:1fr; }
+    .via { grid-template-columns:1fr; }
+    .via button { flex-direction:row; gap:10px; padding:5px 0; border-bottom:0; border-radius:8px; }
+    .via button::before { top:-50%; left:14px; right:auto; width:3px; height:100%; }
+    .via .para { left:20px; top:-4px; }
+    .panelE { margin-top:12px; }
+    .campo { flex-wrap:wrap; } .lanzar .fila .pri { margin-left:0; width:100%; }
+    .seg button { padding:6px 9px; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="bandeja" viewBox="0 0 24 24"><path d="M3 13h5l1.500 3h5L16 13h5M5.500 5h13L21 13v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5z"/></symbol>
+  <symbol id="lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="spec" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="plan" viewBox="0 0 24 24"><path d="M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M4 20l1.500 1.500L8 19M12 6h8M12 13h8M12 20h8"/></symbol>
+  <symbol id="codigo" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="prueba" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 14h8"/></symbol>
+  <symbol id="recibo" viewBox="0 0 24 24"><path d="M6 3v18l2-1.500 2 1.500 2-1.500 2 1.500 2-1.500 2 1.500V3zM9 8h6M9 12h6"/></symbol>
+  <symbol id="pedido" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="libro" viewBox="0 0 24 24"><path d="M5 4h13v16H6.500A1.500 1.500 0 0 1 5 18.500zM5 18.500A1.500 1.500 0 0 1 6.500 17H18"/></symbol>
+  <symbol id="grafica" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
+  <symbol id="servidor" viewBox="0 0 24 24"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></symbol>
+  <symbol id="mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="ver" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="mano" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="aviso" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="enlace" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+</defs></svg>
+
+<header>
+  <button class="btn ico" id="abrirMenu" aria-label="Abrir el menú"><svg class="i"><use href="#menu"/></svg></button>
+  <div class="logo" aria-hidden="true">D</div>
+  <div class="marca">Dirección<small>Prototipo</small></div>
+  <span class="inventado">Datos inventados</span>
+  <div class="der">
+    <label><span>Proyecto</span><select id="proyecto" aria-label="Proyecto"></select></label>
+    <button class="btn pri" id="nuevo" aria-label="Nuevo encargo"><svg class="i"><use href="#mas"/></svg><span>Nuevo encargo</span></button>
+  </div>
+</header>
+<div class="velo"></div>
+<div class="app">
+  <aside><nav id="nav" aria-label="Principal"></nav></aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<dialog id="visor" aria-labelledby="visorT"></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+/* ───────────── Datos inventados ───────────── */
+const PROYECTOS = ["proyecto-daw", "agent-kit", "reservas-aulas"];
+const ETAPAS = [["pedido","Pedido"],["spec","Especificación"],["plan","Plan"],["codigo","Código"],["prueba","Prueba"],["recibo","Recibo"]];
+const PARADAS = [["spec","Especificación"],["plan","Plan"],["prueba","Prueba"],["final","Al final"]];
+
+/* etapas saltadas: las que no hicieron falta. actual: en la que está. */
+let ENCARGOS = [
+  { id:18, pr:"proyecto-daw", zona:"Banco", frase:"Quiero que los clientes tengan cuentas: verlas, abrirlas y cerrarlas", tam:"grande", donde:"aquí", para:"prueba", base:"marcha", actual:"codigo", salta:[], hora:"ayer, 17:40", coste:3.10, min:96,
+    entendido:["Listado de cuentas de un cliente, abrir una y cerrarla","Guarda el IBAN y el saldo"], notoca:["Las tarjetas y las transferencias","El panel de trabajadores"],
+    plan:{fich:"20261221-174002-18-cuentas/tareas.md", hechas:9, total:15, tarea:"Programar el servicio que abre una cuenta"}, spec:{n:"Cuentas de clientes", rev:42, total:46},
+    codigo:"7 commits en la rama issue_18_cuentas, 31 ficheros", sin:["Los escenarios de cerrar una cuenta: aún no están programados"], esc:[] },
+  { id:7, pr:"proyecto-daw", zona:"Tienda", frase:"Haz el catálogo de muebles, con filtro por habitación y por precio", tam:"grande", donde:"servidor", para:"final", base:"marcha", actual:"codigo", salta:[], hora:"hoy, 9:15", coste:1.85, min:48,
+    entendido:["Página pública con los muebles y dos filtros"], notoca:["El carrito y el pago"],
+    plan:{fich:"20261222-091503-7-catalogo/tareas.md", hechas:4, total:11, tarea:"Crear la consulta de muebles con filtros"}, spec:{n:"Catálogo de la tienda", rev:28, total:28},
+    codigo:"3 commits en la rama issue_7_catalogo, 14 ficheros", sin:["Cómo se ve en un móvil"], esc:[] },
+  { id:182, pr:"agent-kit", zona:"agent-progress", frase:"Que agent-progress avise con un sonido cuando acabe el plan", tam:"pequeño", donde:"aquí", para:"final", base:"marcha", actual:"codigo", salta:["spec","plan"], hora:"hoy, 13:52", coste:0.22, min:6,
+    entendido:["Un pitido al llegar al 100 %, una sola vez"], notoca:["El refresco ni las barras"], codigo:"Sin commits todavía, 2 ficheros cambiados", sin:[], esc:[] },
+  { id:33, pr:"reservas-aulas", zona:"Reservas", frase:"Especifica las reservas que se repiten cada semana", tam:"grande", donde:"aquí", para:"spec", base:"marcha", actual:"spec", salta:[], hora:"hoy, 11:05", coste:0.74, min:19,
+    entendido:["Solo escribir la especificación, sin programar"], notoca:["Las reservas de un solo día"], spec:{n:"Reservas semanales", rev:0, total:23}, sin:[], esc:[] },
+  { id:21, pr:"proyecto-daw", zona:"Banco", frase:"El listado de trabajadores, ordenado por apellidos", tam:"pequeño", donde:"aquí", para:"final", base:"vuelto", actual:"recibo", salta:["spec","plan"], hora:"hoy, 12:30", coste:0.41, min:9,
+    entendido:["Ordenar por apellidos y, si coinciden, por nombre"], notoca:["El alta, el cambio y el borrado"], codigo:"1 commit, 4 ficheros", sin:["Los apellidos con tilde o con «de» delante"], esc:["ESC-06","ESC-07","ESC-19"] },
+  { id:20, pr:"proyecto-daw", zona:"Banco", frase:"Avisa de que el DNI ya existe mientras lo escribo, sin esperar a guardar", tam:"pequeño", donde:"aquí", para:"final", base:"vuelto", actual:"recibo", salta:["spec","plan"], hora:"hoy, 10:48", coste:0.58, min:12,
+    entendido:["Comprobar el DNI al salir del campo"], notoca:["El aviso que ya sale al guardar"], codigo:"1 commit, 5 ficheros", sin:["Dos altas con el mismo DNI a la vez"], esc:["ESC-23","ESC-24"] },
+  { id:34, pr:"reservas-aulas", zona:"Reservas", frase:"Intenta romper el alta de reservas y dime qué has conseguido", tam:"pequeño", donde:"servidor", para:"final", base:"vuelto", actual:"recibo", salta:["spec","plan","codigo"], hora:"hoy, 8:20", coste:0.95, min:34,
+    entendido:["Solo comprobar, sin cambiar código"], notoca:["Cualquier fichero del proyecto"], sin:["Las reservas hechas desde dos ordenadores a la vez"], esc:[] },
+  { id:22, pr:"proyecto-daw", zona:"Banco", frase:"El botón del cambio de trabajador, que ponga «Guardar cambios»", tam:"pequeño", donde:"aquí", para:"final", base:"hecho", actual:"recibo", salta:["spec","plan"], hora:"hoy, 12:51", coste:0.12, min:3, entendido:["Cambiar un texto"], notoca:[], codigo:"1 commit, 2 ficheros", sin:[], esc:["ESC-13"] },
+  { id:181, pr:"agent-kit", zona:"human-markdown", frase:"Saca de git el pid y el log de human-markdown", tam:"pequeño", donde:"aquí", para:"final", base:"hecho", actual:"recibo", salta:["spec","plan","prueba"], hora:"hoy, 9:40", coste:0.09, min:2, entendido:["Quitarlos de git e ignorarlos"], notoca:[], codigo:"1 commit, 3 ficheros", sin:[], esc:[] },
+  { id:32, pr:"reservas-aulas", zona:"Aulas", frase:"Añade el campo «planta» al aula", tam:"pequeño", donde:"aquí", para:"final", base:"hecho", actual:"recibo", salta:["spec","plan"], hora:"hoy, 8:55", coste:0.37, min:8, entendido:["Campo en la tabla, en el formulario y en el listado"], notoca:[], codigo:"1 commit, 9 ficheros", sin:[], esc:[] },
+  { id:17, pr:"proyecto-daw", zona:"Banco", frase:"Haz el panel de trabajadores del banco", tam:"grande", donde:"aquí", para:"plan", base:"hecho", actual:"recibo", salta:[], hora:"ayer, 13:33", coste:14.20, min:312, entendido:["Entrar, ver, dar de alta, cambiar y borrar trabajadores"], notoca:["Todo lo de clientes"],
+    plan:{fich:"20261221-133310-0-banco-panel-trabajadores/tareas.md", hechas:38, total:38, tarea:""}, spec:{n:"Panel de trabajadores", rev:129, total:131}, codigo:"12 commits, 148 ficheros", sin:[], esc:["ESC-01","ESC-07","ESC-19"] }
+];
+
+/* Lo que llega a la bandeja */
+let ASUNTOS = [
+  { id:"a1", enc:18, tipo:"pregunta", que:"¿Un cliente puede tener más de una cuenta?", mas:"La especificación no lo dice. Está parado en la tarea 10 de 15 hasta que contestes.", opciones:["Sí, las que quiera","No, solo una"] },
+  { id:"a2", enc:33, tipo:"parada", que:"La especificación está lista para que la revises", mas:"Le pediste que se parara aquí. Tiene 23 elementos y 3 dudas para ti." },
+  { id:"a3", enc:34, tipo:"hallazgo", que:"Ha conseguido reservar la misma aula dos veces a la misma hora", mas:"Una reserva de 9:00 a 10:00 y otra de 9:30 a 10:30. De 14 intentos, es el único que ha funcionado.", arreglo:"Impide que dos reservas de la misma aula se solapen" },
+  { id:"c1", enc:21, tipo:"cambio", esc:"ESC-19", que:"Se arrepiente del borrado", antes:"Pulsa «Cancelar» y Carmen sigue en el listado", ahora:"Pulsa fuera del diálogo y Carmen sigue en el listado", porque:null },
+  { id:"c2", enc:21, tipo:"cambio", esc:"ESC-07", que:"Da de alta a Carmen", antes:"Carmen Soler sale la última del listado", ahora:"Carmen Soler sale en el listado", porque:"Al ordenar por apellidos ya no tiene por qué ser la última" },
+  { id:"d1", enc:20, tipo:"decision", esc:"ESC-23", que:"Cuando el DNI ya existe, borra lo que habías escrito en ese campo", regla:"Un aviso de error nunca borra lo que ha escrito el usuario.", fich:"agents_wiki/comun/front/ADR.md", siempre:"Cuando un valor no es válido, el campo se vacía." },
+  { id:"d2", enc:20, tipo:"decision", esc:"ESC-24", que:"El aviso sale también al cambiar un trabajador, no solo en el alta", siempre:"Lo que se valida en el alta se valida igual en el cambio.", fich:"agents_wiki/comun/front/ADR.md" },
+  { id:"d3", enc:7, tipo:"decision", que:"El precio se filtra por tramos fijos, en vez de con un mínimo y un máximo", siempre:"Los filtros por precio usan tramos fijos.", fich:"agents_wiki/tienda/front/ADR.md" }
+];
+
+/* Escenarios del panel de trabajadores: título real, estado inventado */
+const ESC = [["01","Entra en el panel"],["02","Email que no es de ningún trabajador"],["03","Las opciones de clientes de la portada están desactivadas"],["04","Las opciones del menú que no se han hecho están desactivadas"],["05","Se arrepiente y vuelve a la portada"],["06","Ve el listado de trabajadores"],["07","Da de alta a Carmen"],["08","Alta con un email que ya existe"],["09","Alta con un email mal escrito"],["10","Alta con una contraseña corta"],["11","Alta con todo vacío"],["12","Cancela el alta"],["13","Cambia el nombre sin tocar la contraseña"],["14","Cambia la contraseña"],["15","Pone el email de otro trabajador"],["16","Contraseña nueva demasiado corta"],["17","Borra el nombre"],["18","Borra a Carmen"],["19","Se arrepiente del borrado"],["20","No se puede borrar a sí mismo"],["21","Sale del panel"],["22","Alta con un DNI de letra equivocada"],["23","Alta con un DNI que ya existe"],["24","Pone el DNI de otro trabajador"],["25","Pone un DNI mal escrito"],["26","Contraseña equivocada"],["27","Entrar sin escribir nada"]]
+  .map(([n,t]) => ({ id:"ESC-"+n, t, rev: !["26","27"].includes(n), test: n==="25" ? "falla" : "pasa" }));
+
+let REGLAS = [
+  { t:"Los listados siempre tienen un orden definido.", fich:"agents_wiki/comun/back/ADR.md", de:"#12", pr:"proyecto-daw", estado:"En la wiki" },
+  { t:"Los botones dicen lo que hacen: «Guardar cambios», no «Aceptar».", fich:"agents_wiki/comun/front/ADR.md", de:"#22", pr:"proyecto-daw", estado:"En la wiki" }
+];
+
+/* Pasos de «Enséñamelo» sobre una app falsa */
+const F = { ad:["Admin","Administrador","00000000T"], ca:["Soler","Carmen","34567890V"], lu:["Martínez","Luis","12345678Z"] };
+const DEMOS = {
+  "ESC-07":[ {p:"Partida: solo existe el Administrador", f:[F.ad]}, {p:"Pulsa «Nuevo trabajador»", f:[F.ad], foco:"nuevo"}, {p:"Rellena los datos y pulsa «Guardar»", f:[F.ad], d:"alta", v:["Carmen","Soler","34567890V","carmen@bancomislata.es"], foco:"guardar"}, {p:"Se cierra el diálogo y Carmen sale en el listado", f:[F.ad,F.ca], foco:1} ],
+  "ESC-19":[ {p:"Partida: existe Carmen", f:[F.ad,F.ca]}, {p:"Pulsa «Borrar» en la fila de Carmen", f:[F.ad,F.ca], foco:"b1"}, {p:"Pulsa fuera del diálogo (antes: «Cancelar»)", f:[F.ad,F.ca], d:"borrar", foco:"fuera"}, {p:"Carmen sigue en el listado", f:[F.ad,F.ca], foco:1} ],
+  "ESC-23":[ {p:"Partida: existe Luis, con DNI 12345678Z", f:[F.ad,F.lu]}, {p:"Pulsa «Nuevo trabajador»", f:[F.ad,F.lu], foco:"nuevo"}, {p:"Escribe el DNI 12345678Z", f:[F.ad,F.lu], d:"alta", v:["Ana","Gil","12345678Z",""], foco:"dni"}, {p:"Al salir del campo sale el aviso y el DNI se ha vaciado", f:[F.ad,F.lu], d:"alta", v:["Ana","Gil","",""], error:"Ya hay un trabajador con ese DNI", foco:"dni"} ]
+};
+
+/* Herramientas que ya existen: no se repiten */
+const YA = {
+  hm:{ n:"human-markdown", que:"Revisar una especificación es como lo que ya hay.", igual:["Entidades, casos de uso, pantallas, diagramas y escenarios","Marcar lo revisado y pedir cambios al agente"], cambia:["Un solo servidor para todos los proyectos, en vez de uno por especificación","Un enlace para volver al encargo","Lo que cambie después de revisarlo sale también en la Bandeja"], abrir:"Abrir en human-markdown" },
+  ap:{ n:"agent-progress", que:"El detalle del avance es como lo que ya hay en la terminal.", igual:["Una barra por plan y por fase, y la tarea actual","El aviso de que el agente está parado o bloqueado"], cambia:["Aquí solo sale el total, leído del mismo JSON (lib/extraer.py)","Al acabar un plan se guarda también el coste; hoy solo se guarda el tiempo"], abrir:"Abrir agent-progress" },
+  te:{ n:"Panel de telemetría", que:"Dinero, velocidad, tamaño y calidad son como en el panel que ya hay.", igual:["Todas sus gráficas y la lista de issues a revisar"], cambia:["Cuenta también los encargos hechos a mano, no solo los de la fábrica","El tipo de commit es el de verdad: la fábrica pone siempre feat y la tasa de defectos saldría 0"], href:"../../../../prueba-bucle-ralph/agents_plans/20261220-133209-0-dashboard-telemetria/dashboard-software-factory.html", abrir:"Abrir el panel" },
+  wi:{ n:"Wiki y ADR", que:"La wiki se lee y se escribe como hasta ahora.", igual:["Markdown en agents_wiki/, dentro del repositorio","do-wiki-update aprende de lo que corriges a mano"], cambia:["«Siempre así» deja aquí una regla propuesta con su fichero de destino","Se ve de qué encargo salió cada regla"], abrir:"Abrir la wiki" },
+  sf:{ n:"Software Factory", que:"Las máquinas virtuales, las ramas y GitHub son como en la fábrica que ya hay.", igual:["Una máquina virtual nueva por agente, sin credenciales","El Engine es el único que toca GitHub y sube los commits"], cambia:["Un modo tarea que haga un encargo sin decidir las fases por su cuenta","Encontrar los planes de /do-plan y compilar y probar con just","Usar los skills del kit dentro de la máquina virtual","Limitar quién lanza y prohibir tocar .github/workflows/"], abrir:"Abrir la fábrica" },
+  e2:{ n:"Skills do-test-e2e-*", que:"Crear, depurar y reparar tests es como lo que ya hay.", igual:["Escenario, guion y test, emparejados por número"], cambia:["Alguien independiente comprueba que el guion cumple el escenario; hoy solo se compara el test con el guion"] },
+  gi:{ n:"Git, GitHub y tu IDE", que:"El código se mira donde siempre.", igual:["Ramas, worktrees y commits con do-git-*"], cambia:["Al commitear se escribe el recibo en el issue"], abrir:"Ver los cambios" }
+};
+
+/* ───────────── Utilidades ───────────── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const ico = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const eur = n => n.toFixed(2).replace(".", ",") + " €";
+const dur = m => m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min";
+const enc = id => ENCARGOS.find(e => e.id === id);
+const plural = (n, a, b) => n + " " + (n === 1 ? a : b);
+let filtro = "", abierto = null /* {id, modo} */, etapaSel = {}, filtroEsc = "todos", filtroEnc = "todos";
+let nuevoE = { texto:"", para:"final", donde:"aquí", solo:false };
+let tToast;
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("ver"); clearTimeout(tToast); tToast = setTimeout(() => e.classList.remove("ver"), 3800); }
+
+const visibles = () => ENCARGOS.filter(e => !filtro || e.pr === filtro);
+const asuntosDe = id => ASUNTOS.filter(a => a.enc === id);
+const bloquea = a => a.tipo === "pregunta" || a.tipo === "parada";
+function estado(e) {
+  const as = asuntosDe(e.id), pend = as.filter(a => !a.resp);
+  if (e.frenado) return "frenado";
+  if (pend.some(bloquea)) return "espera";
+  if (e.base === "marcha" || as.some(a => a.resp && a.resp.rehacer)) return "marcha";
+  return pend.length ? "vuelto" : "hecho";
+}
+const ESTADO = { espera:"Te espera", marcha:"En marcha", vuelto:"Ha vuelto", hecho:"Hecho", frenado:"Frenado" };
+const etq = e => { const s = estado(e); return `<span class="est ${s}">${ESTADO[s]}</span>`; };
+const pendientes = () => ASUNTOS.filter(a => !a.resp && visibles().some(e => e.id === a.enc));
+const esperan = () => pendientes().filter(a => ["pregunta","parada","hallazgo"].includes(a.tipo));
+const deDonde = e => `${esc(e.pr)}, ${esc(e.zona)}`;
+
+function yaExiste(k) {
+  const y = YA[k], li = l => `<ul>${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const b = !y.abrir ? "" : y.href ? `<a class="btn" href="${y.href}" target="_blank" rel="noopener">${ico("enlace")}${y.abrir}</a>` : `<button class="btn" data-a="simula" data-t="Aquí se abriría ${esc(y.n)}">${ico("enlace")}${y.abrir}</button>`;
+  return `<div class="yaexiste"><div class="t">${ico("enlace")}<h3>Ya existe: ${esc(y.n)}</h3><span>${esc(y.que)}</span></div>
+    <div class="dos"><div><b>Se queda igual</b>${li(y.igual)}</div><div><b>Cambiaría</b>${li(y.cambia)}</div></div>${b ? `<div class="acc">${b}</div>` : ""}</div>`;
+}
+
+/* ───────────── Un asunto (sirve en la bandeja y en el detalle) ───────────── */
+function asunto(a, enDetalle) {
+  const e = enc(a.enc), titulo = a.esc && a.tipo === "cambio" ? `${a.esc}: ${a.que}` : a.que;
+  if (a.resp) return `<div class="asunto resuelto" data-k="${a.id}">${ico("ok")}<span><b>${esc(a.resp.t)}</b> · ${esc(titulo)}</span><button class="btn txt" data-a="deshacer" data-id="${a.id}">Deshacer</button></div>`;
+  const b = (acc, t, c = "") => `<button class="btn ${c}" data-a="${acc}" data-id="${a.id}">${t}</button>`;
+  let cuerpo = "", acc = "";
+  if (a.tipo === "pregunta") acc = a.opciones.map(o => `<button class="btn" data-a="contesta" data-id="${a.id}" data-t="${esc(o)}">${esc(o)}</button>`).join("") + b("abre:otra", "Otra respuesta", "txt");
+  if (a.tipo === "parada") acc = b("revisar", "Revisar en human-markdown", "pri") + b("sigue", "Está bien, sigue") + b("abre:asino", "Así no", "txt");
+  if (a.tipo === "hallazgo") acc = b("arregla", "Arréglalo", "pri") + b("vale", "Déjalo así");
+  if (a.tipo === "cambio") {
+    cuerpo = `<p>${a.porque ? "Según el agente: " + esc(a.porque) + "." : `<span class="alerta">${ico("aviso")}El agente no lo ha explicado</span>`}</p>
+      <div class="cambio"><div><b>Antes, como lo revisaste</b>${esc(a.antes)}</div><div class="ahora"><b>Ahora</b>${esc(a.ahora)}</div></div>`;
+    acc = b("vale", "Vale") + b("abre:asino", "Así no") + `<button class="btn txt" data-a="ensena" data-t="${a.esc}">${ico("ver")}Enséñamelo</button>`;
+  }
+  if (a.tipo === "decision") acc = b("vale", "Vale") + b("abre:asino", "Así no") + b("abre:siempre", "Siempre así") + (a.esc && DEMOS[a.esc] ? `<button class="btn txt" data-a="ensena" data-t="${a.esc}">${ico("ver")}Enséñamelo</button>` : "");
+  if (abierto && abierto.id === a.id) {
+    const m = abierto.modo, et = { otra:"Tu respuesta", asino:"¿Cómo lo quieres?", siempre:"Regla que se propone para la wiki" }[m];
+    acc = ""; cuerpo += `<form class="escribir" data-form="${m}" data-id="${a.id}"><label for="t-${a.id}">${et}</label><textarea id="t-${a.id}" rows="2" required>${m === "siempre" ? esc(a.siempre) : ""}</textarea>
+      ${m === "siempre" ? `<p class="tenue">Irá a <code>${esc(a.fich)}</code></p>` : ""}
+      <div class="acc"><button class="btn pri">${{ otra:"Contestar", asino:"Que lo rehaga", siempre:"Proponer la regla" }[m]}</button><button type="button" class="btn txt" data-a="cancela" data-id="${a.id}">Cancelar</button></div></form>`;
+  }
+  return `<div class="asunto" data-k="${a.id}">${enDetalle ? "" : `<div class="de"><a href="#encargo/${e.id}">#${e.id} ${esc(e.frase)}</a><span>${deDonde(e)}</span></div>`}
+    <div class="que">${esc(titulo)}</div>${a.mas ? `<p class="tenue">${esc(a.mas)}</p>` : ""}${cuerpo}${acc ? `<div class="acc">${acc}</div>` : ""}</div>`;
+}
+const SCRIPT = `<span class="fuente script">${ico("ok")}Comprobado por un script</span>`;
+const SEGUNIA = `<span class="fuente ia">Lo dice la IA: puede faltar algo</span>`;
+
+/* ───────────── Vistas ───────────── */
+function lanzador() {
+  const seg = (k, ops) => `<div class="seg" role="group" aria-label="${k === "para" ? "Párate en" : "Dónde"}">${ops.map(([v,t]) => `<button type="button" data-a="pon" data-c="${k}" data-v="${v}" aria-pressed="${nuevoE[k] === v}">${t}</button>`).join("")}</div>`;
+  return `<form class="caja lanzar" data-form="lanzar"><label class="g" for="frase">¿Qué quieres?</label>
+    <textarea id="frase" rows="2" required placeholder="Por ejemplo: que se pueda buscar un trabajador por su DNI">${esc(nuevoE.texto)}</textarea>
+    <div class="fila"><div class="campo">Párate en ${seg("para", PARADAS)}</div><div class="campo">Hazlo ${seg("donde", [["aquí","Aquí"],["servidor","En el servidor"]])}</div>
+    <label class="campo"><input type="checkbox" id="solo" ${nuevoE.solo ? "checked" : ""}> Solo comprobar, sin cambiar código</label>
+    <label class="campo">Proyecto <select id="prNuevo">${PROYECTOS.map(p => `<option ${p === (nuevoE.pr || filtro || PROYECTOS[0]) ? "selected" : ""}>${p}</option>`).join("")}</select></label>
+    <button class="btn pri">Encargar</button></div></form>`;
+}
+function vBandeja() {
+  const ids = visibles().map(e => e.id), mios = ASUNTOS.filter(a => ids.includes(a.enc));
+  const g = (t, tipos, extra, nota) => { const l = mios.filter(a => tipos.includes(a.tipo)); if (!l.length) return "";
+    return `<section class="grupoB"><div class="t"><h2>${t}</h2>${extra || ""}</div>${nota ? `<p class="tenue" style="margin:-4px 0 10px">${nota}</p>` : ""}<div class="caja">${l.map(a => asunto(a)).join("")}</div></section>`; };
+  const marcha = visibles().filter(e => estado(e) === "marcha"), hoy = visibles().filter(e => estado(e) === "hecho" && e.hora.startsWith("hoy"));
+  const izq = g("Te esperan", ["pregunta","parada","hallazgo"]) + g("Cambió algo que habías revisado", ["cambio"], SCRIPT) + g("Decidido sin ti", ["decision"], SEGUNIA, "No hace falta contestar. Lo que no toques queda apuntado en el recibo.");
+  return `<h1>Bandeja</h1><p class="intro">${esperan().length ? plural(esperan().length, "cosa te espera", "cosas te esperan") : "Nada te espera"}${pendientes().length > esperan().length ? ` y hay ${pendientes().length - esperan().length} más por si quieres mirarlas` : ""}.</p>
+    <div class="bandeja"><div>${lanzador()}${izq || `<div class="caja vacio">Nada te espera en este proyecto. Escribe arriba qué quieres para encargar algo.</div>`}</div>
+    <div class="lat"><h2>En marcha</h2><div class="caja">${marcha.map(mini).join("") || `<div class="vacio">Ningún agente trabajando.</div>`}</div>
+    <h2>Como pediste, hoy: ${hoy.length}</h2><div class="caja">${hoy.map(e => `<a class="mini" href="#encargo/${e.id}"><div class="f">${esc(e.frase)}</div><div class="d"><span>${esc(e.pr)}</span><span class="num">${eur(e.coste)}</span></div></a>`).join("") || `<div class="vacio">Nada todavía.</div>`}</div></div></div>`;
+}
+function mini(e) {
+  const p = e.plan;
+  return `<a class="mini" href="#encargo/${e.id}"><div class="f">${esc(e.frase)}</div>${p ? `<div class="barra" role="img" aria-label="${p.hechas} de ${p.total} tareas"><i style="width:${100 * p.hechas / p.total}%"></i></div>` : ""}
+    <div class="d"><span>${p ? `<span class="num">${p.hechas} de ${p.total}</span>, ` : ""}${e.donde === "servidor" ? "en el servidor" : "aquí"}</span><span class="num">${eur(e.coste)}</span></div></a>`;
+}
+function vEncargos() {
+  const ops = [["todos","Todos"],["espera","Te esperan"],["marcha","En marcha"],["vuelto","Han vuelto"],["hecho","Hechos"],["frenado","Frenados"]];
+  const l = visibles().filter(e => filtroEnc === "todos" || estado(e) === filtroEnc);
+  return `<h1>Encargos</h1><p class="intro">Todo lo que has pedido, con tus palabras. El issue es solo el recibo.</p>
+    <div class="filtro"><div class="seg" role="group" aria-label="Estado">${ops.map(([v,t]) => `<button data-a="fenc" data-v="${v}" aria-pressed="${filtroEnc === v}">${t}</button>`).join("")}</div></div>
+    <div class="caja tabla"><table><thead><tr><th>Encargo</th><th>Estado</th><th>Va por</th><th>Dónde</th><th>Lanzado</th><th>Coste</th></tr></thead><tbody>
+    ${l.map(e => `<tr><td><a href="#encargo/${e.id}">${esc(e.frase)}</a><br><span class="tenue">#${e.id} ${deDonde(e)}</span></td><td>${etq(e)}</td><td>${ETAPAS.find(x => x[0] === e.actual)[1]}</td><td>${e.donde === "servidor" ? "Servidor" : "Aquí"}</td><td class="num">${e.hora}</td><td class="num">${eur(e.coste)}</td></tr>`).join("") || `<tr><td colspan="6" class="tenue">No hay encargos así.</td></tr>`}
+    </tbody></table></div>`;
+}
+function estEtapa(e, k) {
+  const i = ETAPAS.findIndex(x => x[0] === k), act = ETAPAS.findIndex(x => x[0] === e.actual);
+  if (e.salta.includes(k)) return i < act ? "saltada pasada" : "saltada";
+  if (i < act || estado(e) === "hecho" || (k === "recibo" && e.actual === "recibo" && estado(e) !== "marcha")) return "hecha";
+  return i === act ? "actual" : "pendiente";
+}
+function recibo(e) {
+  const as = asuntosDe(e.id), l = (t, x) => x.length ? `\n\n${t}\n${x.map(s => "- " + s).join("\n")}` : "";
+  const r = a => a.resp ? ` → ${a.resp.t}${a.resp.d ? ": " + a.resp.d : ""}` : " → sin contestar";
+  return `Pedido: «${e.frase}»` + l("Decidido sin preguntar (según la IA):", as.filter(a => a.tipo === "decision").map(a => a.que + r(a)))
+    + l("Preguntas:", as.filter(a => a.tipo === "pregunta").map(a => a.que + r(a))) + l("Encontrado:", as.filter(a => a.tipo === "hallazgo").map(a => a.que + r(a)))
+    + l("Escenarios revisados que han cambiado (comprobado):", as.filter(a => a.tipo === "cambio").map(a => `${a.esc}: «${a.antes}» → «${a.ahora}»${r(a)}`))
+    + l("Sin comprobar:", e.sin) + `\n\nCoste: ${eur(e.coste)}, ${dur(e.min)}`;
+}
+function panelEtapa(e, k) {
+  if (e.salta.includes(k)) return `<h3>${ETAPAS.find(x => x[0] === k)[1]}: no hizo falta</h3><p>${{ spec:"El encargo no dejaba dudas que resolver antes, así que no se abrió human-markdown.", plan:"Es pequeño: se hizo directamente, sin repartirlo en tareas.", codigo:"Pediste solo comprobar, sin cambiar código.", prueba:"No cambia nada que se vea en pantalla." }[k]}</p>`;
+  const pend = estEtapa(e, k) === "pendiente" ? `<p class="tenue">Todavía no ha llegado aquí.</p>` : "";
+  const ul = l => `<ul>${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  if (k === "pedido") return `<h3>Lo que ha entendido</h3><p class="tenue">El agente lo repite antes de empezar. Al acabar, un script lo compara con lo que ha cambiado.</p><div class="dosE"><div><b>Va a hacer</b>${ul(e.entendido)}</div><div><b>No va a tocar</b>${e.notoca.length ? ul(e.notoca) : "<p class='tenue'>No dijo nada.</p>"}</div></div>`;
+  if (k === "spec") return `<h3>${e.spec ? esc(e.spec.n) : "Especificación"}</h3>${pend || (e.spec ? `<p>Has revisado ${e.spec.rev} de ${e.spec.total} elementos.</p>` : `<p class="tenue">Se está escribiendo.</p>`)}${yaExiste("hm")}`;
+  if (k === "plan") return `<h3>Plan</h3>${pend || (e.plan ? `<p><code>${esc(e.plan.fich)}</code></p><p>${e.plan.hechas} de ${e.plan.total} tareas hechas.${e.plan.tarea ? " Ahora: " + esc(e.plan.tarea) + "." : ""}</p>` : `<p class="tenue">Se está escribiendo.</p>`)}${yaExiste("ap")}`;
+  if (k === "codigo") return `<h3>Código</h3>${pend || `<p>${esc(e.codigo || "Sin cambios todavía")}.</p>`}${yaExiste("gi")}`;
+  if (k === "prueba") return `<h3>Prueba</h3>${pend || (e.esc.length ? `<div class="tabla" style="margin:8px 0 0"><table><tbody>${e.esc.map(id => { const s = ESC.find(x => x.id === id); return `<tr><td>${id}</td><td>${esc(s.t)}</td><td>El test ${s.test}</td><td><button class="btn" data-a="ensena" data-t="${id}">${ico("ver")}Enséñamelo</button></td></tr>`; }).join("")}</tbody></table></div>` : `<p>No tiene escenarios propios.</p>`)}${yaExiste("e2")}`;
+  return `<h3>Recibo</h3><p class="tenue">${estado(e) === "hecho" ? `Guardado en el issue #${e.id}.` : `Así va quedando lo que se guardará en el issue #${e.id}.`}</p><pre>${esc(recibo(e))}</pre>`;
+}
+function vEncargo(id) {
+  const e = enc(id); if (!e) return `<h1>Ese encargo no existe</h1><p><a href="#encargos">Ver todos los encargos</a></p>`;
+  const sel = etapaSel[id] || (e.actual === "recibo" ? "pedido" : e.actual), as = asuntosDe(id), s = estado(e), viva = s === "marcha" || s === "espera" || s === "frenado";
+  const de = (...t) => as.filter(a => t.includes(a.tipo)).map(a => asunto(a, true)).join("");
+  const parada = e.para === "final" ? "recibo" : e.para;
+  return `<a class="volver" href="#encargos">Todos los encargos</a>
+    <div class="cabE"><div><h1>«${esc(e.frase)}»</h1><div class="datos">${etq(e)}<span>#${e.id} ${deDonde(e)}</span><span>${e.donde === "servidor" ? "En el servidor" : "Aquí"}</span><span>${e.hora}</span><span class="num">${eur(e.coste)}, ${dur(e.min)}</span></div></div>
+    ${viva ? `<div class="acc"><button class="btn" data-a="frena" data-id="${id}">${e.frenado ? "Que siga" : "Frenar"}</button><button class="btn" data-a="simula" data-t="Aquí se abriría el panel de herdr de este agente">${ico("enlace")}Hablar con el agente</button></div>` : ""}</div>
+    <div class="caja ciclo"><div class="via" role="tablist" aria-label="Ciclo de vida">${ETAPAS.map(([k,t]) => { const c = estEtapa(e, k), n = { hecha:["pedido","codigo","plan","recibo"].includes(k) ? "hecho" : "hecha", actual:"está aquí", pendiente:"pendiente" }[c] || "no hizo falta";
+      return `<button role="tab" id="tab-${k}" aria-controls="panelE" aria-selected="${sel === k}" class="${c}" data-a="etapa" data-id="${id}" data-v="${k}"><span class="bola">${ico(c === "hecha" ? "ok" : k)}</span>${k === parada ? `<span class="para" title="Se para aquí">${ico("mano")}</span>` : ""}<span>${t}</span><small>${n}${k === parada ? ", se para aquí" : ""}</small></button>`; }).join("")}</div>
+      <div class="panelE" id="panelE" role="tabpanel" aria-labelledby="tab-${sel}">${panelEtapa(e, sel)}
+      ${viva && sel === e.actual ? `<div class="campo" style="margin-top:16px;flex-wrap:wrap">Párate en <div class="seg" role="group" aria-label="Párate en">${PARADAS.map(([v,t]) => `<button data-a="para" data-id="${id}" data-v="${v}" aria-pressed="${e.para === v}">${t}</button>`).join("")}</div></div>` : ""}</div></div>
+    <section class="vuelve"><h2>${viva ? "Lo que lleva hasta ahora" : "Con qué ha vuelto"}</h2><div class="caja">
+      ${as.some(a => ["pregunta","parada","hallazgo"].includes(a.tipo)) ? `<div class="bloque"><div><h3>Te espera</h3></div><div>${de("pregunta","parada","hallazgo")}</div></div>` : ""}
+      <div class="bloque"><div><h3>Cambió algo que habías revisado</h3>${SCRIPT}</div><div>${de("cambio") || "<span class='tenue'>Nada.</span>"}</div></div>
+      <div class="bloque"><div><h3>Decidido sin ti</h3>${SEGUNIA}</div><div>${de("decision") || "<span class='tenue'>La IA no ha declarado ninguna decisión.</span>"}</div></div>
+      <div class="bloque"><div><h3>Nadie lo ha comprobado</h3>${SEGUNIA}</div><div>${e.sin.length ? `<ul>${e.sin.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "<span class='tenue'>La IA no ha declarado nada.</span>"}</div></div>
+    </div></section>`;
+}
+function vSpecs() {
+  const l = visibles().filter(e => e.spec);
+  return `<h1>Especificaciones</h1><p class="intro">Lo nuevo es esta lista, con las de todos los proyectos. Al abrir una se va a human-markdown.</p>
+    <div class="caja tabla"><table><thead><tr><th>Especificación</th><th>Proyecto</th><th>Revisado</th><th>Cambió después de revisarlo</th><th>Encargo</th></tr></thead><tbody>${l.map(e => { const n = e.id === 17 ? ASUNTOS.filter(a => a.tipo === "cambio" && !a.resp).length : 0;
+      return `<tr><td><b>${esc(e.spec.n)}</b></td><td>${esc(e.pr)}</td><td class="num">${e.spec.rev} de ${e.spec.total}</td><td>${n ? `<a href="#bandeja" class="alerta">${ico("aviso")}${plural(n, "escenario", "escenarios")}</a>` : "Nada"}</td><td><a href="#encargo/${e.id}">#${e.id}</a></td></tr>`; }).join("") || `<tr><td colspan="5" class="tenue">Este proyecto no tiene especificaciones.</td></tr>`}</tbody></table></div>${yaExiste("hm")}`;
+}
+function vPlanes() {
+  const l = visibles().filter(e => e.plan);
+  return `<h1>Planes</h1><p class="intro">Los planes de los encargos grandes de todos los proyectos y cuánto llevan.</p>
+    <div class="caja tabla"><table><thead><tr><th>Plan</th><th>Avance</th><th>Tarea actual</th><th>Encargo</th></tr></thead><tbody>${l.map(e => `<tr><td><code>${esc(e.plan.fich)}</code><br><span class="tenue">${esc(e.pr)}</span></td><td style="min-width:130px"><span class="num">${e.plan.hechas} de ${e.plan.total}</span><div class="barra"><i style="width:${100 * e.plan.hechas / e.plan.total}%"></i></div></td><td>${esc(e.plan.tarea || "Acabado")}</td><td><a href="#encargo/${e.id}">#${e.id}</a></td></tr>`).join("") || `<tr><td colspan="4" class="tenue">Este proyecto no tiene planes.</td></tr>`}</tbody></table></div>${yaExiste("ap")}`;
+}
+function vEscenarios() {
+  const cambio = id => ASUNTOS.find(a => a.tipo === "cambio" && a.esc === id && !a.resp);
+  const cond = { todos:() => true, cambiado:s => cambio(s.id), sinrev:s => !s.rev, falla:s => s.test === "falla" };
+  const ops = [["todos","Todos"],["cambiado","Cambiados"],["sinrev","Sin revisar"],["falla","Fallan"]];
+  if (filtro && filtro !== "proyecto-daw") return `<h1>Escenarios y pruebas</h1><p class="intro">En el prototipo solo hay escenarios de proyecto-daw.</p>${yaExiste("e2")}`;
+  return `<h1>Escenarios y pruebas</h1><p class="intro">Qué debe hacer la aplicación, si lo has revisado y si su test pasa. «Enséñamelo» lanza el test despacio en ese momento.</p>
+    <div class="filtro"><div class="seg" role="group" aria-label="Qué escenarios">${ops.map(([v,t]) => `<button data-a="fesc" data-v="${v}" aria-pressed="${filtroEsc === v}">${t} (${ESC.filter(cond[v]).length})</button>`).join("")}</div><span class="tenue">proyecto-daw, Banco</span></div>
+    <div class="caja tabla"><table><thead><tr><th>Escenario</th><th>Tu revisión</th><th>Test</th><th><span class="tenue">Verlo</span></th></tr></thead><tbody>${ESC.filter(cond[filtroEsc]).map(s => `<tr><td><b class="num">${s.id}</b> ${esc(s.t)}</td><td>${cambio(s.id) ? `<a class="alerta" href="#bandeja">${ico("aviso")}Cambió después</a>` : s.rev ? "Revisado" : `<span class="tenue">Sin revisar</span>`}</td><td>${s.test === "pasa" ? `<span class="est hecho">Pasa</span>` : `<span class="est frenado">Falla</span>`}</td><td><button class="btn" data-a="ensena" data-t="${s.id}" aria-label="Enséñame ${s.id}">${ico("ver")}Enséñamelo</button></td></tr>`).join("") || `<tr><td colspan="4" class="tenue">Ninguno.</td></tr>`}</tbody></table></div>${yaExiste("e2")}`;
+}
+function vReglas() {
+  const l = REGLAS.filter(r => !filtro || r.pr === filtro);
+  return `<h1>Reglas y wiki</h1><p class="intro">Las reglas que han salido de tus «siempre así». Cada una evita que la IA vuelva a decidir lo mismo sin ti.</p>
+    <div class="caja tabla"><table><thead><tr><th>Regla</th><th>Fichero</th><th>Salió de</th><th>Estado</th></tr></thead><tbody>${l.map(r => `<tr><td>${esc(r.t)}</td><td><code>${esc(r.fich)}</code></td><td class="num">${r.de}</td><td>${r.estado}</td></tr>`).join("") || `<tr><td colspan="4" class="tenue">Ninguna regla en este proyecto.</td></tr>`}</tbody></table></div>${yaExiste("wi")}`;
+}
+function vMetricas() {
+  const f = [["Textos y avisos",14,6],["Qué hace un formulario al fallar",9,5],["Orden y filtros de los listados",11,2],["Nombres de clases y ficheros",17,1]];
+  return `<h1>Métricas</h1><p class="intro">Lo único nuevo es medir cómo diriges: en qué decide la IA sin ti y cuánto se lo corriges. Si corriges mucho de lo mismo, falta una regla.</p>
+    <div class="caja tabla"><table><thead><tr><th>Decisiones sin ti, últimos 30 días</th><th>Decidió</th><th>Corregiste</th><th>Qué hacer</th></tr></thead><tbody>${f.map(([t,n,c]) => `<tr><td>${t}</td><td class="num">${n}</td><td class="num">${c} (${Math.round(100 * c / n)} %)</td><td>${c / n > .4 ? `<span class="alerta">${ico("aviso")}Falta una regla</span>` : "Nada"}</td></tr>`).join("")}</tbody></table></div>${yaExiste("te")}`;
+}
+function vServidor() {
+  const l = visibles().filter(e => e.donde === "servidor");
+  return `<h1>Servidor</h1><p class="intro">Los mismos encargos, hechos en otro sitio. Si falta una decisión, vuelven con la pregunta. Es lo último que se haría.</p>
+    <div class="caja tabla"><table><thead><tr><th>Encargo</th><th>Estado</th><th>Lanzado</th><th>Coste</th></tr></thead><tbody>${l.map(e => `<tr><td><a href="#encargo/${e.id}">${esc(e.frase)}</a><br><span class="tenue">${deDonde(e)}</span></td><td>${etq(e)}</td><td>${e.hora}</td><td class="num">${eur(e.coste)}</td></tr>`).join("") || `<tr><td colspan="4" class="tenue">No hay ningún encargo de este proyecto en el servidor.</td></tr>`}</tbody></table></div>${yaExiste("sf")}`;
+}
+
+/* ───────────── Navegación y pintado ───────────── */
+const MENU = [["Dirigir"],["bandeja","Bandeja","bandeja",vBandeja],["encargos","Encargos","lista",vEncargos],["Ciclo de vida"],["especificaciones","Especificaciones","spec",vSpecs],["planes","Planes","plan",vPlanes],["escenarios","Escenarios y pruebas","prueba",vEscenarios],["reglas","Reglas y wiki","libro",vReglas],["Consultar"],["metricas","Métricas","grafica",vMetricas],["servidor","Servidor","servidor",vServidor]];
+function ruta() { const [v, id] = (location.hash.slice(1) || "bandeja").split("/"); return { v, id:+id }; }
+function pinta(foco) {
+  const r = ruta(), op = MENU.find(m => m[0] === r.v && m[3]), act = r.v === "encargo" ? "encargos" : op ? r.v : "bandeja";
+  const viejo = $("#frase"); if (viejo) nuevoE.texto = viejo.value;
+  const n = esperan().length, m = visibles().filter(e => estado(e) === "marcha").length;
+  $("#nav").innerHTML = MENU.map(x => x.length === 1 ? `<div class="grupo">${x[0]}</div>` : `<a href="#${x[0]}" ${x[0] === act ? 'aria-current="page"' : ""}>${ico(x[2])}${x[1]}${x[0] === "bandeja" && n ? `<span class="n" aria-label="${n} te esperan">${n}</span>` : x[0] === "encargos" && m ? `<span class="n gris" aria-label="${m} en marcha">${m}</span>` : ""}</a>`).join("");
+  $("#main").innerHTML = r.v === "encargo" ? vEncargo(r.id) : (op ? op[3] : vBandeja)();
+  document.title = $("#main h1").textContent + " · Dirección";
+  if (foco) { const f = $(foco); if (f) f.focus({ preventScroll:true }); }
+}
+addEventListener("hashchange", () => { abierto = null; document.body.classList.remove("menu"); pinta(); scrollTo(0, 0); if (irAFrase) { irAFrase = false; $("#frase").focus(); } else $("#main").focus({ preventScroll:true }); });
+let irAFrase = false;
+$("#nuevo").onclick = () => { if (ruta().v === "bandeja") { scrollTo(0, 0); $("#frase").focus(); } else { irAFrase = true; location.hash = "bandeja"; } };
+$("#proyecto").innerHTML = `<option value="">Todos</option>` + PROYECTOS.map(p => `<option>${p}</option>`).join("");
+$("#proyecto").onchange = ev => { filtro = ev.target.value; nuevoE.pr = ""; pinta(); };
+$("#abrirMenu").onclick = () => { document.body.classList.add("menu"); $("#nav a").focus(); };
+$(".velo").onclick = () => document.body.classList.remove("menu");
+addEventListener("keydown", ev => { if (ev.key === "Escape" && document.body.classList.contains("menu")) { document.body.classList.remove("menu"); $("#abrirMenu").focus(); } });
+document.addEventListener("change", ev => { if (ev.target.id === "solo") nuevoE.solo = ev.target.checked; if (ev.target.id === "prNuevo") nuevoE.pr = ev.target.value; });
+
+function responde(id, resp) { ASUNTOS.find(a => a.id === id).resp = resp; abierto = null; pinta(`[data-k="${id}"] button`); }
+function crea(frase, pr, op) {
+  const id = Math.max(...ENCARGOS.map(e => e.id)) + 1;
+  const primera = op.solo ? "prueba" : op.para === "final" || op.para === "prueba" ? "codigo" : op.para;
+  ENCARGOS.unshift({ id, pr, zona:"sin clasificar", frase, tam:"pequeño", donde:op.donde, para:op.para, base:"marcha", actual:primera, salta: op.solo ? ["spec","plan","codigo"] : primera === "codigo" ? ["spec","plan"] : op.para === "plan" ? ["spec"] : [], hora:"hoy, ahora", coste:0, min:0, entendido:["El agente lo está leyendo"], notoca: op.solo ? ["Cualquier fichero del proyecto"] : [], sin:[], esc:[] });
+  return id;
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-a]"); if (!b) return;
+  const { a, id, t, v, c } = b.dataset;
+  if (a.startsWith("abre:")) { abierto = { id, modo:a.slice(5) }; pinta(`#t-${id}`); }
+  else if (a === "cancela") { abierto = null; pinta(`[data-k="${id}"] button`); }
+  else if (a === "contesta") { responde(id, { t:"Contestado", d:t, rehacer:true }); toast("El agente sigue con tu respuesta"); }
+  else if (a === "sigue") { responde(id, { t:"Está bien, sigue", rehacer:true }); }
+  else if (a === "vale") responde(id, { t: ASUNTOS.find(x => x.id === id).tipo === "hallazgo" ? "Déjalo así" : "Vale" });
+  else if (a === "revisar") toast("Aquí se abriría la especificación en human-markdown");
+  else if (a === "arregla") { const x = ASUNTOS.find(y => y.id === id), n = crea(x.arreglo, enc(x.enc).pr, { para:"final", donde:"aquí" }); responde(id, { t:"Arréglalo", d:"encargo #" + n, nuevo:n }); toast(`Encargado: «${x.arreglo}»`); }
+  else if (a === "deshacer") { const x = ASUNTOS.find(y => y.id === id); if (x.resp.regla) REGLAS = REGLAS.filter(r => r !== x.resp.regla); if (x.resp.nuevo) ENCARGOS = ENCARGOS.filter(e => e.id !== x.resp.nuevo); delete x.resp; pinta(`[data-k="${id}"] button`); }
+  else if (a === "pon") { nuevoE[c] = v; pinta(`[data-c="${c}"][data-v="${v}"]`); }
+  else if (a === "fenc") { filtroEnc = v; pinta(`[data-a=fenc][data-v="${v}"]`); }
+  else if (a === "fesc") { filtroEsc = v; pinta(`[data-a=fesc][data-v="${v}"]`); }
+  else if (a === "etapa") { etapaSel[id] = v; pinta("#tab-" + v); }
+  else if (a === "para") { enc(+id).para = v; pinta(`[data-a=para][data-v="${v}"]`); }
+  else if (a === "frena") { const e = enc(+id); e.frenado = !e.frenado; pinta("[data-a=frena]"); toast(e.frenado ? "Frenado. Lo hecho hasta ahora se conserva" : "Sigue donde estaba"); }
+  else if (a === "simula") toast(t);
+  else if (a === "ensena") ensena(t);
+  else if (a === "paso") pintaVisor(+v, true);
+  else if (a === "cierra") $("#visor").close();
+});
+document.addEventListener("submit", ev => {
+  ev.preventDefault(); const f = ev.target, m = f.dataset.form, txt = f.querySelector("textarea").value.trim();
+  if (!txt) { f.querySelector("textarea").focus(); return; }
+  if (m === "lanzar") { const n = crea(txt, $("#prNuevo").value, nuevoE); f.querySelector("textarea").value = ""; nuevoE = { texto:"", para:"final", donde:"aquí", solo:false, pr:nuevoE.pr }; pinta("#frase"); toast(`Encargado, con el número ${n}`); return; }
+  const id = f.dataset.id, x = ASUNTOS.find(a => a.id === id);
+  if (m === "otra") { responde(id, { t:"Contestado", d:txt, rehacer:true }); toast("El agente sigue con tu respuesta"); }
+  if (m === "asino") { responde(id, { t:"Así no", d:txt, rehacer:true }); toast("El agente lo rehace como has dicho"); }
+  if (m === "siempre") { const r = { t:txt, fich:x.fich, de:"#" + x.enc, pr:enc(x.enc).pr, estado:"Propuesta" }; REGLAS.unshift(r); responde(id, { t:"Siempre así", d:txt, regla:r }); toast("Regla propuesta. Está en «Reglas y wiki»"); }
+});
+
+/* ───────────── Enséñamelo ───────────── */
+let vis = { id:"", n:0, t:null };
+function ensena(id) { const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches; vis.id = id; pintaVisor(0, quieto || !DEMOS[id]); $("#visor").showModal(); }
+$("#visor").addEventListener("close", () => clearTimeout(vis.t));
+function pintaVisor(n, parado) {
+  clearTimeout(vis.t); vis.n = n;
+  const d = DEMOS[vis.id], s = ESC.find(x => x.id === vis.id), foco = document.activeElement && $("#visor").contains(document.activeElement) ? document.activeElement.dataset : null;
+  $("#visor").innerHTML = `<div class="cd"><div><h2 id="visorT">${vis.id}: ${esc(s.t)}</h2><div class="tenue">${d ? "El test, lanzado ahora y despacio. Imagen simulada." : "Aquí se lanzaría el test despacio."}</div></div><button class="btn ico" data-a="cierra" aria-label="Cerrar">${ico("cerrar")}</button></div>
+    <div class="cu">${d ? `<div class="visor"><div><ol>${d.map((p, i) => `<li><button data-a="paso" data-v="${i}" ${i === n ? 'aria-current="step"' : ""}><span class="num">${i + 1}</span><span>${esc(p.p)}</span></button></li>`).join("")}</ol>
+      <div class="acc"><button class="btn" data-a="simula" data-t="Aquí se abriría la aplicación de verdad, parada en el paso ${n + 1}">Déjame aquí con el ratón</button></div></div>${falsa(d[n])}</div>` : `<p>El prototipo solo tiene dibujados ESC-07, ESC-19 y ESC-23.</p>`}</div>`;
+  if (foco) { const f = foco.a === "paso" ? `[data-a=paso][data-v="${foco.v}"]` : `[data-a="${foco.a}"]`; const x = $("#visor").querySelector(f); if (x) x.focus(); }
+  if (d && !parado && n < d.length - 1) vis.t = setTimeout(() => pintaVisor(n + 1), 2200);
+}
+function falsa(p) {
+  const fo = k => p.foco === k ? "foco" : "";
+  const camp = (t, v, k) => `<div class="c ${k === "dni" && p.error ? "mal" : ""} ${fo(k)}">${v ? esc(v) : `<span class="tenue">${t}</span>`}</div>${k === "dni" && p.error ? `<div class="fe">${p.error}</div>` : ""}`;
+  const dlg = p.d === "alta" ? `<div class="fm"><div class="fd"><b>Nuevo trabajador</b>${camp("Nombre", p.v[0])}${camp("Apellidos", p.v[1])}${camp("DNI", p.v[2], "dni")}${camp("Email", p.v[3])}<div class="p"><span class="fbtn b">Cancelar</span><span class="fbtn ${fo("guardar")}">Guardar</span></div></div></div>`
+    : p.d === "borrar" ? `<div class="fm">${p.foco === "fuera" ? `<span class="fbtn b foco" style="position:absolute;left:14px;bottom:14px">Pulsa aquí, fuera</span>` : ""}<div class="fd"><b>¿Borrar a Carmen Soler?</b><div class="p"><span class="fbtn b">Cancelar</span><span class="fbtn">Borrar</span></div></div></div>` : "";
+  return `<div class="falsa" role="img" aria-label="${esc(p.p)}"><div class="fb"><span>Banco Mislata</span><span>Administrador</span></div><div class="fc"><div class="fh"><b>Trabajadores</b><span class="fbtn ${fo("nuevo")}">Nuevo trabajador</span></div>
+    <table><thead><tr><th>Apellidos</th><th>Nombre</th><th>DNI</th><th></th></tr></thead><tbody>${p.f.map((r, i) => `<tr class="${fo(i)}">${r.map(x => `<td>${x}</td>`).join("")}<td><span class="${fo("b" + i)}">Borrar</span></td></tr>`).join("")}</tbody></table></div>${dlg}</div>`;
+}
+pinta();
+</script>
+</body>
+</html>
