@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="imagenes.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="captura" class="i-comparacion" style="--i-comparacion-ancho: var(--mlt-sys-max-width-1)">
+      <section class="i-comparacion__panel i-comparacion__panel--mal">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">cancel</span>Mal</p>
+        <div class="i-comparacion__lienzo">
+          <table class="i-tabla">
+            <thead><tr><th>Concepto</th><th class="i-tabla__numero">Importe</th></tr></thead>
+            <tbody>
+              <tr><td>Nómina de febrero</td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-exito-5)">1.850,00 €</td></tr>
+              <tr><td>Recibo de la luz</td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-error-5)">64,18 €</td></tr>
+              <tr><td>Devolución de una silla</td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-exito-5)">49,90 €</td></tr>
+              <tr><td>Compra en Muebles Olmo</td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-error-5)">35,50 €</td></tr>
+              <tr><td>Transferencia de Ana Soler</td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-exito-5)">120,00 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="i-comparacion__panel i-comparacion__panel--bien">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">check_circle</span>Bien</p>
+        <div class="i-comparacion__lienzo">
+          <table class="i-tabla">
+            <thead><tr><th>Concepto</th><th class="i-tabla__numero">Importe</th></tr></thead>
+            <tbody>
+              <tr><td>Nómina de febrero</td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-exito-5)">+1.850,00 €</td></tr>
+              <tr><td>Recibo de la luz</td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-error-5)">−64,18 €</td></tr>
+              <tr><td>Devolución de una silla</td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-exito-5)">+49,90 €</td></tr>
+              <tr><td>Compra en Muebles Olmo</td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-error-5)">−35,50 €</td></tr>
+              <tr><td>Transferencia de Ana Soler</td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-exito-5)">+120,00 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

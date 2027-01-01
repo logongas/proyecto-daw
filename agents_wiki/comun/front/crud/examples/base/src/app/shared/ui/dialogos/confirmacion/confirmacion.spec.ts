@@ -7,7 +7,7 @@ import { Confirmacion, DatosConfirmacion } from './confirmacion';
 import { ConfirmacionService } from './confirmacion-service';
 
 describe('Confirmacion', () => {
-  const datos: DatosConfirmacion = { titulo: '¿Borrar Mesa?', texto: 'Esto no se puede deshacer.' };
+  const datos: DatosConfirmacion = { titulo: '¿Borrar Mesa?', texto: 'Esto no se puede deshacer.', funcion: 'normal' };
   let dialogRef: { close: ReturnType<typeof vi.fn> };
 
   function botones(elemento: HTMLElement): HTMLButtonElement[] {
@@ -40,6 +40,14 @@ describe('Confirmacion', () => {
 
     expect(botones(elemento).map((b) => b.textContent?.trim())).toEqual(['Cancelar', 'Aceptar']);
     expect(elemento.querySelector('mlt-mensajes')).toBeNull();
+  });
+
+  it.each(['normal', 'peligrosa'] as const)('«Aceptar» lleva la clase de la función %s cuando se pide', (funcion) => {
+    TestBed.overrideProvider(MAT_DIALOG_DATA, { useValue: { ...datos, funcion } });
+    const fixture = TestBed.createComponent(Confirmacion);
+    fixture.detectChanges();
+
+    expect(botones(fixture.nativeElement)[1].classList).toContain(`c-boton--funcion-${funcion}`);
   });
 
   it('«Cancelar» cierra con false', () => {
@@ -81,9 +89,20 @@ describe('ConfirmacionService', () => {
     expect(dialog.open).toHaveBeenCalledWith(
       Confirmacion,
       expect.objectContaining({
-        data: { titulo: '¿Borrar Mesa?', texto: 'Esto no se puede deshacer.' },
+        data: { titulo: '¿Borrar Mesa?', texto: 'Esto no se puede deshacer.', funcion: 'normal' },
         role: 'alertdialog',
       }),
+    );
+  });
+
+  it('pasa a la confirmación la función peligrosa cuando se pide', async () => {
+    dialog.open.mockReturnValue({ afterClosed: () => of(true) });
+
+    await servicio.open({ titulo: '¿Borrar Mesa?', funcion: 'peligrosa' }, 'Esto no se puede deshacer.');
+
+    expect(dialog.open).toHaveBeenCalledWith(
+      Confirmacion,
+      expect.objectContaining({ data: expect.objectContaining({ funcion: 'peligrosa' }) }),
     );
   });
 

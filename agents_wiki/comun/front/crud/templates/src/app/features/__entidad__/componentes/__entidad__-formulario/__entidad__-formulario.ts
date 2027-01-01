@@ -47,9 +47,7 @@ const reglas: ReglasFormulario<__Entidad__FormularioValor> = {
   selector: 'mlt-__entidad__-formulario',
   imports: [FormField, CampoEdicion, CampoLectura],
   templateUrl: './__entidad__-formulario.html',
-  // CAMPOS: si hay una nota bajo un campo, añadir
-  // `.nota { margin: 0; font: var(--mat-sys-body-small); color: var(--mat-sys-on-surface-variant); }`
-  styles: ':host { display: flex; flex-direction: column; gap: 1rem; }',
+  styleUrl: './__entidad__-formulario.scss',
 })
 export class __Entidad__Formulario implements Validable {
   private readonly injector = inject(Injector);

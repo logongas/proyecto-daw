@@ -1,0 +1,9 @@
+@use '@angular/material' as mat;
+html {
+  @include mat.form-field-overrides(
+    (
+      outlined-outline-color: var(--mlt-sys-color-borde-campo),
+      outlined-focus-outline-color: var(--mlt-sys-color-principal-5),
+    )
+  );
+}

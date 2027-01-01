@@ -34,7 +34,7 @@ front/src/
          └─ <subfuncionalidad>/  con su propia opción de menú y las mismas carpetas
 ```
 
-Los ficheros y las carpetas van en kebab-case. Cada componente, en su carpeta, con su `.ts`, su `.html` (o la plantilla en línea, `template`, si es de una o dos líneas), su `.spec.ts` y, si lo necesita, `.scss` (o `styles` en línea si son pocas reglas). Los componentes de `shared/ui/` que solo pintan sus entradas, sin lógica (`mlt-titulo`, `mlt-texto`, `mlt-cargando`, `mlt-campo-lectura`, `mlt-pagina`), no llevan `.spec.ts`.
+Los ficheros y las carpetas van en kebab-case. Cada componente, en su carpeta, con su `.ts`, su `.html`, su `.spec.ts` y, si lo necesita, `.scss`. El HTML y los estilos nunca van en línea en el `.ts` (`template`, `styles`), aunque sean una línea: lo impide [stylelint](estilos/TEMA.md). Solo el componente de prueba que declara un `.spec.ts` lleva `template`. Lo que no pinta nada, como `mlt-columna`, es una `@Directive`. Los componentes de `shared/ui/` que solo pintan sus entradas, sin lógica (`mlt-titulo`, `mlt-texto`, `mlt-cargando`, `mlt-campo-lectura`, `mlt-pagina`), no llevan `.spec.ts`.
 
 Los tests e2e (de Playwright) no van en `src/` sino en `front/e2e/`: ver [tests e2e](../e2e.md).
 
@@ -51,7 +51,7 @@ cd front && pnpm exec ng add @angular/material --skip-confirmation --interactive
 Lo que genera el CLI no es lo que pide esta arquitectura, y hay que cambiarlo:
 
 - El componente raíz se crea con selector `mlt-root` y un `app.html` de bienvenida de 20 kB. Se cambia a `selector: 'mlt-app'` (y `<mlt-app>` en `index.html`, con `lang="es"`), `app.html` con solo `<router-outlet />`, sin `app.scss`, con `OnPush` y con el test de `App` reescrito (con `provideRouter([])`: busca «Hello» y ya no está).
-- `ng add @angular/material` escribe el tema en `styles.scss`: se mueve a `styles/s02_vendor/material/_sistema.scss` y `styles.scss` queda solo con los `@use` de las capas (ver [styles/](#styles)).
+- `ng add @angular/material` escribe el tema en `styles.scss` y enlaza la letra Roboto en `index.html`. El tema se queda en `styles.scss`, con los estilos y la letra de la aplicación: se montan como dice [Estilos](estilos/TEMA.md#montarlo-en-una-aplicación-nueva).
 - Se crea `proxy.conf.mjs` con el proxy de `/api` al back y se enlaza en `serve.options.proxyConfig` de `angular.json` (ver [Proxy de la API](#proxy-de-la-api)).
 
 ## Raíz
@@ -59,8 +59,8 @@ Lo que genera el CLI no es lo que pide esta arquitectura, y hay que cambiarlo:
 | Fichero | Qué tiene |
 |---------|-----------|
 | `src/main.ts` | Arranca `App` con `appConfig` |
-| `src/index.html` | Solo `<mlt-app>` y las fuentes del texto y de los iconos |
-| `src/styles.scss` | Solo los `@use` de las capas de `styles/` (el tema de Material está en `s02_vendor/`) |
+| `src/index.html` | Solo `<mlt-app>` y los enlaces a Google Fonts de la letra (Inter, pesos 400 y 600) y de los iconos (Material Symbols Outlined) |
+| `src/styles.scss` | Los `@use` de las carpetas de `styles/` y el tema de Material (`mat.theme` y `mat.theme-overrides`) |
 | `src/app/app.ts` y `app.html` | El componente raíz, `mlt-app`: solo `<router-outlet />` |
 | `src/app/app.config.ts` | Los providers de toda la app: rutas, `HttpClient` con el interceptor de `core/auth`, idioma `es-ES` y moneda `EUR` |
 | `src/app/app.routes.ts` | Las entradas (logins), los marcos y, dentro de ellos, una ruta por funcionalidad |
@@ -69,35 +69,7 @@ Los marcos (cabecera, menú y pie) no van en el componente raíz sino en `shared
 
 ## styles/
 
-Las capas del SASS se explican en [Sistema de diseño: Estructura de carpetas](https://logongas.es/doku.php?id=clase:daw:diw:sistema-diseno-estructura-carpetas).
-
-| Carpeta | Qué tiene |
-|---------|-----------|
-| `s01_utilities/` | Las escalas (espacios, colores, tipografía, sombras...) en `_variables.scss` |
-| `s02_vendor/material/` | Lo que decide el aspecto de la app: `_sistema.scss` con los System Tokens `--mat-sys-*` y un fichero por componente de Material con su `mat.<componente>-overrides` ([Personalizando Material](https://logongas.es/doku.php?id=clase:daw:diw:angular-material-tokens)) |
-| `s03_base/` | Los tokens de sistema `--mlt-sys-*`, generados desde `_variables.scss`, y el reset |
-| `s04_components/` | Casi vacía: solo bloques `c-` que son solo CSS y usan varios componentes. El CSS de un componente de Angular va en su `.scss` |
-| `s05_layouts/` | Cómo se colocan los componentes (`l-flex`, `l-rejilla`) |
-| `s06_global/` | Clases globales de las plantillas (`g--padding-4`) |
-
-`src/styles.scss` solo lleva los `@use` de una carpeta por capa, en orden, sin nada propio:
-
-```scss
-@use 'styles/s01_utilities/variables';
-@use 'styles/s02_vendor/material/sistema';
-@use 'styles/s03_base/reset';
-@use 'styles/s04_components/components';
-@use 'styles/s05_layouts/flex';
-@use 'styles/s06_global/global';
-```
-
-`mat.theme()` va en `s02_vendor/material/_sistema.scss`. `s04_components/_components.scss` puede estar vacío y `s05_layouts/_flex.scss` tiene `.l-flex` con BEM.
-
-- Todos los valores, también los de los `overrides`, son un `var(--mlt-sys-...)`.
-- **Nunca se estilan las clases internas de Material** (`.mdc-*`, `.mat-mdc-*`): cambian entre versiones. Todo se cambia con los `*-overrides`; si solo vale para una parte, se llaman dentro de un selector.
-- La paleta que pide `mat.theme` no se ve, porque `mat.theme-overrides` reescribe después los colores. Los colores se cambian en `s01_utilities/_variables.scss`.
-
-Es el diseño previsto y el banco aún no lo aplica: su `_variables.scss` solo tiene la escala de espacios (`$espacio-1` a `$espacio-6`), `s03_base/` solo el reset, `_sistema.scss` solo `mat.theme()` con sus paletas, sin `*-overrides`, y los componentes y `_boton.scss` usan directamente los `var(--mat-sys-...)`.
+`src/styles/` tiene lo que es de toda la aplicación, repartido en seis carpetas, y el CSS de un componente va en su componente de Angular. Qué va en cada carpeta, cómo es `styles.scss`, los tokens, el tema de Material y cómo se monta en una aplicación nueva está en [Estilos](estilos/TEMA.md). Cómo se tienen que ver las pantallas y qué valor se usa en cada caso está en [Diseño gráfico](diseno-grafico/TEMA.md).
 
 ## util/
 
@@ -188,10 +160,11 @@ Se enlaza con `serve.options.proxyConfig` en `angular.json`. Con el back parado,
 
 Lo genérico, que podría llevarse a otra app. Sus componentes tienen selector `mlt-*`. Cada diálogo reutilizable va con su `-service.ts`.
 
-No hay un componente propio por cada componente de Material. Se crea solo si **Material no lo tiene** (título de página, mensajes de error, campo de solo lectura) o si **el mismo código de Material se repite en muchas páginas** (`mlt-tabla`). Un envoltorio que no aporta nada sobra: `mat-icon` se usa directamente.
+No hay un componente propio por cada componente de Material. Se crea solo si **Material no lo tiene** (título de página, mensajes de error, campo de solo lectura, un botón con importancia y función) o si **el mismo código de Material se repite en muchas páginas** (`mlt-tabla`). Un envoltorio que no aporta nada sobra: `mat-icon` se usa directamente.
 
 | Componente | Por dentro | Qué aporta |
 |------------|------------|------------|
+| `button[boton]`, `a[boton]` (`Boton`) | La propia etiqueta, sin `matButton` | El botón de la aplicación, con las entradas `importancia` (`primaria`, `secundaria` o `terciaria`; por defecto `primaria`), `funcion` (`normal`, `alternativa` o `peligrosa`; por defecto `normal`) y `size` (`s`, `m` o `l`; por defecto `m`). Como cualquier componente, se pone en los `imports` de quien lo usa |
 | `mlt-tabla` | `mat-card` y `mat-table` | Una línea por columna con `<mlt-columna>` |
 | `mlt-tarjeta` | `mat-card` | Título con icono y plegado (aún no existe en el banco) |
 | `mlt-campo-edicion` | `mat-form-field` y `matInput` | Etiqueta, campo y ver la contraseña. Implementa `FormValueControl` de Signal Forms: se enlaza con `[formField]` |
@@ -199,10 +172,8 @@ No hay un componente propio por cada componente de Material. Se crea solo si **M
 | `mlt-recurso` | `mlt-cargando` y `mlt-mensajes` | Recibe un `httpResource` de un `ApiResponse`: la barra mientras carga, sus `messages` (o `mensajesError()` si falla) y el contenido solo cuando hay respuesta, al que pasa su `data` |
 | `mlt-pagina` | HTML propio | Está en `layout/`. Marco de cada página: coloca uno debajo de otro su título y su contenido |
 | `mlt-dialogo` | `mat-dialog-close` | Marco de todos los diálogos: título y cerrar (× y Escape; pulsar fuera no cierra) |
-| Diálogo de confirmación (`shared/ui/dialogos/confirmacion/`) | `mlt-dialogo` | Una pregunta con «Cancelar» y «Aceptar». `ConfirmacionService.open(config, texto)` devuelve `Promise<boolean>`: `true` solo con «Aceptar». Sirve para cualquier acción que haya que confirmar (el borrado en un CRUD) |
-| `mlt-titulo`, `mlt-texto`, `mlt-mensajes`, `mlt-campo-lectura` | HTML propio | Material no tiene nada parecido |
-
-**Excepción: los botones.** `<button boton>` no usa `matButton`: tiene su propio CSS con BEM y tokens, con las medidas y estados de Material 3. Ese CSS es global y va por atributo en `styles/s04_components/_boton.scss` (`button[boton]`), así que **no se importa en los `imports` de ningún componente**: Angular ignora en silencio un atributo que no casa con ninguna directiva y un componente con `styles` propios no llegaría a los botones de los demás. La directiva `boton` solo añade la clase `c-boton` y es opcional.
+| Diálogo de confirmación (`shared/ui/dialogos/confirmacion/`) | `mlt-dialogo` | Una pregunta con «Cancelar» (terciaria) y «Aceptar» (primaria, y peligrosa si `config` lleva `funcion: 'peligrosa'`). `ConfirmacionService.open(config, texto)` devuelve `Promise<boolean>`: `true` solo con «Aceptar». Sirve para cualquier acción que haya que confirmar (el borrado en un CRUD) |
+| `mlt-titulo`, `mlt-texto`, `mlt-mensajes`, `mlt-campo-lectura` | HTML propio | Material no tiene nada parecido. Lo que se ponga dentro de `mlt-titulo` (un botón, un enlace) sale en la línea del título, a la derecha |
 
 **Cómo se pasan las filas.** `mlt-recurso` expone su `data` y `mlt-tabla` lo toma por inyección (`inject(Recurso, { optional: true })`: el contenido proyectado ve como padre al componente que lo proyecta), así que no hace falta pasarle las filas. `mlt-tabla` también acepta `[datos]`, que manda sobre el recurso, para usarse suelta. Ninguno de los dos es genérico (sin una entrada que fije `T`, `abrir($event)` no compilaría con `strictTemplates`): sus filas y `filaPulsada` son `any`, y es el precio de que `features/` no repita el tipo.
 
@@ -211,8 +182,9 @@ Otros detalles de los componentes:
 - `mlt-titulo` declara su atributo con guion como `input(false, { alias: 'tamanyo-xl', transform: booleanAttribute })`; los booleanos con guion se declaran así.
 - La × de `mlt-dialogo` cierra con `[mat-dialog-close]="false"`. Escape cierra con `undefined`, y los servicios de diálogo tratan `undefined` como `false` (`?? false`). **Pulsar fuera no cierra ningún diálogo**, para no perder lo escrito en un formulario: `mlt-dialogo` pone `dialogRef.disableClose = true` y, como eso también quita Escape, lo atiende él con `host: { '(keydown.escape)': ... }` y `dialogRef.close()` (con el foco dentro, así con dos diálogos abiertos solo se cierra el de encima). No se usa `MatDialogRef.keydownEvents()` porque los tests de los diálogos dan un `MatDialogRef` falso con solo `close`.
 - `mlt-tabla` y `mlt-campo-lectura` enseñan las fechas con `formatearFecha`.
-- `mlt-campo-edicion` pone su `mat-form-field` al 100 % del contenedor (`:host` no basta: el `mat-form-field` de dentro no hereda el ancho y Material lo deja en unos 210 px).
-- Los servicios de diálogo fijan un `width` razonable al abrir, con `maxWidth: '90vw'` (`'32rem'` el detalle de un CRUD; `'480px'` la confirmación, salvo que `ConfiguracionDialogo` traiga otro): el diálogo no debe medir lo que mida su contenido. Los botones de `mat-dialog-actions` llevan `gap` (`mat-dialog-actions { gap: 1rem; padding: 0 }`), porque `button[boton]` no trae separación.
+- `mlt-campo-edicion` ocupa el ancho de su contenedor, y también el `mat-form-field` de dentro, que si no se queda en unos 210 px.
+- Los servicios de diálogo fijan el `width` al abrir con un token de ancho máximo y `maxWidth: '90vw'` (`'var(--mlt-sys-max-width-2)'` el detalle de un CRUD; `'var(--mlt-sys-max-width-1)'` la confirmación, salvo que `ConfiguracionDialogo` traiga otro): el diálogo no debe medir lo que mida su contenido. Qué ancho toca está en [Diseño gráfico](diseno-grafico/TEMA.md).
+- **La separación entre botones la pone quien los coloca**, porque `Boton` no trae margen. En la confirmación, las clases de `l-flex` (`<mat-dialog-actions align="end" class="l-flex l-flex--gap-2">`), y el relleno que Material pone a las acciones se quita con su override (`actions-padding: 0` en `s02_vendor/material/_dialog.scss`, ver el tema [Estilos](estilos/TEMA.md)); en una fila propia, como la del detalle de un CRUD, un `<div class="l-flex l-flex--justify-content-flex-end l-flex--gap-2">`, con la acción destructiva separada a la izquierda (`l-flex__area--margin-right-auto`). Los layouts están en [Estilos](estilos/TEMA.md).
 - Un texto largo (un email) y la separación de botones se comprueban **en el navegador**, no solo en el test: un test de componente no ve el ancho.
 
 ### mlt-mensajes
@@ -264,10 +236,10 @@ Los `messages` de una consulta hecha con `httpResource` no hace falta pasarlos a
 Los marcos y los logins de la aplicación. Cuántos hay y cuáles son lo documenta cada aplicación en su wiki. Pueden importar de `core/` (la cabecera enseña el nombre de `SesionService.sesion()`). Un marco y un login se hacen así:
 
 - `main-layout`: pone `mlt-cabecera` **arriba, a todo el ancho y fuera del sidenav**, y debajo un `mat-sidenav-container` con el menú en un `mat-sidenav` y, en `mat-sidenav-content`, el `<router-outlet />` y su `mlt-mensajes` (con una señal `mensajes`: es la página del marco, y todas las páginas tienen el suyo). El menú flota en móvil (`mode="over"`) y queda fijo en escritorio (`mode="side"`); un prototipo sin versión móvil lo deja siempre fijo (`mode="side" opened disableClose`).
-- `cabecera`: `mat-toolbar` con el título y el nombre del usuario conectado, o con el menú del usuario en un `mat-menu`.
-- `menu-lateral`: `mat-nav-list` con un `<a mat-list-item routerLink>` por opción, con `routerLinkActive` y `[activated]="activa.isActive"` para marcar en la que se está, y un `<button mat-list-item>` para las acciones que no navegan (salir). **Una opción desactivada es `<a mat-list-item [disabled]="true">`**, sin `routerLink`, y no un `aria-disabled="true"` escrito en la plantilla: `MatListItem` enlaza ese atributo en su `host` y machaca el estático (los atributos que Material enlaza en su `host` no se pueden sobrescribir desde la plantilla). `[disabled]` pone el `aria-disabled` y la clase de desactivado; el gris y el no reaccionar al ratón (`opacity` y `pointer-events: none`) los pone una clase propia del menú.
+- `cabecera`: `mat-toolbar` con el logotipo (un `mat-icon` en su [caja](diseno-grafico/TEMA.md)), el título y, con su icono, el nombre del usuario conectado, o con el menú del usuario en un `mat-menu`.
+- `menu-lateral`: `mat-nav-list` con un `<a mat-list-item routerLink>` por opción, con `routerLinkActive` y `[activated]="activa.isActive"` para marcar en la que se está, y un `<button mat-list-item>` para las acciones que no navegan (salir). **Una opción desactivada es `<a mat-list-item [disabled]="true">`**, sin `routerLink`, y no un `aria-disabled="true"` escrito en la plantilla: `MatListItem` enlaza ese atributo en su `host` y machaca el estático (los atributos que Material enlaza en su `host` no se pueden sobrescribir desde la plantilla). `[disabled]` pone el `aria-disabled` y la clase de desactivado; el gris sale de los tokens de la lista de Material ([Estilos](estilos/TEMA.md)) y el no reaccionar al ratón (`pointer-events: none`) lo pone un modificador propio del menú, a través de su estado.
 - `pie`: el pie del marco, si lo tiene.
-- `login`: un `mlt-pagina` con `mlt-titulo`, un `<form novalidate>` con dos `mlt-campo-edicion` enlazados con `[formField]` (con `autocompletado="username"` y `"current-password"`), los botones «Cancelar» (`routerLink`) y «Entrar» (`type="submit"`) y su `mlt-mensajes`. El `(submit)` del formulario llama a `preventDefault`, para que Intro envíe y la página no se recargue. No usa un componente `Validable`: su `form()` lleva las reglas (`required` en cada campo, con su `message`) y al pulsar «Entrar» comprueba `formulario().invalid()` y, si falla, enseña `mensajesFormulario(formulario)` sin llamar a la API; los errores de la API (`mensajesError()`) salen en el mismo `mlt-mensajes`. Tampoco se valida mientras se escribe: los mensajes solo se escriben al pulsar. No toca lo escrito, así que se conserva. No necesita una `mlt-tarjeta`: si la aplicación la quiere, se crea en `shared/ui`.
+- `login`: un `mlt-pagina` con una tarjeta centrada (`c-login`, con su `.scss`) que tiene el `mlt-titulo`, un `<form novalidate>` con dos `mlt-campo-edicion` enlazados con `[formField]` (con `autocompletado="username"` y `"current-password"`), los botones «Cancelar» (terciaria, con `routerLink`) y «Entrar» (primaria, `type="submit"`) y su `mlt-mensajes`. El `(submit)` del formulario llama a `preventDefault`, para que Intro envíe y la página no se recargue. No usa un componente `Validable`: su `form()` lleva las reglas (`required` en cada campo, con su `message`) y al pulsar «Entrar» comprueba `formulario().invalid()` y, si falla, enseña `mensajesFormulario(formulario)` sin llamar a la API; los errores de la API (`mensajesError()`) salen en el mismo `mlt-mensajes`. Tampoco se valida mientras se escribe: los mensajes solo se escriben al pulsar. No toca lo escrito, así que se conserva. La tarjeta es del propio login: no necesita una `mlt-tarjeta`.
 
 ## features/
 
@@ -275,7 +247,7 @@ Una carpeta por funcionalidad del menú, en singular (`producto/`, `pedido/`). C
 
 | Carpeta | Qué va | Selector | `.scss` |
 |---------|--------|----------|---------|
-| `paginas/` | Las que crea el router, y `<funcionalidad>.routes.ts` | No | Nunca |
+| `paginas/` | Las que crea el router, y `<funcionalidad>.routes.ts` | No | Solo si coloca algo propio, como una portada |
 | `dialogos/` | Los que se abren con `MatDialog.open`, cada uno con su `-service.ts` | No | Si lo necesita |
 | `componentes/` | Componentes de negocio reutilizables: las tablas, formularios y fichas de una entidad (ver [Componentes de una entidad](#componentes-de-una-entidad)) | `mlt-*` | Si lo necesita |
 

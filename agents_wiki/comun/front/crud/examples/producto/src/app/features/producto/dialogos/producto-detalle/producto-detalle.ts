@@ -5,6 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { mensajesError } from '../../../../api/api';
 import { ProductoApi } from '../../../../api/producto/producto-api';
+import { Boton } from '../../../../shared/ui/componentes/boton/boton';
 import { Dialogo } from '../../../../shared/ui/componentes/dialogo/dialogo';
 import { Mensajes } from '../../../../shared/ui/componentes/mensajes/mensajes';
 import { Recurso } from '../../../../shared/ui/componentes/recurso/recurso';
@@ -20,7 +21,7 @@ export interface DatosProductoDetalle {
 }
 
 @Component({
-  imports: [Dialogo, Recurso, Mensajes, ProductoFormulario],
+  imports: [Boton, Dialogo, Recurso, Mensajes, ProductoFormulario],
   templateUrl: './producto-detalle.html',
 })
 export class ProductoDetalle {
@@ -80,7 +81,7 @@ export class ProductoDetalle {
     const titulo = `¿Borrar a ${producto.nombre}?`;
     if (
       !(await this.confirmacion.open(
-        { titulo },
+        { titulo, funcion: 'peligrosa' },
         'Se borrará el producto. Esto no se puede deshacer.',
       ))
     ) {

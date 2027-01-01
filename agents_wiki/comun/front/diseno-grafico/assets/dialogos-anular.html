@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="imagenes.css" rel="stylesheet" />
+    <style>
+      .demo { display: grid; grid-template-columns: repeat(2, var(--mlt-sys-max-width-2)); gap: var(--mlt-sys-margin-6); }
+      .demo__panel { display: flex; flex-direction: column; gap: var(--mlt-sys-margin-3); }
+      .demo__rotulo { font-weight: var(--mlt-sys-font-weight-2); }
+      .demo__panel > :last-child { flex: 1; }
+      .demo__velo { align-items: center; border-radius: var(--mlt-sys-border-radius-1); }
+    </style>
+  </head>
+  <body>
+    <div id="captura" class="demo">
+      <section class="demo__panel">
+        <p class="demo__rotulo">En la ficha del pedido</p>
+        <div class="i-tarjeta l-flex l-flex--direction-column" style="gap: var(--mlt-sys-margin-5); justify-content: space-between">
+          <div class="l-flex l-flex--justify-content-space-between">
+            <h3 class="g--font-size-5 g--font-weight-2">Pedido P-0418</h3>
+            <span class="i-etiqueta i-etiqueta--informacion">En fabricación</span>
+          </div>
+          <div class="l-columns l-columns--2">
+            <div><p class="g--font-size-1 g--color-texto-secundario">Cliente</p><p>Ana García</p></div>
+            <div><p class="g--font-size-1 g--color-texto-secundario">Fecha del pedido</p><p>18/12/2026</p></div>
+            <div><p class="g--font-size-1 g--color-texto-secundario">Artículo</p><p>Mesa de comedor Sierra</p></div>
+            <div><p class="g--font-size-1 g--color-texto-secundario">Importe</p><p>480,00 €</p></div>
+          </div>
+          <div class="l-flex l-flex--justify-content-flex-end" style="gap: var(--mlt-sys-margin-2)">
+            <button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-terciaria c-boton--size-m l-flex__area--margin-right-auto">Anular pedido</button>
+            <button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-m">Descargar factura</button>
+            <button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m">Seguir el envío</button>
+          </div>
+        </div>
+      </section>
+      <section class="demo__panel">
+        <p class="demo__rotulo">Al pulsar «Anular pedido»</p>
+        <div class="i-velo demo__velo">
+          <div class="i-dialogo i-dialogo--estrecho">
+            <div class="i-dialogo__cabecera">
+              <h3 class="i-dialogo__titulo">¿Anular el pedido P-0418?</h3>
+              <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </div>
+            <p>La mesa de comedor de Ana García no se fabricará ni se enviará. No se puede deshacer.</p>
+            <div class="i-dialogo__pie">
+              <button class="c-boton c-boton--funcion-normal c-boton--importancia-terciaria c-boton--size-m">Cancelar</button>
+              <button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-primaria c-boton--size-m">Aceptar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

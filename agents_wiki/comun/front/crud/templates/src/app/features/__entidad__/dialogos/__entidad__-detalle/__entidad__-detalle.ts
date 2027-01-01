@@ -5,6 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { mensajesError } from '../../../../api/api';
 import { __Entidad__Api } from '../../../../api/__entidad__/__entidad__-api';
+import { Boton } from '../../../../shared/ui/componentes/boton/boton';
 import { Dialogo } from '../../../../shared/ui/componentes/dialogo/dialogo';
 import { Mensajes } from '../../../../shared/ui/componentes/mensajes/mensajes';
 import { Recurso } from '../../../../shared/ui/componentes/recurso/recurso';
@@ -20,7 +21,7 @@ export interface Datos__Entidad__Detalle {
 }
 
 @Component({
-  imports: [Dialogo, Recurso, Mensajes, __Entidad__Formulario],
+  imports: [Boton, Dialogo, Recurso, Mensajes, __Entidad__Formulario],
   templateUrl: './__entidad__-detalle.html',
 })
 export class __Entidad__Detalle {
@@ -79,7 +80,7 @@ export class __Entidad__Detalle {
     const __entidadCamel__ = this.__entidadCamel__();
     // CAMPOS: la pregunta y su texto los fija la especificación, con el campo que identifica la entidad
     const titulo = `¿Borrar a ${__entidadCamel__.nombre}?`;
-    if (!(await this.confirmacion.open({ titulo }, 'Esto no se puede deshacer.'))) {
+    if (!(await this.confirmacion.open({ titulo, funcion: 'peligrosa' }, 'Esto no se puede deshacer.'))) {
       return;
     }
     this.__entidadCamel__Api.borrar(this.id()!).subscribe({

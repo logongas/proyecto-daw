@@ -22,12 +22,12 @@ describe('Cabecera', () => {
     const elemento = crear();
 
     expect(elemento.textContent).toContain('Panel de Banco Mislata');
-    expect(elemento.querySelector('.cabecera__usuario')?.textContent).toBe('Administrador');
+    expect(elemento.querySelector('.c-cabecera__usuario')?.textContent).toBe('Administrador');
   });
 
   it('sin nadie conectado no enseña ningún nombre', () => {
     sesion.set(null);
 
-    expect(crear().querySelector('.cabecera__usuario')).toBeNull();
+    expect(crear().querySelector('.c-cabecera__usuario')).toBeNull();
   });
 });

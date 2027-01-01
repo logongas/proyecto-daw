@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="imagenes.css" rel="stylesheet" />
+    <style>
+      .demo { display: grid; grid-template-columns: repeat(5, var(--mlt-sys-width-10)); gap: var(--mlt-sys-margin-5); }
+      .demo__nivel { display: flex; flex-direction: column; align-items: center; }
+      .demo__escena { display: flex; flex: 1; align-items: center; justify-content: center; align-self: stretch; min-height: var(--mlt-sys-width-10); margin-bottom: var(--mlt-sys-margin-3); }
+      .demo__numero { font-weight: var(--mlt-sys-font-weight-2); }
+      .demo__nombre, .demo__dato, .demo__texto { color: var(--mlt-sys-color-texto-secundario); font-size: var(--mlt-sys-font-size-2); }
+      .demo__caja { width: 100%; border-radius: var(--mlt-sys-border-radius-1); background-color: var(--mlt-sys-color-superficie); font-size: var(--mlt-sys-font-size-2); }
+      .demo__tarjeta { padding: var(--mlt-sys-padding-5); box-shadow: var(--mlt-sys-shadow-2); }
+      .demo__cifra { font-size: var(--mlt-sys-font-size-6); font-weight: var(--mlt-sys-font-weight-2); }
+      .demo__menu { padding: var(--mlt-sys-padding-2) 0; box-shadow: var(--mlt-sys-shadow-3); }
+      .demo__menu p { display: flex; gap: var(--mlt-sys-margin-3); padding: var(--mlt-sys-padding-2) var(--mlt-sys-padding-4); }
+      .demo__aviso { padding: var(--mlt-sys-padding-4); box-shadow: var(--mlt-sys-shadow-4); background-color: var(--mlt-sys-color-gris-1); color: var(--mlt-sys-color-texto-inverso); }
+      .demo__dialogo { overflow: hidden; box-shadow: var(--mlt-sys-shadow-5); }
+      .demo__titulo { padding: var(--mlt-sys-padding-4) var(--mlt-sys-padding-4) var(--mlt-sys-padding-1); font-size: var(--mlt-sys-font-size-4); font-weight: var(--mlt-sys-font-weight-2); }
+      .demo__texto { padding: 0 var(--mlt-sys-padding-4) var(--mlt-sys-padding-4); }
+      .demo__pie { display: flex; justify-content: flex-end; gap: var(--mlt-sys-margin-2); padding: var(--mlt-sys-padding-3); }
+    </style>
+  </head>
+  <body>
+    <div id="captura" class="demo">
+      <div class="demo__nivel">
+        <div class="demo__escena">
+            <button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m">Transferir</button>
+        </div>
+        <p class="demo__numero">shadow-1</p>
+        <p class="demo__nombre">Botón primario</p>
+      </div>
+      <div class="demo__nivel">
+        <div class="demo__escena">
+            <div class="demo__caja demo__tarjeta">
+              <p class="demo__dato">Cuenta nómina</p>
+              <p class="demo__cifra">2.340,18 €</p>
+            </div>
+        </div>
+        <p class="demo__numero">shadow-2</p>
+        <p class="demo__nombre">Tarjeta y tabla</p>
+      </div>
+      <div class="demo__nivel">
+        <div class="demo__escena">
+            <div class="demo__caja demo__menu">
+              <p><span class="material-symbols-outlined i-icono--m" aria-hidden="true">visibility</span>Ver</p>
+              <p><span class="material-symbols-outlined i-icono--m" aria-hidden="true">edit</span>Modificar</p>
+              <p><span class="material-symbols-outlined i-icono--m" aria-hidden="true">delete</span>Borrar</p>
+            </div>
+        </div>
+        <p class="demo__numero">shadow-3</p>
+        <p class="demo__nombre">Menú desplegable</p>
+      </div>
+      <div class="demo__nivel">
+        <div class="demo__escena">
+            <div class="demo__caja demo__aviso">Beneficiario guardado</div>
+        </div>
+        <p class="demo__numero">shadow-4</p>
+        <p class="demo__nombre">Aviso flotante</p>
+      </div>
+      <div class="demo__nivel">
+        <div class="demo__escena">
+            <div class="demo__caja demo__dialogo">
+              <p class="demo__titulo">¿Anular el pedido?</p>
+              <p class="demo__texto">No se puede deshacer.</p>
+              <div class="demo__pie"><button class="c-boton c-boton--funcion-normal c-boton--importancia-terciaria c-boton--size-m">Cancelar</button><button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-primaria c-boton--size-m">Aceptar</button></div>
+            </div>
+        </div>
+        <p class="demo__numero">shadow-5</p>
+        <p class="demo__nombre">Diálogo</p>
+      </div>
+    </div>
+  </body>
+</html>

@@ -11,11 +11,14 @@ export class ConfirmacionService {
   private readonly dialog = inject(MatDialog);
 
   /** `true` solo con «Aceptar»; «Cancelar», × o Escape dan `false` (pulsar fuera no cierra). */
-  async open(config: ConfiguracionDialogo, texto: string): Promise<boolean> {
-    const datos: DatosConfirmacion = { titulo: config.titulo, texto };
+  async open(
+    config: ConfiguracionDialogo & { funcion?: DatosConfirmacion['funcion'] },
+    texto: string,
+  ): Promise<boolean> {
+    const datos: DatosConfirmacion = { titulo: config.titulo, texto, funcion: config.funcion ?? 'normal' };
     const ref = this.dialog.open<Confirmacion, DatosConfirmacion, boolean>(Confirmacion, {
       data: datos,
-      width: config.width ?? '480px',
+      width: config.width ?? 'var(--mlt-sys-max-width-1)',
       maxWidth: config.maxWidth ?? '90vw',
       ariaLabel: config.titulo,
       role: 'alertdialog',

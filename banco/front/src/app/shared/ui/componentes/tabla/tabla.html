@@ -1,13 +1,14 @@
-<mat-card appearance="outlined" class="tabla">
-  <table mat-table [dataSource]="filas()">
+<mat-card appearance="raised" class="c-tabla">
+  <table mat-table class="c-tabla__datos" [dataSource]="filas()">
     @for (columna of columnas(); track columna.campo()) {
       <ng-container [matColumnDef]="columna.campo()">
-        <th mat-header-cell *matHeaderCellDef [class.tabla__numerico]="columna.numerico()">{{ columna.titulo() }}</th>
+        <th mat-header-cell *matHeaderCellDef class="c-tabla__celda" [class.c-tabla__celda--numerica]="columna.numerico()">{{ columna.titulo() }}</th>
         <td
           mat-cell
           *matCellDef="let fila"
-          [class.tabla__numerico]="columna.numerico()"
-          [class.tabla__destacada]="columna.destacada()"
+          class="c-tabla__celda"
+          [class.c-tabla__celda--numerica]="columna.numerico()"
+          [class.c-tabla__celda--destacada]="columna.destacada()"
         >
           {{ valor(fila, columna) }}
         </td>
@@ -18,7 +19,8 @@
     <tr
       mat-row
       *matRowDef="let fila; columns: campos()"
-      [class.tabla__fila--pulsable]="pulsable()"
+      class="c-tabla__fila"
+      [class.c-tabla__fila--pulsable]="pulsable()"
       [attr.tabindex]="pulsable() ? 0 : null"
       (click)="pulsar(fila)"
       (keydown.enter)="pulsar(fila)"

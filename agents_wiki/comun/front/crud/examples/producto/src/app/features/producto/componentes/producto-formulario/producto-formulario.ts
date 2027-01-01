@@ -42,7 +42,7 @@ const reglas: ReglasFormulario<ProductoFormularioValor> = {
   selector: 'mlt-producto-formulario',
   imports: [FormField, CampoEdicion, CampoLectura],
   templateUrl: './producto-formulario.html',
-  styles: ':host { display: flex; flex-direction: column; gap: 1rem; }',
+  styleUrl: './producto-formulario.scss',
 })
 export class ProductoFormulario implements Validable {
   private readonly injector = inject(Injector);

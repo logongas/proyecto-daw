@@ -1,6 +1,129 @@
-// Escalas del diseño. Mínimas: es un prototipo.
-$espacio-1: 0.25rem;
-$espacio-2: 0.5rem;
-$espacio-3: 0.75rem;
-$espacio-4: 1rem;
-$espacio-6: 1.5rem;
+$colores: (
+  'gris': (
+    #1f2933,
+    #38444f,
+    #52606d,
+    #667380,
+    #7b8794,
+    #a2aab5,
+    #c5cbd2,
+    #dfe3e8,
+    #f1f5f9,
+  ),
+  'blanco': (#ffffff,),
+  'azul': (
+    #01234a,
+    #033161,
+    #053f7a,
+    #094a8c,
+    #0b5cad,
+    #548bce,
+    #87b0e4,
+    #b9d3f5,
+    #ecf4fe,
+  ),
+  'cian': (
+    #011819,
+    #03343a,
+    #074b55,
+    #0b6175,
+    #0e7490,
+    #1086b1,
+    #1196d0,
+    #13a3f1,
+    #29aafa,
+  ),
+  'cian-blanco': (
+    #99faff,
+    #aaf5fd,
+    #b5f3fc,
+    #c4f2fd,
+    #cef3fd,
+    #ddf5fe,
+    #e6f7fe,
+    #f5fbff,
+    #ffffff,
+  ),
+  'naranja': (
+    #421300,
+    #5d1f00,
+    #792c00,
+    #963a06,
+    #b4490f,
+    #d37b56,
+    #e8a488,
+    #f6cab8,
+    #fef0eb,
+  ),
+  'rojo': (
+    #4a0206,
+    #670c0f,
+    #85181a,
+    #a42425,
+    #c53030,
+    #e36e65,
+    #f49b93,
+    #fec6bf,
+    #fef0ee,
+  ),
+  'verde': (
+    #012c18,
+    #063f24,
+    #0e5231,
+    #16653f,
+    #1f7a4d,
+    #60a17a,
+    #90c0a2,
+    #bdddc8,
+    #ebf7ef,
+  ),
+  'amarillo': (
+    #341f00,
+    #492e00,
+    #5f3e02,
+    #774e01,
+    #8f5f00,
+    #c98a0a,
+    #f0be4b,
+    #fbe3a1,
+    #fff8e3,
+  ),
+);
+$colores-semanticos: (
+  'principal': 'cian',
+  'principal-blanco': 'cian-blanco',
+  'alternativo': 'naranja',
+  'peligroso': 'rojo',
+  'exito': 'verde',
+  'aviso': 'amarillo',
+  'informacion': 'azul',
+  'error': 'rojo',
+);
+$colores-rol: (
+  'texto': 'gris-1',
+  'texto-secundario': 'gris-3',
+  'texto-inverso': 'blanco-1',
+  'texto-deshabilitado': 'gris-5',
+  'fondo': 'gris-9',
+  'superficie': 'blanco-1',
+  'fondo-deshabilitado': 'gris-8',
+  'borde': 'gris-8',
+  'borde-campo': 'gris-5',
+  'icono': 'gris-5',
+);
+$familia-sans: (Inter, system-ui, sans-serif);
+$familia-monospace: (SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+$font-sizes: (12px, 14px, 16px, 18px, 20px, 24px, 30px, 36px, 48px, 60px, 72px);
+$font-weights: (400, 600);
+$line-heights: (1.2, 1.4, 1.5);
+$espacios: (0px, 4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px, 96px, 128px);
+$border-radius: (6px, 9999px);
+$widths: (0px, 1px, 2px, 4px, 16px, 20px, 24px, 32px, 40px, 48px, 240px);
+$max-widths: (400px, 560px, 640px, 960px);
+$shadows: (
+  0 1px 3px rgb(31 41 51 / 20%),
+  0 4px 6px rgb(31 41 51 / 12%),
+  0 5px 15px rgb(31 41 51 / 18%),
+  0 10px 24px rgb(31 41 51 / 20%),
+  0 15px 35px rgb(31 41 51 / 24%)
+);

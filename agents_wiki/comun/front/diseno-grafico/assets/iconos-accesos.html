@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="imagenes.css" rel="stylesheet" />
+    <style>
+      .rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mlt-sys-margin-4); }
+      .acceso { display: flex; flex-direction: column; align-items: center; gap: var(--mlt-sys-margin-3); text-align: center; }
+      .ampliado.material-symbols-outlined { font-size: calc(var(--mlt-sys-width-6) * 4); color: var(--mlt-sys-color-principal-5); }
+      .circulo { display: flex; align-items: center; justify-content: center; width: var(--mlt-sys-width-9); height: var(--mlt-sys-width-9); border-radius: var(--mlt-sys-border-radius-2); background-color: var(--mlt-sys-color-principal-blanco-6); color: var(--mlt-sys-color-principal-5); }
+    </style>
+  </head>
+  <body>
+    <div id="captura" class="i-comparacion">
+      <section class="i-comparacion__panel i-comparacion__panel--mal">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">cancel</span>Mal</p>
+        <div class="i-comparacion__lienzo">
+          <h3 class="g--font-size-5 g--font-weight-2 g--margin-bottom-4">Accesos rápidos</h3>
+          <div class="rejilla">
+            <div class="i-tarjeta acceso"><span class="material-symbols-outlined ampliado" aria-hidden="true">swap_horiz</span><p class="g--font-weight-2">Transferencia</p></div>
+            <div class="i-tarjeta acceso"><span class="material-symbols-outlined ampliado" aria-hidden="true">credit_card</span><p class="g--font-weight-2">Tarjetas</p></div>
+            <div class="i-tarjeta acceso"><span class="material-symbols-outlined ampliado" aria-hidden="true">receipt_long</span><p class="g--font-weight-2">Recibos</p></div>
+            <div class="i-tarjeta acceso"><span class="material-symbols-outlined ampliado" aria-hidden="true">description</span><p class="g--font-weight-2">Extractos</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="i-comparacion__panel i-comparacion__panel--bien">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">check_circle</span>Bien</p>
+        <div class="i-comparacion__lienzo">
+          <h3 class="g--font-size-5 g--font-weight-2 g--margin-bottom-4">Accesos rápidos</h3>
+          <div class="rejilla">
+            <div class="i-tarjeta acceso"><span class="circulo"><span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span></span><p class="g--font-weight-2">Transferencia</p></div>
+            <div class="i-tarjeta acceso"><span class="circulo"><span class="material-symbols-outlined" aria-hidden="true">credit_card</span></span><p class="g--font-weight-2">Tarjetas</p></div>
+            <div class="i-tarjeta acceso"><span class="circulo"><span class="material-symbols-outlined" aria-hidden="true">receipt_long</span></span><p class="g--font-weight-2">Recibos</p></div>
+            <div class="i-tarjeta acceso"><span class="circulo"><span class="material-symbols-outlined" aria-hidden="true">description</span></span><p class="g--font-weight-2">Extractos</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

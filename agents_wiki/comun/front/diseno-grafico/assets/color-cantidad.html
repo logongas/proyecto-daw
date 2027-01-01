@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="imagenes.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="captura" class="i-comparacion" style="--i-comparacion-ancho: var(--mlt-sys-max-width-3)">
+      <section class="i-comparacion__panel i-comparacion__panel--mal">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">cancel</span>Mal</p>
+        <div class="i-comparacion__lienzo">
+          <div class="l-flex l-flex--justify-content-flex-end g--margin-bottom-4">
+            <h2 class="l-flex__area--margin-right-auto" style="font-size: var(--mlt-sys-font-size-5); font-weight: var(--mlt-sys-font-weight-2); color: var(--mlt-sys-color-alternativo-5)">Movimientos</h2>
+            <button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-primaria c-boton--size-m">Bloquear tarjeta</button><button class="c-boton c-boton--funcion-alternativa c-boton--importancia-primaria c-boton--size-m">Descargar</button><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m">Transferir</button>
+          </div>
+          <table class="i-tabla">
+            <thead><tr><th style="color: var(--mlt-sys-color-principal-5)">Fecha</th><th style="color: var(--mlt-sys-color-principal-5)">Concepto</th><th style="color: var(--mlt-sys-color-principal-5)">Categoría</th><th class="i-tabla__numero" style="color: var(--mlt-sys-color-principal-5)">Importe</th></tr></thead>
+            <tbody>
+              <tr><td style="color: var(--mlt-sys-color-alternativo-5)">02/03</td><td>Nómina de febrero</td><td><span class="i-etiqueta i-etiqueta--exito">Ingreso</span></td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-exito-5)">+1.850,00 €</td></tr>
+              <tr><td style="color: var(--mlt-sys-color-alternativo-5)">04/03</td><td>Alquiler de marzo</td><td><span class="i-etiqueta i-etiqueta--informacion">Vivienda</span></td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-error-5)">−725,50 €</td></tr>
+              <tr><td style="color: var(--mlt-sys-color-alternativo-5)">09/03</td><td>Recibo de la luz</td><td><span class="i-etiqueta i-etiqueta--aviso">Recibo</span></td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-error-5)">−64,18 €</td></tr>
+              <tr><td style="color: var(--mlt-sys-color-alternativo-5)">12/03</td><td>Compra en Muebles Olmo</td><td><span class="i-etiqueta i-etiqueta--error">Compra</span></td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-error-5)">−1.119,00 €</td></tr>
+              <tr><td style="color: var(--mlt-sys-color-alternativo-5)">17/03</td><td>Devolución de una silla</td><td><span class="i-etiqueta i-etiqueta--exito">Ingreso</span></td><td class="i-tabla__numero" style="color: var(--mlt-sys-color-exito-5)">+49,90 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="i-comparacion__panel i-comparacion__panel--bien">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">check_circle</span>Bien</p>
+        <div class="i-comparacion__lienzo">
+          <div class="l-flex l-flex--justify-content-flex-end g--margin-bottom-4">
+            <h2 class="l-flex__area--margin-right-auto" style="font-size: var(--mlt-sys-font-size-5); font-weight: var(--mlt-sys-font-weight-2)">Movimientos</h2>
+            <button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-terciaria c-boton--size-m">Bloquear tarjeta</button><button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-m">Descargar</button><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m">Transferir</button>
+          </div>
+          <table class="i-tabla">
+            <thead><tr><th>Fecha</th><th>Concepto</th><th>Categoría</th><th class="i-tabla__numero">Importe</th></tr></thead>
+            <tbody>
+              <tr><td style="color: var(--mlt-sys-color-texto-secundario)">02/03</td><td>Nómina de febrero</td><td><span style="color: var(--mlt-sys-color-texto-secundario)">Ingreso</span></td><td class="i-tabla__numero" >+1.850,00 €</td></tr>
+              <tr><td style="color: var(--mlt-sys-color-texto-secundario)">04/03</td><td>Alquiler de marzo</td><td><span style="color: var(--mlt-sys-color-texto-secundario)">Vivienda</span></td><td class="i-tabla__numero" >−725,50 €</td></tr>
+              <tr><td style="color: var(--mlt-sys-color-texto-secundario)">09/03</td><td>Recibo de la luz</td><td><span style="color: var(--mlt-sys-color-texto-secundario)">Recibo</span></td><td class="i-tabla__numero" >−64,18 €</td></tr>
+              <tr><td style="color: var(--mlt-sys-color-texto-secundario)">12/03</td><td>Compra en Muebles Olmo</td><td><span style="color: var(--mlt-sys-color-texto-secundario)">Compra</span></td><td class="i-tabla__numero" >−1.119,00 €</td></tr>
+              <tr><td style="color: var(--mlt-sys-color-texto-secundario)">17/03</td><td>Devolución de una silla</td><td><span style="color: var(--mlt-sys-color-texto-secundario)">Ingreso</span></td><td class="i-tabla__numero" >+49,90 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

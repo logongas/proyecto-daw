@@ -1,24 +1,32 @@
-<mat-nav-list aria-label="Menú del panel">
+<mat-nav-list class="c-menu-lateral" aria-label="Menú del panel">
   @for (opcion of antes; track opcion.texto) {
-    <a mat-list-item class="menu-lateral__opcion--desactivada" role="link" [attr.aria-label]="opcion.texto" [disabled]="true">
+    <a mat-list-item class="c-menu-lateral__opcion c-menu-lateral__opcion--desactivada" role="link" [attr.aria-label]="opcion.texto" [disabled]="true">
       <mat-icon matListItemIcon aria-hidden="true">{{ opcion.icono }}</mat-icon>
       {{ opcion.texto }}
     </a>
   }
 
-  <a mat-list-item routerLink="/panel/trabajadores" routerLinkActive #activa="routerLinkActive" [activated]="activa.isActive">
+  <a
+    mat-list-item
+    class="c-menu-lateral__opcion"
+    [class.c-menu-lateral__opcion--activa]="activa.isActive"
+    routerLink="/panel/trabajadores"
+    routerLinkActive
+    #activa="routerLinkActive"
+    [activated]="activa.isActive"
+  >
     <mat-icon matListItemIcon aria-hidden="true">badge</mat-icon>
     Trabajadores
   </a>
 
   @for (opcion of despues; track opcion.texto) {
-    <a mat-list-item class="menu-lateral__opcion--desactivada" role="link" [attr.aria-label]="opcion.texto" [disabled]="true">
+    <a mat-list-item class="c-menu-lateral__opcion c-menu-lateral__opcion--desactivada" role="link" [attr.aria-label]="opcion.texto" [disabled]="true">
       <mat-icon matListItemIcon aria-hidden="true">{{ opcion.icono }}</mat-icon>
       {{ opcion.texto }}
     </a>
   }
 
-  <button mat-list-item type="button" (click)="salir()">
+  <button mat-list-item type="button" class="c-menu-lateral__opcion" (click)="salir()">
     <mat-icon matListItemIcon aria-hidden="true">logout</mat-icon>
     Salir
   </button>

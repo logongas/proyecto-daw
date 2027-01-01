@@ -17,13 +17,13 @@ Lo demás lo instala `just setup`, que se lanza al clonar el repositorio, al cre
 | Receta | Qué hace |
 |--------|----------|
 | `just` (sin receta) | `scripts/help.sh`: explica las variables del `.env`, enseña sus valores actuales y lista las recetas |
-| `just setup` | Comprueba los runtimes (falla y dice cuál falta o no vale) e instala lo demás: `pnpm` si no está, las dependencias de Maven y del front, el Chromium de Playwright (y comprueba que arranca) y la imagen de MariaDB. Se puede repetir |
+| `just setup` | Comprueba los runtimes (falla y dice cuál falta o no vale) e instala lo demás: `pnpm` si no está, las dependencias de Maven, de stylelint y del front, el Chromium de Playwright (y comprueba que arranca) y la imagen de MariaDB. Se puede repetir |
 | `just build` | `mvn -q -DskipTests package` en `banco/back` (deja `target/banco-<versión>.jar`) y `pnpm install --frozen-lockfile` (solo si falta `node_modules`) y `pnpm exec ng build` en `banco/front` |
 | `just start` | Arranca MariaDB, el back y el front, en este orden, y vuelve cuando responden. Si algún servicio ya está arrancado, no lo toca |
 | `just stop` | Para el front, el back y el contenedor de MariaDB (no lo borra: los datos se conservan) |
 | `just info` | JSON con la URL de cada servicio (`back`, `front` y `db`) y si está arrancado (`running`). Sale con 0 aunque estén parados |
 | `just reset-database-develop` | Borra todos los datos de la base de datos, solo si es la de desarrollo (ver [Vaciar la base de datos](#vaciar-la-base-de-datos)) |
-| `just test-offline-fast` | `mvn -q test` en `banco/back` y `pnpm exec ng test --watch=false` en `banco/front`; falla si falla cualquiera |
+| `just test-offline-fast` | `mvn -q test` en `banco/back`; en `comun/front/stylelint`, los tests de las reglas propias (`node --test`) y stylelint sobre los estilos de `banco/front`; y `pnpm exec ng test --watch=false` en `banco/front`, en este orden; se para y falla en el primero que falle |
 | `just test-online-fast` | Smoke test con la app arrancada (falla si no lo está, no la arranca), solo con `curl` y `grep` (sin `jq`): `401` sin cookie, `GET /api/Sesion` sin cookie (`200` con `data: null`), entrar con el trabajador inicial, `GET /api/Sesion`, `GET /api/Trabajador` sin `contrasena`, salir y `401` otra vez. Es de solo lectura (no crea ni borra datos), guarda la cookie en `.run/` y sale con distinto de 0 si algo falla |
 | `just test-online-slow` | Los tests e2e de Playwright con la app arrancada (falla si no lo están el back y el front, no la arranca): `pnpm exec playwright test` en `banco/front` con `E2E_BASE_URL` = la URL del front, `PLAYWRIGHT_HTML_OPEN=never` y una carpeta temporal en `--output`. Sale con distinto de 0 si falla algún test (ver [e2e](e2e.md)) |
 | El resto de `test-*` (`test-offline-slow`, `test-offline-long-running` y `test-online-long-running`) | `sin_implementar`: fallan a propósito. No hay tests de mutación ni exploratorios |
@@ -55,7 +55,7 @@ ENTORNO=desarrollo
 
 ### MariaDB en Docker
 
-La base de datos es el contenedor `proyecto-daw-banco-db` (`mariadb:11`), con base `banco`, usuario `banco` y contraseña `banco`, y el puerto `${DB_PORT}:3306`:
+La base de datos es el contenedor `proyecto-daw-banco-db-issue-<número>-${DB_PORT}` (`mariadb:11`; fuera del worktree de un issue, `proyecto-daw-banco-db-${DB_PORT}`), con base `banco`, usuario `banco` y contraseña `banco`, y el puerto `${DB_PORT}:3306`. Así cada worktree tiene su propia base de datos: el número de issue sale del nombre de la carpeta (`issue_<número>_...`) y evita heredar la de otro issue que usó el mismo puerto; el puerto evita arrancar un contenedor que publica en otro al cambiar `DB_PORT`. Cada worktree necesita en su `.env` unos `BACK_PORT`, `FRONT_PORT` y `DB_PORT` que no use otro, y al cerrar el issue hay que borrar su contenedor a mano:
 
 - La primera vez, `start` lo crea con `docker run`; después, solo `docker start`. Así los datos se conservan entre arranques; para empezar de cero, `just reset-database-develop`.
 - Se sabe que acepta conexiones con una consulta real (`docker exec ... mariadb -ubanco -pbanco banco -e 'select 1'`, en bucle). Un `ping` no vale: responde durante la inicialización temporal del contenedor, antes de crear el usuario.

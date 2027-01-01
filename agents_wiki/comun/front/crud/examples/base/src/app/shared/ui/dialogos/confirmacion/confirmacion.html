@@ -1,8 +1,8 @@
 <mlt-dialogo [titulo]="datos.titulo">
   <p>{{ datos.texto }}</p>
 
-  <mat-dialog-actions align="end">
-    <button boton type="button" [mat-dialog-close]="false">Cancelar</button>
-    <button boton type="button" [mat-dialog-close]="true">Aceptar</button>
+  <mat-dialog-actions align="end" class="l-flex l-flex--gap-2">
+    <button boton type="button" importancia="terciaria" [mat-dialog-close]="false">Cancelar</button>
+    <button boton type="button" importancia="primaria" [funcion]="datos.funcion" [mat-dialog-close]="true">Aceptar</button>
   </mat-dialog-actions>
 </mlt-dialogo>

@@ -2,48 +2,120 @@
   display: block;
 }
 
-.mensajes {
+.c-mensajes {
+  --mensajes-color-texto: var(--mlt-sys-color-texto);
+  --mensajes-color-error: var(--mlt-sys-color-error-5);
+  --mensajes-color-fondo-error: var(--mlt-sys-color-error-9);
+  --mensajes-color-warning: var(--mlt-sys-color-aviso-5);
+  --mensajes-color-fondo-warning: var(--mlt-sys-color-aviso-9);
+  --mensajes-color-info: var(--mlt-sys-color-informacion-5);
+  --mensajes-color-fondo-info: var(--mlt-sys-color-informacion-9);
+  --mensajes-width-franja: var(--mlt-sys-width-3);
+  --mensajes-border-radius: var(--mlt-sys-border-radius-1);
+  --mensajes-padding-vertical: var(--mlt-sys-padding-3);
+  --mensajes-padding-horizontal: var(--mlt-sys-padding-4);
+  --mensajes-font-size: var(--mlt-sys-font-size-3);
+  --mensajes-size-icono: var(--mlt-sys-width-5);
+  --mensajes-font-size-traza: var(--mlt-sys-font-size-1);
+  --mensajes-gap: var(--mlt-sys-margin-2);
+  --mensajes-gap-seccion: var(--mlt-sys-margin-2);
+  --mensajes-line-height: var(--mlt-sys-line-height-3);
+  --mensajes-padding-cerrar: var(--mlt-sys-padding-6);
+  --mensajes-font-weight-label: var(--mlt-sys-font-weight-2);
+  --mensajes-margin-traza: var(--mlt-sys-margin-1);
+  --mensajes-padding-traza: var(--mlt-sys-padding-2);
+  --mensajes-width-borde-traza: var(--mlt-sys-width-1);
+  --mensajes-color-borde-traza: var(--mlt-sys-color-borde-campo);
+  --mensajes-color-fondo-traza: var(--mlt-sys-color-superficie);
+  --mensajes-font-family-traza: var(--mlt-sys-font-monospace);
+
+  // Por defecto: severidad de error y botón en línea con el texto
+  --mensajes-privateState-background-color: var(--mensajes-color-fondo-error);
+  --mensajes-privateState-color-franja: var(--mensajes-color-error);
+  --mensajes-privateState-color-icono: var(--mensajes-color-error);
+  --mensajes-privateState-position: static;
+  --mensajes-privateState-vertical-align: baseline;
+
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.75rem 3rem 0.75rem 1rem;
-  border-radius: 8px;
-  background-color: var(--mat-sys-surface-container);
-  color: var(--mat-sys-on-surface);
+  gap: var(--mensajes-gap);
+  padding: var(--mensajes-padding-vertical) var(--mensajes-padding-horizontal);
+  border-left: var(--mensajes-width-franja) solid var(--mensajes-privateState-color-franja);
+  border-radius: var(--mensajes-border-radius);
+  background-color: var(--mensajes-privateState-background-color);
+  font-size: var(--mensajes-font-size);
+  line-height: var(--mensajes-line-height);
+  color: var(--mensajes-color-texto);
 
-  &__cerrar,
-  &__traza-boton {
+  &--error {
+    --mensajes-privateState-background-color: var(--mensajes-color-fondo-error);
+    --mensajes-privateState-color-franja: var(--mensajes-color-error);
+  }
+
+  &--warning {
+    --mensajes-privateState-background-color: var(--mensajes-color-fondo-warning);
+    --mensajes-privateState-color-franja: var(--mensajes-color-warning);
+  }
+
+  &--info {
+    --mensajes-privateState-background-color: var(--mensajes-color-fondo-info);
+    --mensajes-privateState-color-franja: var(--mensajes-color-info);
+  }
+
+  &__boton {
     display: inline-flex;
     align-items: center;
+    position: var(--mensajes-privateState-position);
+    // Solo mueven el botón de cerrar: en una posición static no hacen nada.
+    top: var(--mensajes-padding-vertical);
+    right: var(--mensajes-padding-horizontal);
+    vertical-align: var(--mensajes-privateState-vertical-align);
     border: 0;
     background: transparent;
     color: inherit;
     cursor: pointer;
     padding: 0;
-  }
 
-  &__cerrar {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
+    &--cerrar {
+      --mensajes-privateState-position: absolute;
+    }
+
+    &--traza {
+      --mensajes-privateState-vertical-align: middle;
+    }
   }
 
   &__seccion {
     display: flex;
-    gap: 0.75rem;
+    gap: var(--mensajes-gap-seccion);
     align-items: flex-start;
+    // Deja libre el hueco del botón de cerrar.
+    padding-right: var(--mensajes-padding-cerrar);
 
-    &--error .mensajes__icono {
-      color: var(--mat-sys-error);
+    &--error {
+      --mensajes-privateState-color-icono: var(--mensajes-color-error);
     }
 
-    &--warning .mensajes__icono {
-      color: var(--mat-sys-tertiary);
+    &--warning {
+      --mensajes-privateState-color-icono: var(--mensajes-color-warning);
     }
 
-    &--info .mensajes__icono {
-      color: var(--mat-sys-primary);
+    &--info {
+      --mensajes-privateState-color-icono: var(--mensajes-color-info);
+    }
+  }
+
+  &__icono {
+    flex: none;
+    width: var(--mensajes-size-icono);
+    height: var(--mensajes-size-icono);
+    font-size: var(--mensajes-size-icono);
+    color: var(--mensajes-privateState-color-icono);
+
+    // El icono de un botón toma el color del texto, no el de la severidad.
+    &--boton {
+      --mensajes-privateState-color-icono: currentColor;
     }
   }
 
@@ -54,16 +126,21 @@
     flex: 1;
   }
 
-  &__mensaje {
-    padding: 0.125rem 0;
+  &__label {
+    font-weight: var(--mensajes-font-weight-label);
   }
 
   &__traza {
     display: block;
     width: 100%;
     box-sizing: border-box;
-    font-family: monospace;
-    font-size: 0.75rem;
+    margin-top: var(--mensajes-margin-traza);
+    padding: var(--mensajes-padding-traza);
+    border: var(--mensajes-width-borde-traza) solid var(--mensajes-color-borde-traza);
+    border-radius: var(--mensajes-border-radius);
+    background-color: var(--mensajes-color-fondo-traza);
+    font-family: var(--mensajes-font-family-traza);
+    font-size: var(--mensajes-font-size-traza);
   }
 
   // Leído por los lectores de pantalla, no se ve.

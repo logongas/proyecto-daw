@@ -3,13 +3,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 /** Un párrafo de texto. */
 @Component({
   selector: 'mlt-texto',
-  template: '<p class="texto"><ng-content /></p>',
-  styles: `
-    .texto {
-      margin: 0;
-      font: var(--mat-sys-body-large);
-    }
-  `,
+  templateUrl: './texto.html',
+  styleUrl: './texto.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Texto {}

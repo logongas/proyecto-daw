@@ -1,0 +1,12 @@
+.c-texto {
+  --texto-color: var(--mlt-sys-color-texto);
+  --texto-font-size: var(--mlt-sys-font-size-3);
+  --texto-line-height: var(--mlt-sys-line-height-3);
+  --texto-max-width: var(--mlt-sys-max-width-3);
+
+  max-width: var(--texto-max-width);
+  margin: 0;
+  font-size: var(--texto-font-size);
+  line-height: var(--texto-line-height);
+  color: var(--texto-color);
+}

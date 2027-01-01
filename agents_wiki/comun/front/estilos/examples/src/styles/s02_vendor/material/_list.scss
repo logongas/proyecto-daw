@@ -1,0 +1,17 @@
+@use '@angular/material' as mat;
+html {
+  @include mat.list-overrides(
+    (
+      active-indicator-color: var(--mlt-sys-color-principal-blanco-6),
+      list-item-label-text-size: var(--mlt-sys-font-size-2),
+      active-indicator-shape: 0,
+      list-item-hover-state-layer-color: var(--mlt-sys-color-principal-5),
+      list-item-focus-state-layer-opacity: 0,
+      list-item-disabled-state-layer-opacity: 0,
+      list-item-disabled-label-text-color: var(--mlt-sys-color-texto-deshabilitado),
+      list-item-disabled-label-text-opacity: 100%,
+      list-item-disabled-leading-icon-color: var(--mlt-sys-color-texto-deshabilitado),
+      list-item-disabled-leading-icon-opacity: 100%,
+    )
+  );
+}

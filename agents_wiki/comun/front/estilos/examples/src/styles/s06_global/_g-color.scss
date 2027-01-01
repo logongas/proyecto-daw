@@ -1,0 +1,23 @@
+@use 'sass:list';
+@use 'sass:map';
+@use '../s01_utilities' as u;
+
+$nombres: ();
+
+@each $nombre, $gama in u.$colores-semanticos {
+  @for $i from 1 through list.length(map.get(u.$colores, $gama)) {
+    $nombres: list.append($nombres, '#{$nombre}-#{$i}');
+  }
+}
+
+@each $rol, $tono in u.$colores-rol {
+  $nombres: list.append($nombres, $rol);
+}
+
+@each $propiedad in (color, background-color) {
+  @each $nombre in $nombres {
+    .g--#{$propiedad}-#{$nombre} {
+      #{$propiedad}: var(--mlt-sys-color-#{$nombre}) !important;
+    }
+  }
+}

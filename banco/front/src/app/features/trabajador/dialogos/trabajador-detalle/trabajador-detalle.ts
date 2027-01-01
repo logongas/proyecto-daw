@@ -5,6 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { mensajesError } from '../../../../api/api';
 import { TrabajadorApi } from '../../../../api/trabajador/trabajador-api';
+import { Boton } from '../../../../shared/ui/componentes/boton/boton';
 import { Dialogo } from '../../../../shared/ui/componentes/dialogo/dialogo';
 import { Mensajes } from '../../../../shared/ui/componentes/mensajes/mensajes';
 import { Recurso } from '../../../../shared/ui/componentes/recurso/recurso';
@@ -20,7 +21,7 @@ export interface DatosTrabajadorDetalle {
 }
 
 @Component({
-  imports: [Dialogo, Recurso, Mensajes, TrabajadorFormulario],
+  imports: [Boton, Dialogo, Recurso, Mensajes, TrabajadorFormulario],
   templateUrl: './trabajador-detalle.html',
 })
 export class TrabajadorDetalle {
@@ -75,7 +76,7 @@ export class TrabajadorDetalle {
   async borrar(): Promise<void> {
     const trabajador = this.trabajador();
     const titulo = `¿Borrar a ${trabajador.nombre} ${trabajador.apellidos}?`;
-    if (!(await this.confirmacion.open({ titulo }, 'Se borrará el trabajador. Esto no se puede deshacer.'))) {
+    if (!(await this.confirmacion.open({ titulo, funcion: 'peligrosa' }, 'Se borrará el trabajador. Esto no se puede deshacer.'))) {
       return;
     }
     this.trabajadorApi.borrar(this.id()!).subscribe({

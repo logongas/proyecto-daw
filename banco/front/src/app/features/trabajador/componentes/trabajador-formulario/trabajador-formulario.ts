@@ -48,10 +48,7 @@ const reglas: ReglasFormulario<TrabajadorFormularioValor> = {
   selector: 'mlt-trabajador-formulario',
   imports: [FormField, CampoEdicion, CampoLectura],
   templateUrl: './trabajador-formulario.html',
-  styles: `
-    :host { display: flex; flex-direction: column; gap: 1rem; }
-    .nota { margin: 0; font: var(--mat-sys-body-small); color: var(--mat-sys-on-surface-variant); }
-  `,
+  styleUrl: './trabajador-formulario.scss',
 })
 export class TrabajadorFormulario implements Validable {
   private readonly injector = inject(Injector);

@@ -1,0 +1,46 @@
+{
+  "sesiones": [
+    {
+      "tipo": "aplicar",
+      "sitio": "sandbox",
+      "inicio": "2026-12-31T17:56:35+00:00",
+      "fin": "2026-12-31T18:59:18+00:00",
+      "duracion": 3763,
+      "modelos": {
+        "claude-sonnet-5-6": {
+          "entrada": 814,
+          "salida": 423635,
+          "cache_leida": 34375020,
+          "cache_escrita": 4072989,
+          "coste": 18.164474499999994
+        }
+      },
+      "total": {
+        "tokens": 38872458,
+        "coste": 18.164474
+      }
+    },
+    {
+      "tipo": "reparar",
+      "sitio": "sandbox",
+      "inicio": "2026-12-31T18:59:36+00:00",
+      "fin": "2026-12-31T19:00:25+00:00",
+      "duracion": 49,
+      "modelos": {
+        "claude-sonnet-5-6": {
+          "entrada": 20,
+          "salida": 4024,
+          "cache_leida": 551917,
+          "cache_escrita": 68163,
+          "coste": 0.3681237
+        }
+      },
+      "total": {
+        "tokens": 624124,
+        "coste": 0.368124
+      },
+      "tests": "fallan"
+    }
+  ],
+  "duracion": 3812
+}

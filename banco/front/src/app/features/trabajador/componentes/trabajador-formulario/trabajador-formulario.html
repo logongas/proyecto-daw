@@ -1,11 +1,15 @@
-@if (modo() === 'edit') {
-  <mlt-campo-lectura etiqueta="Fecha de alta" [valor]="valor().fechaAlta" />
-}
-<mlt-campo-edicion etiqueta="Nombre" [formField]="formulario().nombre" />
-<mlt-campo-edicion etiqueta="Apellidos" [formField]="formulario().apellidos" />
-<mlt-campo-edicion etiqueta="DNI" [formField]="formulario().dni" />
-<mlt-campo-edicion etiqueta="Email" tipo="email" [formField]="formulario().email" />
-<mlt-campo-edicion etiqueta="Contraseña" tipo="password" autocompletado="new-password" [formField]="formulario().contrasena" />
-@if (modo() === 'edit') {
-  <p class="nota">Déjala vacía para no cambiarla</p>
-}
+<div class="c-trabajador-formulario">
+  @if (modo() === 'edit') {
+    <mlt-campo-lectura etiqueta="Fecha de alta" [valor]="valor().fechaAlta" />
+  }
+  <mlt-campo-edicion etiqueta="Nombre" [formField]="formulario().nombre" />
+  <mlt-campo-edicion etiqueta="Apellidos" [formField]="formulario().apellidos" />
+  <mlt-campo-edicion etiqueta="DNI" [formField]="formulario().dni" />
+  <mlt-campo-edicion etiqueta="Email" tipo="email" [formField]="formulario().email" />
+  <div class="c-trabajador-formulario__campo">
+    <mlt-campo-edicion etiqueta="Contraseña" tipo="password" autocompletado="new-password" [formField]="formulario().contrasena" />
+    @if (modo() === 'edit') {
+      <p class="c-trabajador-formulario__nota">Déjala vacía para no cambiarla</p>
+    }
+  </div>
+</div>

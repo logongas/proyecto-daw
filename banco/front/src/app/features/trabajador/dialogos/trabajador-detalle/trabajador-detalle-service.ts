@@ -21,7 +21,7 @@ export class TrabajadorDetalleService {
     };
     const ref = this.dialog.open<TrabajadorDetalle, DatosTrabajadorDetalle, boolean>(TrabajadorDetalle, {
       data: datos,
-      width: '32rem',
+      width: 'var(--mlt-sys-max-width-2)',
       maxWidth: '90vw',
     });
     return (await firstValueFrom(ref.afterClosed())) ?? false;

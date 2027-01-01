@@ -5,8 +5,8 @@ import { MatProgressBar } from '@angular/material/progress-bar';
 @Component({
   selector: 'mlt-cargando',
   imports: [MatProgressBar],
-  template: '<mat-progress-bar mode="indeterminate" aria-label="Cargando" />',
-  styles: ':host { display: block; width: 100%; }',
+  templateUrl: './cargando.html',
+  styleUrl: './cargando.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Cargando {}

@@ -1,6 +1,64 @@
-// Las opciones que aún no funcionan: en gris y sin reaccionar.
-.menu-lateral__opcion--desactivada {
-  opacity: 0.38;
-  cursor: default;
-  pointer-events: none;
+@use '@angular/material' as mat;
+
+.c-menu-lateral {
+  --menu-lateral-color-opcion: var(--mlt-sys-color-texto-secundario);
+  --menu-lateral-color-activa: var(--mlt-sys-color-principal-5);
+  --menu-lateral-color-franja: var(--mlt-sys-color-principal-5);
+  --menu-lateral-color-foco: var(--mlt-sys-color-principal-5);
+  --menu-lateral-font-weight-opcion: var(--mlt-sys-font-weight-1);
+  --menu-lateral-font-weight-activa: var(--mlt-sys-font-weight-2);
+  --menu-lateral-width-franja: var(--mlt-sys-width-3);
+  --menu-lateral-width-foco: var(--mlt-sys-width-2);
+  --menu-lateral-duration: var(--mlt-sys-duration-1);
+
+  &__opcion {
+    --menu-lateral-privateState-color: var(--menu-lateral-color-opcion);
+    --menu-lateral-privateState-font-weight: var(--menu-lateral-font-weight-opcion);
+    --menu-lateral-privateState-box-shadow: none;
+    --menu-lateral-privateState-cursor: pointer;
+    --menu-lateral-privateState-pointer-events: auto;
+    --menu-lateral-privateState-outline-style: none;
+
+    // El color de las desactivadas lo pone el tema de Material, con sus propios tokens.
+    @include mat.list-overrides(
+      (
+        list-item-label-text-color: var(--menu-lateral-privateState-color),
+        list-item-hover-label-text-color: var(--menu-lateral-privateState-color),
+        list-item-focus-label-text-color: var(--menu-lateral-privateState-color),
+        list-item-leading-icon-color: var(--menu-lateral-privateState-color),
+        list-item-hover-leading-icon-color: var(--menu-lateral-privateState-color),
+        list-item-label-text-weight: var(--menu-lateral-privateState-font-weight),
+      )
+    );
+
+    // Un <button> («Salir») centraría su texto.
+    text-align: start;
+    transition: background-color var(--menu-lateral-duration);
+    box-shadow: var(--menu-lateral-privateState-box-shadow);
+    cursor: var(--menu-lateral-privateState-cursor);
+    pointer-events: var(--menu-lateral-privateState-pointer-events);
+
+    // Con más especificidad que el `outline: 0` de Material en `:focus`, que si no tapa el anillo.
+    .c-menu-lateral & {
+      outline: var(--menu-lateral-width-foco) var(--menu-lateral-privateState-outline-style)
+        var(--menu-lateral-color-foco);
+      outline-offset: calc(-1 * var(--menu-lateral-width-foco));
+    }
+
+    &--activa {
+      --menu-lateral-privateState-color: var(--menu-lateral-color-activa);
+      --menu-lateral-privateState-font-weight: var(--menu-lateral-font-weight-activa);
+      --menu-lateral-privateState-box-shadow: inset var(--menu-lateral-width-franja) 0 0
+        var(--menu-lateral-color-franja);
+    }
+
+    &--desactivada {
+      --menu-lateral-privateState-cursor: default;
+      --menu-lateral-privateState-pointer-events: none;
+    }
+
+    &:focus-visible {
+      --menu-lateral-privateState-outline-style: solid;
+    }
+  }
 }

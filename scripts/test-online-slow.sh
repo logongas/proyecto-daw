@@ -10,5 +10,5 @@ puerto_ocupado "$front_port" || { echo "El front no está arrancado: lanza antes
 salida=$(mktemp -d)
 trap 'rm -rf "$salida"' EXIT
 cd "$raiz/banco/front"   # la carpeta del playwright.config.ts
-[ -d node_modules ] || instalar_front
+[ -d node_modules ] || instalar_pnpm
 E2E_BASE_URL="$front_url" PLAYWRIGHT_HTML_OPEN=never pnpm exec playwright test --output="$salida"

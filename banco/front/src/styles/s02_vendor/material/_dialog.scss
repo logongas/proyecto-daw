@@ -1,0 +1,11 @@
+@use '@angular/material' as mat;
+html {
+  @include mat.dialog-overrides(
+    (
+      container-elevation-shadow: var(--mlt-sys-shadow-5),
+      subhead-size: var(--mlt-sys-font-size-5),
+      headline-padding: 0,
+      actions-padding: 0,
+    )
+  );
+}

@@ -18,21 +18,21 @@ Este tema se apoya en [la arquitectura del front](../arquitectura.md) (carpetas,
   - [api/producto/producto.model.ts](examples/producto/src/app/api/producto/producto.model.ts), [producto-api.ts](examples/producto/src/app/api/producto/producto-api.ts) y [producto-api.spec.ts](examples/producto/src/app/api/producto/producto-api.spec.ts): el modelo, las consultas y operaciones de `ProductoController` y su test.
   - [features/producto/paginas/producto.routes.ts](examples/producto/src/app/features/producto/paginas/producto.routes.ts): la ruta del listado.
   - [producto-tabla.ts](examples/producto/src/app/features/producto/componentes/producto-tabla/producto-tabla.ts), [.html](examples/producto/src/app/features/producto/componentes/producto-tabla/producto-tabla.html) y [.spec.ts](examples/producto/src/app/features/producto/componentes/producto-tabla/producto-tabla.spec.ts): la tabla de productos, con sus columnas.
-  - [producto-formulario.ts](examples/producto/src/app/features/producto/componentes/producto-formulario/producto-formulario.ts), [.html](examples/producto/src/app/features/producto/componentes/producto-formulario/producto-formulario.html) y [.spec.ts](examples/producto/src/app/features/producto/componentes/producto-formulario/producto-formulario.spec.ts): los campos del producto, el tipo de su valor y sus validaciones por acción, que aplica él (`Validable`).
+  - [producto-formulario.ts](examples/producto/src/app/features/producto/componentes/producto-formulario/producto-formulario.ts), [.html](examples/producto/src/app/features/producto/componentes/producto-formulario/producto-formulario.html), [.scss](examples/producto/src/app/features/producto/componentes/producto-formulario/producto-formulario.scss) y [.spec.ts](examples/producto/src/app/features/producto/componentes/producto-formulario/producto-formulario.spec.ts): los campos del producto, el tipo de su valor y sus validaciones por acción, que aplica él (`Validable`).
   - [producto-listado.ts](examples/producto/src/app/features/producto/paginas/producto-listado/producto-listado.ts), [.html](examples/producto/src/app/features/producto/paginas/producto-listado/producto-listado.html) y [.spec.ts](examples/producto/src/app/features/producto/paginas/producto-listado/producto-listado.spec.ts): el listado.
   - [producto-detalle.ts](examples/producto/src/app/features/producto/dialogos/producto-detalle/producto-detalle.ts), [.html](examples/producto/src/app/features/producto/dialogos/producto-detalle/producto-detalle.html), [.spec.ts](examples/producto/src/app/features/producto/dialogos/producto-detalle/producto-detalle.spec.ts) y [producto-detalle-service.ts](examples/producto/src/app/features/producto/dialogos/producto-detalle/producto-detalle-service.ts): el detalle en diálogo y su servicio.
 - [examples/base/](examples/base/): **lo que tiene que existir antes de generar el primer CRUD** de una aplicación, entero (ver [Qué hay que tener antes](#qué-hay-que-tener-antes)).
 
 ## Qué hay que tener antes
 
-Las plantillas importan de estos ficheros, comunes a todos los CRUD de una aplicación. Si la aplicación aún no los tiene, se copian **una sola vez** de [examples/base/](examples/base/src/app/) (con la misma estructura que en la app, bajo `src/app/`). El script `generar-crud.sh` se niega a generar si faltan:
+Las plantillas importan ficheros comunes a todos los CRUD de una aplicación. Si la aplicación aún no los tiene, se ponen **una sola vez**: primero los estilos y el botón, como dice [Estilos](../estilos/TEMA.md#montarlo-en-una-aplicación-nueva), y el resto se copia de [examples/base/](examples/base/src/app/) (con la misma estructura que en la app, bajo `src/app/`). El script `generar-crud.sh` se niega a generar si falta lo básico de `util/`, `api/` y `shared/ui/`:
 
 | Dónde | Qué | Para qué |
 |-------|-----|----------|
 | `util/` | [`result-message.ts`](examples/base/src/app/util/result-message.ts), [`api-response.ts`](examples/base/src/app/util/api-response.ts), [`formulario.ts`](examples/base/src/app/util/formulario.ts) (con su [spec](examples/base/src/app/util/formulario.spec.ts)), [`fecha.ts`](examples/base/src/app/util/fecha.ts) (con su [spec](examples/base/src/app/util/fecha.spec.ts)) | Los tipos del envoltorio, `ModoFormulario`, `AccionCrud`, `Validable`, `validarFormulario()`, `mensajesFormulario()` y `formatearFecha()` |
 | `api/` | [`api.ts`](examples/base/src/app/api/api.ts) (con su [spec](examples/base/src/app/api/api.spec.ts)) | `apiUrl()`, `API_BASE_URL` y `mensajesError()` |
-| `shared/ui/` | [`componentes/`](examples/base/src/app/shared/ui/componentes/) (`boton`, `campo-edicion`, `campo-lectura`, `cargando`, `dialogo`, `mensajes`, `recurso`, `tabla` con `columna`, `texto`, `titulo`), [`layout/pagina/`](examples/base/src/app/shared/ui/layout/pagina/pagina.ts) y [`dialogos/confirmacion/`](examples/base/src/app/shared/ui/dialogos/confirmacion/) | Los `mlt-*` que usan el listado y el detalle. Su API (entradas, salidas, qué proyectan) está en [shared/ui](../arquitectura.md#ui) |
-| `styles/s04_components/` | [`_boton.scss`](examples/base/src/styles/s04_components/_boton.scss), enlazado desde `components` en `styles.scss` | El aspecto de `<button boton>`: es CSS global y no se importa en ningún componente |
+| `shared/ui/` | [`componentes/`](examples/base/src/app/shared/ui/componentes/) (`campo-edicion`, `campo-lectura`, `cargando`, `dialogo`, `mensajes`, `recurso`, `tabla` con `columna`, `texto`, `titulo`), [`layout/pagina/`](examples/base/src/app/shared/ui/layout/pagina/pagina.ts) y [`dialogos/confirmacion/`](examples/base/src/app/shared/ui/dialogos/confirmacion/) | Los `mlt-*` que usan el listado y el detalle. Su API (entradas, salidas, qué proyectan) está en [shared/ui](../arquitectura.md#ui) |
+| `styles/` y `shared/ui/componentes/boton/` | Los del tema [Estilos](../estilos/TEMA.md), que no están en `examples/base/` | Los tokens, el tema de Material, los layouts (`l-flex`) y el botón `<button boton>`, que cada componente pone en sus `imports` |
 | Proyecto | Angular 22 con Angular Material, `zoneless`, Vitest y el prefijo `mlt` | Ver [Crear el proyecto](../arquitectura.md#crear-el-proyecto) |
 | `app.routes.ts` | Un marco con `<router-outlet />` donde colgar la ruta del CRUD | Ver [Rutas](../arquitectura.md#rutas) |
 | `app.config.ts` | `provideHttpClient(...)` (con el `authInterceptor` si hay sesión) | Los CRUD usan `HttpClient` y `httpResource` |
@@ -61,7 +61,7 @@ src/app/
       ├─ producto-tabla/                  las columnas: mlt-producto-tabla
       │  └─ producto-tabla.ts / .html / .spec.ts
       └─ producto-formulario/             los campos, ProductoFormularioValor y validar(accion)
-         └─ producto-formulario.ts / .html / .spec.ts
+         └─ producto-formulario.ts / .html / .scss / .spec.ts
 ```
 
 La página y el diálogo no escriben las columnas ni los campos: colocan la tabla y el formulario de la entidad, que cualquier otra pantalla puede reutilizar (ADR-06 de [ADR.md](ADR.md)). Cómo se nombran estos componentes, y la `ficha` y las variantes que se crean cuando otra pantalla las necesita, está en [Componentes de una entidad](../arquitectura.md#componentes-de-una-entidad).
@@ -70,18 +70,21 @@ Lo común (`util/`, `api/api.ts`, `shared/ui/`, incluida la confirmación) se cr
 
 ## Reglas de pantalla
 
+El aspecto de las pantallas (botones, formularios, tablas, diálogos y estados) es el del tema [Diseño gráfico](../diseno-grafico/TEMA.md), y antes de dar una por hecha se pasa su repaso final.
+
 Valen para todo CRUD. **Los textos concretos (títulos, etiquetas, mensajes de validación, la pregunta del borrado), el orden de los campos y de las columnas, el orden del listado y los datos de solo lectura los fija la especificación de cada CRUD**, normalmente con un wireframe: los de las plantillas y los ejemplos son solo de ejemplo y se sustituyen al pie de la letra por los de la especificación.
 
-- **Listado**: `mlt-pagina` con `mlt-titulo` (con su icono de Material) y el botón «Nuevo <entidad>»; la tabla de la entidad (`mlt-<entidad>-tabla pulsable`) dentro de un `mlt-recurso`, que muestra los `messages` de la consulta. En la tabla de la entidad, cada columna es un `mlt-columna` de `mlt-tabla` con su `campo` y su `titulo`: `destacada` pone en negrita la que identifica la fila, `numerico` alinea a la derecha los importes y `fecha` enseña un `yyyy-MM-dd` como `dd/MM/yyyy`. El orden, el buscador y la paginación los fija la especificación.
+- **Listado**: `mlt-pagina` con `mlt-titulo` (con su icono de Material) y, dentro de él para que salga a la derecha del título, el botón «Nuevo <entidad>» (primaria, función normal); la tabla de la entidad (`mlt-<entidad>-tabla pulsable`) dentro de un `mlt-recurso`, que muestra los `messages` de la consulta. En la tabla de la entidad, cada columna es un `mlt-columna` de `mlt-tabla` con su `campo` y su `titulo`: `destacada` resalta en seminegrita (`--mlt-sys-font-weight-2`) la que identifica la fila, `numerico` alinea a la derecha los importes y `fecha` enseña un `yyyy-MM-dd` como `dd/MM/yyyy`. El orden, el buscador y la paginación los fija la especificación.
 - **Detalle**: siempre un diálogo encima del listado, sin ruta propia, tanto para crear como al pulsar una fila (ADR-01 de [ADR.md](ADR.md)). Dos modos: `new` (sin `id`) y `edit` (con `id`), del tipo `ModoFormulario` de `util/formulario.ts` (ADR-08 de [ADR.md](ADR.md)). El modo es el estado de la pantalla: decide qué se carga, qué se enseña y qué botones hay, no las validaciones.
   - Título: «Nuevo <entidad>» en new y «Editar <entidad>» en edit.
   - new: campos vacíos; botones «Cancelar» y «Guardar».
-  - edit: vuelve a leer la entidad de la API al abrirse; botones «Cancelar», «Guardar» y «Borrar». Los campos calculados (fecha de alta) salen solo en edit y de solo lectura, con `mlt-campo-lectura`, en el sitio que diga el wireframe (a menudo encima de los editables).
+  - edit: vuelve a leer la entidad de la API al abrirse; botones «Borrar», «Cancelar» y «Guardar». Los campos calculados (fecha de alta) salen solo en edit y de solo lectura, con `mlt-campo-lectura`, en el sitio que diga el wireframe (a menudo encima de los editables).
+  - Los botones van al final, en este orden y con este aspecto: «Borrar» (terciaria peligrosa, separado a la izquierda), «Cancelar» (terciaria) y «Guardar» (primaria).
   - «Cancelar» cierra sin guardar. «Guardar» es uno solo: guarda (alta o modificación) y, si va bien, cierra y el listado se recarga, sin ningún mensaje.
   - Un `mlt-mensajes` abajo, junto a los botones, con las validaciones de Angular y de la API en el mismo formato. **No se valida mientras se escribe**: todos los mensajes salen al pulsar el botón, los del cliente igual que los del servidor. Si algo falla, el diálogo sigue abierto y lo escrito se conserva.
-  - **El diálogo no depende de su contenido para su ancho**: el servicio que lo abre fija `width` (`'32rem'`) y `maxWidth: '90vw'`, y `mlt-campo-edicion` pone su `mat-form-field` al 100 % del contenedor. Sin eso los campos miden lo que Material decida (unos 210 px) y un texto largo (un email) sale cortado. Eso solo se ve **en el navegador**, no en los tests: ver [Probar en el navegador](#probar-en-el-navegador).
-- **Borrar**: pide antes confirmación con el diálogo común de confirmación (encima del detalle). La confirmación es solo una pregunta, con «Cancelar» y «Aceptar» (con `gap` entre los botones de `mat-dialog-actions`), se cierra con cualquiera de los dos y no lleva `mlt-mensajes`. Si el borrado va bien, se cierra el detalle y el listado se recarga; si falla (por ejemplo, una regla de negocio del borrado), el mensaje sale en el `mlt-mensajes` del detalle, que sigue abierto.
-- **Una nota o ayuda bajo un campo** («Déjala vacía para no cambiarla») no tiene componente: es un `<p class="nota">` en la plantilla del formulario de la entidad, junto al campo, con un `styles` propio del componente (`.nota { margin: 0; font: var(--mat-sys-body-small); color: var(--mat-sys-on-surface-variant); }`). Si se repite en varias pantallas, se convierte en un componente `mlt-nota` de `shared/ui`.
+  - **El diálogo no depende de su contenido para su ancho**: el servicio que lo abre fija `width` (`'var(--mlt-sys-max-width-2)'`) y `maxWidth: '90vw'`, y `mlt-campo-edicion` pone su `mat-form-field` al 100 % del contenedor. Sin eso los campos miden lo que Material decida (unos 210 px) y un texto largo (un email) sale cortado. Eso solo se ve **en el navegador**, no en los tests: ver [Probar en el navegador](#probar-en-el-navegador).
+- **Borrar**: pide antes confirmación con el diálogo común de confirmación (encima del detalle). La confirmación es solo una pregunta, con «Cancelar» (terciaria) y «Aceptar» (primaria peligrosa, porque se pide con `funcion: 'peligrosa'`), se cierra con cualquiera de los dos y no lleva `mlt-mensajes`. Si el borrado va bien, se cierra el detalle y el listado se recarga; si falla (por ejemplo, una regla de negocio del borrado), el mensaje sale en el `mlt-mensajes` del detalle, que sigue abierto.
+- **Una nota o ayuda bajo un campo** («Déjala vacía para no cambiarla») no tiene componente: va con su campo en un `<div class="c-<entidad>-formulario__campo">`, como un `<p class="c-<entidad>-formulario__nota">`, y sus estilos en el `.scss` del formulario de la entidad (la plantilla los trae comentados). Si se repite en varias pantallas, se convierte en un componente `mlt-nota` de `shared/ui`.
 
 Todas las pantallas, salvo las confirmaciones, enseñan sus mensajes solo en un `mlt-mensajes` ([mlt-mensajes](../arquitectura.md#mlt-mensajes)), nunca junto a cada campo.
 
@@ -167,7 +170,7 @@ export function validarFormulario<T>(modelo: WritableSignal<T>, esquema: Schema<
 ## shared/ui: mlt-campo-edicion y la confirmación
 
 - `mlt-campo-edicion` implementa `FormValueControl<string>` de Signal Forms, para enlazarse con `[formField]` desde `features/` (así `features/` no usa Material): `<mlt-campo-edicion etiqueta="Nombre" [formField]="formulario.nombre" />`. Con `tipo="email"` o `tipo="password"` (con el botón de ver la contraseña) cambia el `type` del `input`. Su entrada `autocompletado` es el atributo `autocomplete` del `input` y por defecto vale `off`, para que el navegador no rellene un formulario del CRUD con las credenciales guardadas del login; el login usa `autocompletado="username"` y `"current-password"`. No enseña errores junto al campo (`mlt-mensajes` es el único sitio) y su `mat-form-field` ocupa el 100 % del ancho.
-- `shared/ui/dialogos/confirmacion/`: el componente `Confirmacion` (marco `mlt-dialogo`, el texto de la pregunta, «Cancelar» y «Aceptar» con `[mat-dialog-close]`, `role: 'alertdialog'`, sin `mlt-mensajes`) y `ConfirmacionService.open(config: ConfiguracionDialogo, texto: string): Promise<boolean>`: `true` solo con «Aceptar»; «Cancelar», × o Escape dan `false` (pulsar fuera no cierra). Es genérico: sirve para cualquier acción que haya que confirmar, no solo para borrar.
+- `shared/ui/dialogos/confirmacion/`: el componente `Confirmacion` (marco `mlt-dialogo`, el texto de la pregunta, «Cancelar» (terciaria) y «Aceptar» (primaria) con `[mat-dialog-close]`, `role: 'alertdialog'`, sin `mlt-mensajes`) y `ConfirmacionService.open(config, texto): Promise<boolean>`, donde `config` es un `ConfiguracionDialogo` con `funcion` opcional (`'normal'`, por defecto, o `'peligrosa'`), que es la de «Aceptar»: `true` solo con «Aceptar»; «Cancelar», × o Escape dan `false` (pulsar fuera no cierra). Es genérico: sirve para cualquier acción que haya que confirmar, no solo para borrar.
 
 **Campos que no son texto** (números, fechas, desplegables, casillas): todavía no hay componente para ellos, porque `mlt-campo-edicion` es `FormValueControl<string>`. El primer CRUD que los necesite crea en `shared/ui/componentes/` un componente `mlt-*` que implemente `FormValueControl<T>` con su tipo (con su `.spec.ts`), y lo documenta aquí. Mientras tanto, un número o una fecha en un formulario es un texto con su validador (`pattern`).
 
@@ -205,8 +208,9 @@ export class ProductoListado {
 
 ```html
 <mlt-pagina>
-  <mlt-titulo tamanyo-xl titulo="Productos" icono="inventory_2" />
-  <button boton (click)="abrir()">Nuevo producto</button>
+  <mlt-titulo tamanyo-xl titulo="Productos" icono="inventory_2">
+    <button boton importancia="primaria" (click)="abrir()">Nuevo producto</button>
+  </mlt-titulo>
 
   <mlt-recurso [recurso]="recursoListado">
     <mlt-producto-tabla pulsable (filaPulsada)="abrir($event)" />
@@ -256,7 +260,7 @@ export class ProductoDetalleService {
     };
     const ref = this.dialog.open<ProductoDetalle, DatosProductoDetalle, boolean>(ProductoDetalle, {
       data: datos,
-      width: '32rem',
+      width: 'var(--mlt-sys-max-width-2)',
       maxWidth: '90vw',
     });
     return (await firstValueFrom(ref.afterClosed())) ?? false;
@@ -312,7 +316,7 @@ export class ProductoDetalle {
 }
 ```
 
-La plantilla: `mlt-dialogo` con `datos.titulo`; en modo edit, el formulario de la entidad dentro de un `mlt-recurso` con `recurso` (la carga y sus `messages`); en modo new, el formulario directamente. Abajo, `mlt-mensajes [mensajes]="mensajes()"` y los botones «Cancelar», «Guardar» y, solo en edit, «Borrar»:
+La plantilla: `mlt-dialogo` con `datos.titulo`; en modo edit, el formulario de la entidad dentro de un `mlt-recurso` con `recurso` (la carga y sus `messages`); en modo new, el formulario directamente. Abajo, `mlt-mensajes [mensajes]="mensajes()"` y los botones, «Borrar» (solo en edit), «Cancelar» y «Guardar», con `Boton` en los `imports`:
 
 ```html
 <!-- producto-detalle.html -->
@@ -326,11 +330,18 @@ La plantilla: `mlt-dialogo` con `datos.titulo`; en modo edit, el formulario de l
   }
 
   <mlt-mensajes [mensajes]="mensajes()" />
-  <!-- los botones -->
+
+  <div class="l-flex l-flex--justify-content-flex-end l-flex--gap-2">
+    @if (modo === 'edit') {
+      <button boton type="button" class="l-flex__area--margin-right-auto" funcion="peligrosa" importancia="terciaria" (click)="borrar()">Borrar</button>
+    }
+    <button boton type="button" importancia="terciaria" (click)="cancelar()">Cancelar</button>
+    <button boton type="button" importancia="primaria" (click)="guardar()">Guardar</button>
+  </div>
 </mlt-dialogo>
 ```
 
-Los campos están en el formulario de la entidad, `componentes/producto-formulario/` (ADR-06 de [ADR.md](ADR.md)). No crea el formulario: lo recibe en `formulario`, con `modo`, y su `.ts` exporta también el tipo del valor. Implementa `Validable` (`util/formulario.ts`): las reglas, un esquema por acción, son privadas del fichero y las aplica él con `validar(accion)` (ADR-07). Los campos calculados (fecha de alta) solo salen en edit, con `mlt-campo-lectura`, leídos del valor del formulario (son opcionales en el modelo y no tienen un `FieldTree` seguro). Cada campo editable es un `mlt-campo-edicion [formField]`. Su `:host` es una columna con `gap: 1rem`, para que los campos se vean igual dentro y fuera del `mlt-recurso`:
+Los campos están en el formulario de la entidad, `componentes/producto-formulario/` (ADR-06 de [ADR.md](ADR.md)). No crea el formulario: lo recibe en `formulario`, con `modo`, y su `.ts` exporta también el tipo del valor. Implementa `Validable` (`util/formulario.ts`): las reglas, un esquema por acción, son privadas del fichero y las aplica él con `validar(accion)` (ADR-07). Los campos calculados (fecha de alta) solo salen en edit, con `mlt-campo-lectura`, leídos del valor del formulario (son opcionales en el modelo y no tienen un `FieldTree` seguro). Cada campo editable es un `mlt-campo-edicion [formField]`. Su `.scss` pone los campos en una columna (`c-<entidad>-formulario`, separados con `--mlt-sys-margin-4`), para que se vean igual dentro y fuera del `mlt-recurso`:
 
 ```typescript
 // producto-formulario.ts
@@ -349,7 +360,7 @@ const reglas: ReglasFormulario<ProductoFormularioValor> = { crear: comunes, modi
   selector: 'mlt-producto-formulario',
   imports: [FormField, CampoEdicion, CampoLectura],
   templateUrl: './producto-formulario.html',
-  styles: ':host { display: flex; flex-direction: column; gap: 1rem; }',
+  styleUrl: './producto-formulario.scss',
 })
 export class ProductoFormulario implements Validable {
   private readonly injector = inject(Injector);
@@ -367,11 +378,28 @@ export class ProductoFormulario implements Validable {
 
 ```html
 <!-- producto-formulario.html -->
-@if (modo() === 'edit') {
-  <mlt-campo-lectura etiqueta="Fecha de alta" [valor]="valor().fechaAlta" />
+<div class="c-producto-formulario">
+  @if (modo() === 'edit') {
+    <mlt-campo-lectura etiqueta="Fecha de alta" [valor]="valor().fechaAlta" />
+  }
+  <mlt-campo-edicion etiqueta="Nombre" [formField]="formulario().nombre" />
+  <mlt-campo-edicion etiqueta="Descripción" [formField]="formulario().descripcion" />
+</div>
+```
+
+```scss
+// producto-formulario.scss
+:host {
+  display: block;
 }
-<mlt-campo-edicion etiqueta="Nombre" [formField]="formulario().nombre" />
-<mlt-campo-edicion etiqueta="Descripción" [formField]="formulario().descripcion" />
+
+.c-producto-formulario {
+  --producto-formulario-gap: var(--mlt-sys-margin-4);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--producto-formulario-gap);
+}
 ```
 
 El flujo:
@@ -404,7 +432,7 @@ Un campo que solo se manda (la contraseña) es opcional en el modelo (`contrasen
 
 1. El tipo del valor del formulario, en el componente del formulario, lo hace obligatorio: `export type UsuarioFormularioValor = Usuario & { contrasena: string }`. Sin eso, `ng build` falla en `[formField]="formulario.contrasena"` con «Cannot invoke an object which is possibly 'undefined'».
 2. El `linkedSignal` del detalle lo fuerza a vacío al final: `() => ({ nombre: '', ...this.recurso.value()?.data, contrasena: '' })`. Sale siempre vacío, también en edit, porque la API no lo devuelve.
-3. En la plantilla del formulario es un `mlt-campo-edicion` con `tipo="password"` y `autocompletado="new-password"` (o `tipo="email"` para un email). Sin `new-password`, Chrome rellena el email y la contraseña con los del usuario conectado al dar de alta, porque ignora `autocomplete="off"` en las contraseñas. Si hay una nota («Déjala vacía para no cambiarla»), un `<p class="nota">` solo en edit (`modo() === 'edit'`).
+3. En la plantilla del formulario es un `mlt-campo-edicion` con `tipo="password"` y `autocompletado="new-password"` (o `tipo="email"` para un email). Sin `new-password`, Chrome rellena el email y la contraseña con los del usuario conectado al dar de alta, porque ignora `autocomplete="off"` en las contraseñas. Si hay una nota («Déjala vacía para no cambiarla»), la [nota bajo el campo](#reglas-de-pantalla), solo en edit (`modo() === 'edit'`).
 
 Los tests comprueban que en edit el campo sale vacío (el modelo y el `input[type="password"].value`), que en edit con el campo vacío sí guarda y manda `''`, que un valor demasiado corto no deja guardar y, en `validar()`, que vacío es un error en `crear` y no en `modificar`.
 
@@ -418,13 +446,13 @@ Cada CRUD lleva estos cinco `.spec.ts`, cada uno con su plantilla:
 - **`<entidad>-listado.spec.ts`**: la tabla enseña lo que devuelve la API (las columnas ya las prueba la tabla); pulsar una fila abre el detalle con su `id`; «Nuevo» lo abre sin `id`; si el detalle devuelve `true`, recarga el listado, y si devuelve `false`, no.
 - **`<entidad>-detalle.spec.ts`**: título y botones de cada modo; new empieza con todos los campos vacíos (`''`, no `undefined`) y no hace ninguna petición; en edit carga la entidad y los campos calculados; **todo vacío da exactamente la lista de mensajes de la especificación, en el orden de los campos**; el formulario enlazado no lleva reglas (con todo vacío es válido y no hay mensajes hasta pulsar «Guardar», y sigue válido después de una validación que falla); tras corregir los campos, «Guardar» borra los mensajes de la pulsación anterior y hace la petición una sola vez; un `it.each` por los demás validadores (cada uno da su único mensaje y no llama a la API); las reglas que solo son de una acción se prueban en el modo que hace esa acción; «Guardar» llama a `crear` en new y a `modificar` en edit y, si va bien, cierra con `true`; si la API falla, muestra sus mensajes y no cierra ni pierde lo escrito; «Borrar» no borra si la confirmación da `false`, y si da `true` borra y cierra con `true` (con la pregunta de la especificación); si el borrado falla, muestra sus mensajes y no cierra; «Cancelar» cierra con `false`.
 
-Comandos: `pnpm exec ng test --watch=false` y `pnpm exec ng build`; las órdenes de la aplicación están en su `justfile`.
+Comandos: `pnpm exec ng test --watch=false` y `pnpm exec ng build`; las órdenes de la aplicación están en su `justfile`. `just test-offline-fast` pasa también [stylelint](../estilos/TEMA.md) a los estilos.
 
 ## Generar un CRUD nuevo con las plantillas
 
 Pasos, en este orden. Con ellos, sustituidos los huecos y sin tocar los `CAMPOS`, el resultado ya compila y pasa sus tests; los `CAMPOS` son lo que lo hace de la entidad.
 
-1. **Tener lo de antes** ([Qué hay que tener antes](#qué-hay-que-tener-antes)). Si falta algo, copiarlo de [examples/base/](examples/base/src/app/) o crearlo.
+1. **Tener lo de antes** ([Qué hay que tener antes](#qué-hay-que-tener-antes)). Si falta algo, ponerlo como se dice allí o crearlo.
 2. **Leer la especificación del CRUD**: campos y su tipo, cuáles son calculados y cuáles de solo escritura, validaciones con sus textos, orden de columnas y de campos del detalle, icono, textos de los títulos, del borrado y de las notas, y las reglas de negocio que dan errores del back.
 3. **Generar** con el script, desde la carpeta del proyecto Angular (`<aplicacion>/front/`, dos niveles por debajo de la raíz del repositorio; ver [Huecos](#huecos-de-las-plantillas)):
 
@@ -445,7 +473,7 @@ Pasos, en este orden. Con ellos, sustituidos los huecos y sin tocar los `CAMPOS`
    ```
 
    y, si el menú lateral tenía la opción desactivada, activarla (`routerLink` y `routerLinkActive`, sin `[disabled]`).
-6. **Comprobar**: `grep -rn "CAMPOS\|__" src/app/api/<entidad> src/app/features/<entidad>` no debe devolver nada; `pnpm exec ng build` y `pnpm exec ng test --watch=false` en verde.
+6. **Comprobar**: `grep -rn "CAMPOS\|__" src/app/api/<entidad> src/app/features/<entidad>` no debe devolver nada; `pnpm exec ng build`, `pnpm exec ng test --watch=false` y [stylelint](../estilos/TEMA.md) (`pnpm -C ../../comun/front/stylelint exec stylelint --config "$PWD/stylelint.config.mjs" "$PWD/src/**/*.{scss,css,ts}"`) en verde.
 7. **Probar en el navegador** ([Probar en el navegador](#probar-en-el-navegador)).
 
 ### Huecos de las plantillas
@@ -470,7 +498,7 @@ Cada `// CAMPOS:` (o `<!-- CAMPOS: -->`) de una plantilla es un hueco de conteni
 
 - el modelo (campos normales, de solo escritura y calculados);
 - la tabla (columnas) y su test (cabeceras y celdas); el test del listado (el valor de una columna);
-- el formulario: el tipo de su valor, los imports de validadores, los validadores comunes y las reglas propias de cada acción, la nota si la hay, y en la plantilla el orden de los campos de lectura y de edición; su test (valores de ejemplo, campos y etiquetas de cada modo, y los casos de `validar()` en cada acción);
+- el formulario: el tipo de su valor, los imports de validadores, los validadores comunes y las reglas propias de cada acción, en la plantilla el orden de los campos de lectura y de edición y la nota si la hay, y en el `.scss` las variables y elementos de la nota (se descomentan o se borran); su test (valores de ejemplo, campos y etiquetas de cada modo, y los casos de `validar()` en cada acción);
 - el detalle: el `linkedSignal` y la pregunta del borrado;
 - el test del detalle: los datos de ejemplo (`mesa`, `nueva`, `vacio`), la lista de mensajes de «todo vacío» y cuántos son, un caso por validador, las reglas de una sola acción, los campos de solo escritura y la pregunta del borrado.
 

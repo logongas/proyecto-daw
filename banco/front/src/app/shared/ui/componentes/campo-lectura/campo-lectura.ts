@@ -5,32 +5,8 @@ import { formatearFecha } from '../../../../util/fecha';
 /** Un dato de solo lectura con su etiqueta. Si el valor es una fecha `yyyy-MM-dd`, la enseña `dd/MM/yyyy`. */
 @Component({
   selector: 'mlt-campo-lectura',
-  template: `
-    <dl class="campo-lectura">
-      <dt class="campo-lectura__etiqueta">{{ etiqueta() }}</dt>
-      <dd class="campo-lectura__valor">{{ texto() }}</dd>
-    </dl>
-  `,
-  styles: `
-    :host {
-      display: block;
-      width: 100%;
-    }
-
-    .campo-lectura {
-      margin: 0;
-
-      &__etiqueta {
-        font: var(--mat-sys-body-small);
-        color: var(--mat-sys-on-surface-variant);
-      }
-
-      &__valor {
-        margin: 0;
-        font: var(--mat-sys-body-large);
-      }
-    }
-  `,
+  templateUrl: './campo-lectura.html',
+  styleUrl: './campo-lectura.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CampoLectura {

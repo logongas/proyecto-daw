@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.c-trabajador-formulario {
+  --trabajador-formulario-gap: var(--mlt-sys-margin-4);
+  --trabajador-formulario-gap-nota: var(--mlt-sys-margin-1);
+  --trabajador-formulario-color-nota: var(--mlt-sys-color-texto-secundario);
+  --trabajador-formulario-font-size-nota: var(--mlt-sys-font-size-1);
+  --trabajador-formulario-line-height-nota: var(--mlt-sys-line-height-3);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--trabajador-formulario-gap);
+
+  // Un campo con su ayuda debajo.
+  &__campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--trabajador-formulario-gap-nota);
+  }
+
+  &__nota {
+    margin: 0;
+    font-size: var(--trabajador-formulario-font-size-nota);
+    line-height: var(--trabajador-formulario-line-height-nota);
+    color: var(--trabajador-formulario-color-nota);
+  }
+}

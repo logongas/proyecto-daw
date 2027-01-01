@@ -26,8 +26,8 @@ El código está en `banco/back` y `banco/front`; lo que todavía no está hecho
 ## Front
 
 - [Decisiones del front](front/ADR.md) — Decisiones que afectan solo al front
-- [Arquitectura del front](front/arquitectura.md) — Lo propio del front del banco: versiones y cómo se creó el proyecto, proxy de /api, tema de Material por defecto, componentes de shared/ui que existen, árbol de rutas con sus zonas públicas y privadas, core/auth con GET /api/Sesion, marco del panel, menú lateral y login
-- [Diseño gráfico](front/diseno-grafico.md) — Colores, tipografía, disposición y estilo de las pantallas
+- [Arquitectura del front](front/arquitectura.md) — Lo propio del front del banco: versiones y cómo se creó el proyecto, proxy de /api, cómo están repartidos sus estilos, componentes de shared/ui que existen, árbol de rutas con sus zonas públicas y privadas, core/auth con GET /api/Sesion, marco del panel, menú lateral y login
+- [Diseño gráfico](front/diseno-grafico.md) — El color principal del banco (cian) y la disposición de sus pantallas: portada, entrada al panel, marco del panel, listado, detalle y confirmación
 - [Glosario del front](front/glosario.md) — Las palabras propias del front del banco y qué significan: marco, panel, zona pública y privada, opción desactivada y sesión
 - [Componentes](front/componente/TEMA.md) — Cómo se crea un componente y sus plantillas
 - [Diálogos](front/dialogo/TEMA.md) — Cómo se crea un diálogo y sus ejemplos

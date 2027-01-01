@@ -178,9 +178,9 @@ describe('__Entidad__Detalle', () => {
   describe('modo edit', () => {
     beforeEach(async () => abrirEdit());
 
-    it('tiene el título «__editar_entidad__» y los botones «Cancelar», «Guardar» y «Borrar»', () => {
+    it('tiene el título «__editar_entidad__» y los botones «Borrar», «Cancelar» y «Guardar»', () => {
       expect((fixture.nativeElement as HTMLElement).textContent).toContain('__editar_entidad__');
-      expect(botones()).toEqual(['Cancelar', 'Guardar', 'Borrar']);
+      expect(botones()).toEqual(['Borrar', 'Cancelar', 'Guardar']);
     });
 
     it('carga la entidad de la API, también el campo calculado', () => {
@@ -261,7 +261,7 @@ describe('__Entidad__Detalle', () => {
       await componente.borrar();
 
       // CAMPOS: la pregunta y su texto, los de la especificación
-      expect(confirmacion.open).toHaveBeenCalledWith({ titulo: '¿Borrar a Mesa?' }, 'Esto no se puede deshacer.');
+      expect(confirmacion.open).toHaveBeenCalledWith({ titulo: '¿Borrar a Mesa?', funcion: 'peligrosa' }, 'Esto no se puede deshacer.');
       expect(borrar).not.toHaveBeenCalled();
       expect(dialogRef.close).not.toHaveBeenCalled();
     });

@@ -1,7 +1,10 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 
-/** Título de una página: `<mlt-titulo tamanyo-xl titulo="Productos" icono="inventory_2" descripcion="..." />`. */
+/**
+ * Título de una página: `<mlt-titulo tamanyo-xl titulo="Productos" icono="inventory_2" descripcion="..." />`.
+ * Lo que se ponga dentro (un botón, un enlace) sale en la línea del título, a la derecha.
+ */
 @Component({
   selector: 'mlt-titulo',
   imports: [MatIcon],

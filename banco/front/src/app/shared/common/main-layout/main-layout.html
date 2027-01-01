@@ -1,10 +1,12 @@
-<mlt-cabecera />
-<mat-sidenav-container class="main-layout__contenedor">
-  <mat-sidenav mode="side" opened disableClose class="main-layout__menu">
-    <mlt-menu-lateral />
-  </mat-sidenav>
-  <mat-sidenav-content>
-    <router-outlet />
-    <mlt-mensajes [mensajes]="mensajes()" />
-  </mat-sidenav-content>
-</mat-sidenav-container>
+<div class="c-main-layout">
+  <mlt-cabecera />
+  <mat-sidenav-container class="c-main-layout__contenedor">
+    <mat-sidenav mode="side" opened disableClose>
+      <mlt-menu-lateral />
+    </mat-sidenav>
+    <mat-sidenav-content>
+      <router-outlet />
+      <mlt-mensajes [mensajes]="mensajes()" />
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

@@ -1,0 +1,37 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:meta';
+@use '../s01_utilities' as u;
+@mixin escala($nombre, $valores, $desde: 1) {
+  @for $i from 1 through list.length($valores) {
+    --mlt-sys-#{$nombre}-#{$i - 1 + $desde}: #{meta.inspect(list.nth($valores, $i))};
+  }
+}
+:root {
+  @each $nombre, $tonos in u.$colores {
+    @for $i from 1 through list.length($tonos) {
+      --mlt-sys-color-#{$nombre}-#{$i}: #{list.nth($tonos, $i)};
+    }
+  }
+  @each $nombre, $gama in u.$colores-semanticos {
+    @for $i from 1 through list.length(map.get(u.$colores, $gama)) {
+      --mlt-sys-color-#{$nombre}-#{$i}: var(--mlt-sys-color-#{$gama}-#{$i});
+    }
+  }
+  @each $rol, $tono in u.$colores-rol {
+    --mlt-sys-color-#{$rol}: var(--mlt-sys-color-#{$tono});
+  }
+  --mlt-sys-font-default: #{meta.inspect(u.$familia-sans)};
+  --mlt-sys-font-monospace: #{meta.inspect(u.$familia-monospace)};
+  @include escala('font-size', u.$font-sizes);
+  @include escala('font-weight', u.$font-weights);
+  @include escala('line-height', u.$line-heights);
+  --mlt-sys-letter-spacing-1: 0.05em;
+  --mlt-sys-duration-1: 150ms;
+  @include escala('padding', u.$espacios, 0);
+  @include escala('margin', u.$espacios, 0);
+  @include escala('border-radius', u.$border-radius);
+  @include escala('width', u.$widths, 0);
+  @include escala('max-width', u.$max-widths);
+  @include escala('shadow', u.$shadows);
+}

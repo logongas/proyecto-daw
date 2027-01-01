@@ -183,9 +183,9 @@ describe('ProductoDetalle', () => {
   describe('modo edit', () => {
     beforeEach(async () => abrirEdit());
 
-    it('tiene el título «Editar producto» y los botones «Cancelar», «Guardar» y «Borrar»', () => {
+    it('tiene el título «Editar producto» y los botones «Borrar», «Cancelar» y «Guardar»', () => {
       expect((fixture.nativeElement as HTMLElement).textContent).toContain('Editar producto');
-      expect(botones()).toEqual(['Cancelar', 'Guardar', 'Borrar']);
+      expect(botones()).toEqual(['Borrar', 'Cancelar', 'Guardar']);
     });
 
     it('carga la entidad de la API, también el campo calculado', () => {
@@ -263,7 +263,7 @@ describe('ProductoDetalle', () => {
       await componente.borrar();
 
       expect(confirmacion.open).toHaveBeenCalledWith(
-        { titulo: '¿Borrar a Mesa?' },
+        { titulo: '¿Borrar a Mesa?', funcion: 'peligrosa' },
         'Se borrará el producto. Esto no se puede deshacer.',
       );
       expect(borrar).not.toHaveBeenCalled();

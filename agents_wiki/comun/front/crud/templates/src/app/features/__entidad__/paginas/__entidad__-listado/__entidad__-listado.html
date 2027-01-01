@@ -1,6 +1,7 @@
 <mlt-pagina>
-  <mlt-titulo tamanyo-xl titulo="__Entidades__" icono="__icono__" />
-  <button boton (click)="abrir()">__nueva_entidad__</button>
+  <mlt-titulo tamanyo-xl titulo="__Entidades__" icono="__icono__">
+    <button boton importancia="primaria" (click)="abrir()">__nueva_entidad__</button>
+  </mlt-titulo>
 
   <mlt-recurso [recurso]="recursoListado">
     <mlt-__entidad__-tabla pulsable (filaPulsada)="abrir($event)" />

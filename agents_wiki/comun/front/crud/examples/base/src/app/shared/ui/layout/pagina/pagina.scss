@@ -1,0 +1,10 @@
+:host {
+  --pagina-gap: var(--mlt-sys-margin-5);
+  --pagina-padding: var(--mlt-sys-padding-5);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pagina-gap);
+  padding: var(--pagina-padding);
+}

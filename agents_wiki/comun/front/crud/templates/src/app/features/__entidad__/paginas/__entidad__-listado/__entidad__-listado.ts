@@ -3,13 +3,14 @@ import { Component, inject } from '@angular/core';
 import { __Entidad__Api } from '../../../../api/__entidad__/__entidad__-api';
 import { __Entidad__ } from '../../../../api/__entidad__/__entidad__.model';
 import { Pagina } from '../../../../shared/ui/layout/pagina/pagina';
+import { Boton } from '../../../../shared/ui/componentes/boton/boton';
 import { Recurso } from '../../../../shared/ui/componentes/recurso/recurso';
 import { Titulo } from '../../../../shared/ui/componentes/titulo/titulo';
 import { __Entidad__Tabla } from '../../componentes/__entidad__-tabla/__entidad__-tabla';
 import { __Entidad__DetalleService } from '../../dialogos/__entidad__-detalle/__entidad__-detalle-service';
 
 @Component({
-  imports: [Pagina, Titulo, Recurso, __Entidad__Tabla],
+  imports: [Boton, Pagina, Titulo, Recurso, __Entidad__Tabla],
   templateUrl: './__entidad__-listado.html',
 })
 export class __Entidad__Listado {

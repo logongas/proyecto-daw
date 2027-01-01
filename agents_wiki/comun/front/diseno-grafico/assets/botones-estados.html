@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <style>
+      .rejilla {
+        display: grid;
+        grid-template-columns: repeat(7, max-content);
+        gap: var(--mlt-sys-margin-5) var(--mlt-sys-margin-6);
+        align-items: center;
+        justify-items: start;
+      }
+      .c-boton.i-hover {
+        --boton-privateState-color: var(--boton-privateState-color-hover);
+      }
+      .c-boton.i-pulsado {
+        --boton-privateState-color: var(--boton-privateState-color-activo);
+        --boton-privateState-shadow: none;
+      }
+      .c-boton--importancia-secundaria.i-hover,
+      .c-boton--importancia-secundaria.i-pulsado,
+      .c-boton--importancia-terciaria.i-hover,
+      .c-boton--importancia-terciaria.i-pulsado {
+        --boton-privateState-background-color: var(--boton-privateState-color-tinte);
+      }
+      .c-boton.i-foco {
+        outline: var(--mlt-sys-width-2) solid var(--boton-privateState-color);
+        outline-offset: var(--mlt-sys-width-2);
+      }
+    </style>
+    <link href="imagenes.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="captura">
+      <div class="i-tarjeta rejilla">
+        <span></span>
+        <p class="g--font-size-2 g--font-weight-2">Reposo</p>
+        <p class="g--font-size-2 g--font-weight-2">Hover</p>
+        <p class="g--font-size-2 g--font-weight-2">Pulsado</p>
+        <p class="g--font-size-2 g--font-weight-2">Foco</p>
+        <p class="g--font-size-2 g--font-weight-2">Desactivado</p>
+        <p class="g--font-size-2 g--font-weight-2">Ocupado</p>
+        <p class="g--font-size-2 g--font-weight-2">Primaria</p>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m i-hover">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m i-pulsado">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m i-foco">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m" disabled>Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m" disabled>Guardando…</button></div>
+        <p class="g--font-size-2 g--font-weight-2">Secundaria</p>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-m">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-m i-hover">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-m i-pulsado">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-m i-foco">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-m" disabled>Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-m" disabled>Guardando…</button></div>
+        <p class="g--font-size-2 g--font-weight-2">Terciaria</p>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-terciaria c-boton--size-m">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-terciaria c-boton--size-m i-hover">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-terciaria c-boton--size-m i-pulsado">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-terciaria c-boton--size-m i-foco">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-terciaria c-boton--size-m" disabled>Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-terciaria c-boton--size-m" disabled>Guardando…</button></div>
+        <p class="g--font-size-2 g--font-weight-2">Terciaria peligrosa</p>
+        <div><button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-terciaria c-boton--size-m">Borrar</button></div>
+        <div><button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-terciaria c-boton--size-m i-hover">Borrar</button></div>
+        <div><button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-terciaria c-boton--size-m i-pulsado">Borrar</button></div>
+        <div><button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-terciaria c-boton--size-m i-foco">Borrar</button></div>
+        <div><button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-terciaria c-boton--size-m" disabled>Borrar</button></div>
+        <div><button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-terciaria c-boton--size-m" disabled>Borrando…</button></div>
+      </div>
+    </div>
+  </body>
+</html>

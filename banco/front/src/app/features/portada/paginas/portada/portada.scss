@@ -1,0 +1,43 @@
+.c-portada {
+  --portada-max-width: var(--mlt-sys-max-width-4);
+  --portada-gap: var(--mlt-sys-margin-5);
+  --portada-color-enlace: var(--mlt-sys-color-texto-secundario);
+  --portada-color-enlace-hover: var(--mlt-sys-color-principal-5);
+  --portada-font-size-enlace: var(--mlt-sys-font-size-2);
+  --portada-font-weight-enlace: var(--mlt-sys-font-weight-2);
+  --portada-duration-enlace: var(--mlt-sys-duration-1);
+  --portada-width-foco: var(--mlt-sys-width-2);
+  --portada-separacion-foco: var(--mlt-sys-width-2);
+
+  // Por defecto: enlace en reposo y sin foco
+  --portada-privateState-color-enlace: var(--portada-color-enlace);
+  --portada-privateState-text-decoration-enlace: none;
+  --portada-privateState-outline-style-enlace: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--portada-gap);
+  width: 100%;
+  max-width: var(--portada-max-width);
+  margin: 0 auto;
+
+  &__enlace {
+    font-size: var(--portada-font-size-enlace);
+    font-weight: var(--portada-font-weight-enlace);
+    color: var(--portada-privateState-color-enlace);
+    text-decoration: var(--portada-privateState-text-decoration-enlace);
+    outline: var(--portada-width-foco) var(--portada-privateState-outline-style-enlace)
+      var(--portada-color-enlace-hover);
+    outline-offset: var(--portada-separacion-foco);
+    transition: color var(--portada-duration-enlace);
+
+    &:hover {
+      --portada-privateState-color-enlace: var(--portada-color-enlace-hover);
+      --portada-privateState-text-decoration-enlace: underline;
+    }
+
+    &:focus-visible {
+      --portada-privateState-outline-style-enlace: solid;
+    }
+  }
+}

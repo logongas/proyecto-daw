@@ -1,0 +1,361 @@
+// Estilos de los HTML de ../assets. scripts/capturar.sh los compila en
+// assets/imagenes.css: no edites ese CSS.
+//
+// CABECERA DE UN HTML DE ASSETS (imagenes.css va el último):
+//
+//   <!doctype html>
+//   <html lang="es">
+//     <head>
+//       <meta charset="utf-8" />
+//       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+//       <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+//       <link href="imagenes.css" rel="stylesheet" />
+//     </head>
+//     <body>
+//       <div id="captura">…lo que sale en el PNG…</div>
+//     </body>
+//   </html>
+//
+// Además de las clases i-* de abajo, valen las de la app: c-boton, l-flex,
+// l-columns, g--* y los tokens --mlt-sys-*. Un botón lleva siempre las cuatro:
+//   <button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m">
+// Un icono: <span class="material-symbols-outlined" aria-hidden="true">search</span>
+//
+// CLASES i-* (imitan lo que en la app pone Material)
+//
+//   #captura           Se ajusta a su contenido. Su ancho, si hace falta, con
+//                      style="width: var(--mlt-sys-max-width-4)".
+//   i-comparacion      Mal y bien, uno al lado del otro. --vertical: uno encima
+//                      del otro. Ancho de cada panel: --i-comparacion-ancho.
+//     __panel, __panel--mal, __panel--bien, __rotulo, __lienzo
+//       <div id="captura" class="i-comparacion">
+//         <section class="i-comparacion__panel i-comparacion__panel--mal">
+//           <p class="i-comparacion__rotulo"><span class="material-symbols-outlined">cancel</span>Mal</p>
+//           <div class="i-comparacion__lienzo">…</div>
+//         </section>
+//         <section class="i-comparacion__panel i-comparacion__panel--bien">
+//           …igual, con check_circle y «Bien»
+//         </section>
+//       </div>
+//   i-tarjeta          __titulo, __hundido (zona en el color de fondo)
+//   i-tabla            En <table>; th y td sin clase. --densa.
+//                      __numero (en th y td), __destacada, __secundario (segunda
+//                      línea), __fila--hover
+//   i-campo            --foco, --error, --deshabilitado
+//     __etiqueta, __caja, __ayuda
+//       <div class="i-campo"><span class="i-campo__etiqueta">Importe</span>
+//         <div class="i-campo__caja">120,00 €</div><span class="i-campo__ayuda">…</span></div>
+//   i-velo             Fondo oscurecido que centra un diálogo
+//   i-dialogo          560px. --estrecho: 400px.
+//     __cabecera, __titulo, __cuerpo, __pie, __al-inicio (botón del pie a la izquierda)
+//   i-menu             Menú lateral de 240px
+//     __opcion, __opcion--activa, __opcion--deshabilitada
+//   i-etiqueta         --exito, --aviso, --error, --informacion, --gris
+//   i-icono--s, --m    Icono de 16 o 20px (sin clase, 24px)
+
+@use '../../estilos/examples/src/styles/s03_base';
+@use '../../estilos/examples/src/styles/s05_layouts';
+@use '../../estilos/examples/src/styles/s06_global';
+@use '../../estilos/examples/src/app/shared/ui/componentes/boton/boton';
+
+#captura {
+  width: fit-content;
+  padding: var(--mlt-sys-padding-5);
+  background-color: var(--mlt-sys-color-fondo);
+}
+
+.i-comparacion {
+  --i-comparacion-ancho: var(--mlt-sys-max-width-2);
+  display: grid;
+  grid-template-columns: repeat(2, var(--i-comparacion-ancho));
+  gap: var(--mlt-sys-margin-6);
+
+  &--vertical {
+    --i-comparacion-ancho: var(--mlt-sys-max-width-4);
+    grid-template-columns: var(--i-comparacion-ancho);
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mlt-sys-margin-3);
+    min-width: 0;
+  }
+
+  &__rotulo {
+    display: flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: var(--mlt-sys-margin-2);
+    padding: var(--mlt-sys-padding-1) var(--mlt-sys-padding-3);
+    border-radius: var(--mlt-sys-border-radius-2);
+    font-weight: var(--mlt-sys-font-weight-2);
+  }
+
+  &__panel--mal &__rotulo {
+    color: var(--mlt-sys-color-error-2);
+    background-color: var(--mlt-sys-color-error-9);
+  }
+
+  &__panel--bien &__rotulo {
+    color: var(--mlt-sys-color-exito-2);
+    background-color: var(--mlt-sys-color-exito-9);
+  }
+
+  // Marco de la ilustración: delimita cada panel
+  &__lienzo {
+    flex: 1;
+    padding: var(--mlt-sys-padding-5);
+    border: var(--mlt-sys-width-1) solid var(--mlt-sys-color-gris-7);
+    border-radius: var(--mlt-sys-border-radius-1);
+  }
+}
+
+.i-tarjeta {
+  padding: var(--mlt-sys-padding-5);
+  border-radius: var(--mlt-sys-border-radius-1);
+  background-color: var(--mlt-sys-color-superficie);
+  box-shadow: var(--mlt-sys-shadow-2);
+
+  &__titulo {
+    margin-bottom: var(--mlt-sys-margin-3);
+    font-weight: var(--mlt-sys-font-weight-2);
+  }
+
+  &__hundido {
+    padding: var(--mlt-sys-padding-4);
+    border-radius: var(--mlt-sys-border-radius-1);
+    background-color: var(--mlt-sys-color-fondo);
+  }
+}
+
+.i-tabla {
+  width: 100%;
+  border-spacing: 0;
+  border-radius: var(--mlt-sys-border-radius-1);
+  background-color: var(--mlt-sys-color-superficie);
+  box-shadow: var(--mlt-sys-shadow-2);
+  font-size: var(--mlt-sys-font-size-2);
+  text-align: left;
+
+  th,
+  td {
+    // 52px, el alto de fila de Material
+    height: calc(var(--mlt-sys-width-9) + var(--mlt-sys-width-3));
+    padding: var(--mlt-sys-padding-1) var(--mlt-sys-padding-4);
+    text-align: left;
+  }
+
+  th {
+    color: var(--mlt-sys-color-texto-secundario);
+    font-size: var(--mlt-sys-font-size-1);
+    font-weight: var(--mlt-sys-font-weight-2);
+    letter-spacing: var(--mlt-sys-letter-spacing-1);
+  }
+
+  th,
+  tr:not(:last-child) td {
+    border-bottom: var(--mlt-sys-width-1) solid var(--mlt-sys-color-borde);
+  }
+
+  &--densa th,
+  &--densa td {
+    height: var(--mlt-sys-width-8);
+  }
+
+  .i-tabla__numero {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__destacada {
+    font-weight: var(--mlt-sys-font-weight-2);
+  }
+
+  &__secundario {
+    display: block;
+    color: var(--mlt-sys-color-texto-secundario);
+    font-size: var(--mlt-sys-font-size-1);
+    font-weight: var(--mlt-sys-font-weight-1);
+  }
+
+  &__fila--hover {
+    background-color: var(--mlt-sys-color-fondo);
+  }
+}
+
+.i-campo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mlt-sys-margin-1);
+
+  &__etiqueta {
+    position: absolute;
+    top: calc(-1 * var(--mlt-sys-margin-2));
+    left: var(--mlt-sys-margin-3);
+    padding: 0 var(--mlt-sys-padding-1);
+    background-color: var(--mlt-sys-color-superficie);
+    color: var(--mlt-sys-color-texto-secundario);
+    font-size: var(--mlt-sys-font-size-1);
+    line-height: var(--mlt-sys-line-height-2);
+  }
+
+  &__caja {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mlt-sys-margin-2);
+    // 56px, el alto de un campo de Material
+    min-height: calc(var(--mlt-sys-width-9) + var(--mlt-sys-margin-2));
+    padding: var(--mlt-sys-padding-2) var(--mlt-sys-padding-4);
+    border: var(--mlt-sys-width-1) solid var(--mlt-sys-color-borde-campo);
+    border-radius: var(--mlt-sys-border-radius-1);
+    background-color: var(--mlt-sys-color-superficie);
+  }
+
+  &__ayuda {
+    padding: 0 var(--mlt-sys-padding-4);
+    color: var(--mlt-sys-color-texto-secundario);
+    font-size: var(--mlt-sys-font-size-1);
+  }
+
+  &--foco &__caja {
+    border: var(--mlt-sys-width-2) solid var(--mlt-sys-color-principal-5);
+  }
+
+  &--foco &__etiqueta {
+    color: var(--mlt-sys-color-principal-5);
+  }
+
+  &--error &__caja {
+    border-color: var(--mlt-sys-color-error-5);
+  }
+
+  &--error &__etiqueta,
+  &--error &__ayuda {
+    color: var(--mlt-sys-color-error-5);
+  }
+
+  &--deshabilitado &__caja {
+    border-color: var(--mlt-sys-color-borde);
+    color: var(--mlt-sys-color-texto-deshabilitado);
+  }
+
+  &--deshabilitado &__etiqueta {
+    color: var(--mlt-sys-color-texto-deshabilitado);
+  }
+}
+
+.i-velo {
+  display: flex;
+  justify-content: center;
+  padding: var(--mlt-sys-padding-7);
+  background-color: color-mix(in srgb, var(--mlt-sys-color-gris-1) 32%, transparent);
+}
+
+.i-dialogo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mlt-sys-margin-5);
+  width: 100%;
+  max-width: var(--mlt-sys-max-width-2);
+  padding: var(--mlt-sys-padding-5);
+  border-radius: var(--mlt-sys-border-radius-1);
+  background-color: var(--mlt-sys-color-superficie);
+  box-shadow: var(--mlt-sys-shadow-5);
+
+  &--estrecho {
+    max-width: var(--mlt-sys-max-width-1);
+  }
+
+  &__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mlt-sys-margin-4);
+  }
+
+  &__titulo {
+    font-size: var(--mlt-sys-font-size-5);
+    font-weight: var(--mlt-sys-font-weight-2);
+    line-height: var(--mlt-sys-line-height-2);
+  }
+
+  &__cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mlt-sys-margin-4);
+  }
+
+  &__pie {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--mlt-sys-margin-2);
+  }
+
+  &__al-inicio {
+    margin-right: auto;
+  }
+}
+
+.i-menu {
+  display: flex;
+  flex-direction: column;
+  width: var(--mlt-sys-width-10);
+  background-color: var(--mlt-sys-color-superficie);
+
+  &__opcion {
+    display: flex;
+    align-items: center;
+    gap: var(--mlt-sys-margin-3);
+    min-height: var(--mlt-sys-width-9);
+    padding: var(--mlt-sys-padding-2) var(--mlt-sys-padding-4);
+    border-left: var(--mlt-sys-width-3) solid transparent;
+    color: var(--mlt-sys-color-texto-secundario);
+    font-size: var(--mlt-sys-font-size-2);
+  }
+
+  &__opcion--activa {
+    border-left-color: var(--mlt-sys-color-principal-5);
+    background-color: var(--mlt-sys-color-principal-blanco-6);
+    color: var(--mlt-sys-color-principal-5);
+    font-weight: var(--mlt-sys-font-weight-2);
+  }
+
+  &__opcion--deshabilitada {
+    color: var(--mlt-sys-color-texto-deshabilitado);
+  }
+}
+
+.i-etiqueta {
+  display: inline-block;
+  padding: var(--mlt-sys-padding-1) var(--mlt-sys-padding-2);
+  border-radius: var(--mlt-sys-border-radius-2);
+  font-size: var(--mlt-sys-font-size-1);
+  font-weight: var(--mlt-sys-font-weight-2);
+  line-height: var(--mlt-sys-line-height-2);
+  white-space: nowrap;
+
+  @each $estado in exito, aviso, error, informacion {
+    &--#{$estado} {
+      color: var(--mlt-sys-color-#{$estado}-2);
+      background-color: var(--mlt-sys-color-#{$estado}-9);
+    }
+  }
+
+  &--gris {
+    color: var(--mlt-sys-color-gris-2);
+    background-color: var(--mlt-sys-color-gris-8);
+  }
+}
+
+.material-symbols-outlined {
+  &.i-icono--s {
+    font-size: var(--mlt-sys-width-4);
+  }
+
+  &.i-icono--m {
+    font-size: var(--mlt-sys-width-5);
+  }
+}

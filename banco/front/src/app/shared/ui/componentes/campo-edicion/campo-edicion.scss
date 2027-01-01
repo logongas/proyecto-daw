@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.c-campo-edicion {
+  --campo-edicion-color-fondo: var(--mlt-sys-color-superficie);
+  --campo-edicion-border-radius: var(--mlt-sys-border-radius-1);
+
+  width: 100%;
+  border-radius: var(--campo-edicion-border-radius);
+  background-color: var(--campo-edicion-color-fondo);
+}

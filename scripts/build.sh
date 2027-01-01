@@ -9,5 +9,5 @@ echo "== back =="
 
 echo "== front =="
 cd "$raiz/banco/front"
-[ -d node_modules ] || instalar_front
+[ -d node_modules ] || instalar_pnpm
 pnpm exec ng build

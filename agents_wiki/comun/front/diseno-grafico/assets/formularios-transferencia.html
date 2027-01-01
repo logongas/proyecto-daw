@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="imagenes.css" rel="stylesheet" />
+    <style>
+      .formulario { display: flex; flex-direction: column; gap: var(--mlt-sys-margin-6); max-width: var(--mlt-sys-max-width-2); }
+      .grupo { display: flex; flex-direction: column; gap: var(--mlt-sys-margin-4); }
+      .grupo__titulo { margin-bottom: calc(-1 * var(--mlt-sys-margin-1)); font-weight: var(--mlt-sys-font-weight-2); }
+      .fila { display: grid; grid-template-columns: repeat(2, var(--mlt-sys-width-10)); gap: var(--mlt-sys-margin-4); }
+    </style>
+  </head>
+  <body>
+    <div id="captura" class="i-comparacion i-comparacion--vertical">
+      <section class="i-comparacion__panel i-comparacion__panel--mal">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">cancel</span>Mal</p>
+        <div class="i-comparacion__lienzo">
+          <div class="i-tarjeta l-flex l-flex--direction-column" style="gap: var(--mlt-sys-margin-4)">
+            <h3 class="g--font-size-6 g--font-weight-2">Nueva transferencia</h3>
+            <div class="i-campo i-campo--deshabilitado">
+              <span class="i-campo__etiqueta">Cuenta de origen</span>
+              <div class="i-campo__caja">ES21 1465 0100 7220 3087 6293</div>
+            </div>
+            <div class="i-campo i-campo--deshabilitado">
+              <span class="i-campo__etiqueta">Saldo disponible</span>
+              <div class="i-campo__caja">2.340,55 €</div>
+            </div>
+            <div class="i-campo">
+              <span class="i-campo__etiqueta">Nombre del beneficiario</span>
+              <div class="i-campo__caja">Carpintería Ruiz</div>
+            </div>
+            <div class="i-campo">
+              <span class="i-campo__etiqueta">IBAN de destino</span>
+              <div class="i-campo__caja">ES76 2077 0024 0031 0257 5766</div>
+            </div>
+            <div class="i-campo">
+              <span class="i-campo__etiqueta">Importe</span>
+              <div class="i-campo__caja">450,00 €</div>
+            </div>
+            <div class="i-campo">
+              <span class="i-campo__etiqueta">Fecha</span>
+              <div class="i-campo__caja">04/01/2027</div>
+            </div>
+            <div class="i-campo">
+              <span class="i-campo__etiqueta">Concepto</span>
+              <div class="i-campo__caja">Mesa de comedor, factura 118</div>
+              <span class="i-campo__ayuda">Lo verá quien reciba el dinero.</span>
+            </div>
+            <div class="l-flex l-flex--justify-content-flex-end" style="gap: var(--mlt-sys-margin-2)">
+              <button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m">Cancelar</button>
+              <button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m">Hacer transferencia</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="i-comparacion__panel i-comparacion__panel--bien">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">check_circle</span>Bien</p>
+        <div class="i-comparacion__lienzo">
+          <div class="i-tarjeta formulario">
+            <h3 class="g--font-size-6 g--font-weight-2">Nueva transferencia</h3>
+            <div class="l-flex l-flex--direction-column" style="gap: var(--mlt-sys-margin-4)">
+              <div>
+                <p class="g--font-size-1 g--color-texto-secundario">Cuenta de origen</p>
+                <p>ES21 1465 0100 7220 3087 6293</p>
+              </div>
+              <div>
+                <p class="g--font-size-1 g--color-texto-secundario">Saldo disponible</p>
+                <p>2.340,55 €</p>
+              </div>
+            </div>
+            <div class="grupo">
+              <h4 class="grupo__titulo">Destinatario</h4>
+              <div class="i-campo">
+                <span class="i-campo__etiqueta">Nombre del beneficiario</span>
+                <div class="i-campo__caja">Carpintería Ruiz</div>
+              </div>
+              <div class="i-campo">
+                <span class="i-campo__etiqueta">IBAN de destino</span>
+                <div class="i-campo__caja">ES76 2077 0024 0031 0257 5766</div>
+              </div>
+            </div>
+            <div class="grupo">
+              <h4 class="grupo__titulo">Pago</h4>
+              <div class="fila">
+                <div class="i-campo i-campo--foco">
+                  <span class="i-campo__etiqueta">Importe</span>
+                  <div class="i-campo__caja">450,00 €</div>
+                </div>
+                <div class="i-campo">
+                  <span class="i-campo__etiqueta">Fecha</span>
+                  <div class="i-campo__caja">04/01/2027</div>
+                </div>
+              </div>
+              <div class="i-campo">
+                <span class="i-campo__etiqueta">Concepto</span>
+                <div class="i-campo__caja">Mesa de comedor, factura 118</div>
+                <span class="i-campo__ayuda">Lo verá quien reciba el dinero.</span>
+              </div>
+            </div>
+            <div class="l-flex l-flex--justify-content-flex-end" style="gap: var(--mlt-sys-margin-2)">
+              <button class="c-boton c-boton--funcion-normal c-boton--importancia-terciaria c-boton--size-m">Cancelar</button>
+              <button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m">Hacer transferencia</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

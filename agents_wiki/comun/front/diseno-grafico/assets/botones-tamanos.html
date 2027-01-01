@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <style>
+      .rejilla {
+        display: grid;
+        grid-template-columns: repeat(3, max-content);
+        gap: var(--mlt-sys-margin-5) var(--mlt-sys-margin-6);
+        align-items: center;
+        justify-items: start;
+      }
+    </style>
+    <link href="imagenes.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="captura">
+      <div class="i-tarjeta rejilla">
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-s">Pagar pedido</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m">Pagar pedido</button></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-l">Pagar pedido</button></div>
+        <div><p class="g--font-size-2 g--font-weight-2">s</p><p class="g--font-size-1 g--color-texto-secundario">Letra 12px, relleno 4 y 8px</p><p class="g--font-size-1 g--color-texto-secundario">En una fila o una tarjeta pequeña</p></div>
+        <div><p class="g--font-size-2 g--font-weight-2">m</p><p class="g--font-size-1 g--color-texto-secundario">Letra 14px, relleno 8 y 16px</p><p class="g--font-size-1 g--color-texto-secundario">Por defecto</p></div>
+        <div><p class="g--font-size-2 g--font-weight-2">l</p><p class="g--font-size-1 g--color-texto-secundario">Letra 16px, relleno 12 y 32px</p><p class="g--font-size-1 g--color-texto-secundario">Solo en portadas</p></div>
+      </div>
+    </div>
+  </body>
+</html>

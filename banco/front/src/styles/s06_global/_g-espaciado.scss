@@ -1,0 +1,14 @@
+@use 'sass:list';
+@use '../s01_utilities' as u;
+@each $p in (margin, padding) {
+  @for $i from 0 through list.length(u.$espacios) - 1 {
+    .g--#{$p}-#{$i} {
+      #{$p}: var(--mlt-sys-#{$p}-#{$i}) !important;
+    }
+    @each $l in (top, bottom, left, right) {
+      .g--#{$p}-#{$l}-#{$i} {
+        #{$p}-#{$l}: var(--mlt-sys-#{$p}-#{$i}) !important;
+      }
+    }
+  }
+}

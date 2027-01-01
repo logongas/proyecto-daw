@@ -8,6 +8,7 @@ import { Credenciales } from '../../../api/sesion/sesion.model';
 import { SesionService } from '../../../core/auth/sesion-service';
 import { mensajesFormulario } from '../../../util/formulario';
 import { ResultMessage } from '../../../util/result-message';
+import { Boton } from '../../ui/componentes/boton/boton';
 import { CampoEdicion } from '../../ui/componentes/campo-edicion/campo-edicion';
 import { Mensajes } from '../../ui/componentes/mensajes/mensajes';
 import { Titulo } from '../../ui/componentes/titulo/titulo';
@@ -16,8 +17,9 @@ import { Pagina } from '../../ui/layout/pagina/pagina';
 /** P-02 · Entrar al panel: email y contraseña. Los errores, de Angular o de la API, salen en `mlt-mensajes`. */
 @Component({
   selector: 'mlt-login',
-  imports: [FormField, RouterLink, Pagina, Titulo, CampoEdicion, Mensajes],
+  imports: [FormField, RouterLink, Boton, Pagina, Titulo, CampoEdicion, Mensajes],
   templateUrl: './login.html',
+  styleUrl: './login.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Login {

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="imagenes.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="captura" class="i-comparacion">
+      <section class="i-comparacion__panel i-comparacion__panel--mal">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">cancel</span>Mal</p>
+        <div class="i-comparacion__lienzo">
+          <table class="i-tabla">
+            <thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th class="i-tabla__numero">Importe</th></tr></thead>
+            <tbody>
+              <tr><td class="i-tabla__destacada">P-0421</td><td>Ana García</td><td><span class="i-etiqueta" style="color: var(--mlt-sys-color-texto-inverso); background-color: var(--mlt-sys-color-exito-5)">Enviado</span></td><td class="i-tabla__numero">480,00 €</td></tr>
+              <tr><td class="i-tabla__destacada">P-0420</td><td>Luis Ortega</td><td><span class="i-etiqueta" style="color: var(--mlt-sys-color-texto-inverso); background-color: var(--mlt-sys-color-aviso-5)">Pendiente</span></td><td class="i-tabla__numero">1.250,00 €</td></tr>
+              <tr><td class="i-tabla__destacada">P-0419</td><td>Marta Peris</td><td><span class="i-etiqueta" style="color: var(--mlt-sys-color-texto-inverso); background-color: var(--mlt-sys-color-error-5)">Rechazado</span></td><td class="i-tabla__numero">89,90 €</td></tr>
+              <tr><td class="i-tabla__destacada">P-0418</td><td>Jorge Blasco</td><td><span class="i-etiqueta" style="color: var(--mlt-sys-color-texto-inverso); background-color: var(--mlt-sys-color-informacion-5)">En fabricación</span></td><td class="i-tabla__numero">640,00 €</td></tr>
+              <tr><td class="i-tabla__destacada">P-0417</td><td>Elena Navarro</td><td><span class="i-etiqueta" style="color: var(--mlt-sys-color-texto-inverso); background-color: var(--mlt-sys-color-gris-2)">Cerrado</span></td><td class="i-tabla__numero">215,50 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="i-comparacion__panel i-comparacion__panel--bien">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">check_circle</span>Bien</p>
+        <div class="i-comparacion__lienzo">
+          <table class="i-tabla">
+            <thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th class="i-tabla__numero">Importe</th></tr></thead>
+            <tbody>
+              <tr><td class="i-tabla__destacada">P-0421</td><td>Ana García</td><td><span class="i-etiqueta i-etiqueta--exito">Enviado</span></td><td class="i-tabla__numero">480,00 €</td></tr>
+              <tr><td class="i-tabla__destacada">P-0420</td><td>Luis Ortega</td><td><span class="i-etiqueta i-etiqueta--aviso">Pendiente</span></td><td class="i-tabla__numero">1.250,00 €</td></tr>
+              <tr><td class="i-tabla__destacada">P-0419</td><td>Marta Peris</td><td><span class="i-etiqueta i-etiqueta--error">Rechazado</span></td><td class="i-tabla__numero">89,90 €</td></tr>
+              <tr><td class="i-tabla__destacada">P-0418</td><td>Jorge Blasco</td><td><span class="i-etiqueta i-etiqueta--informacion">En fabricación</span></td><td class="i-tabla__numero">640,00 €</td></tr>
+              <tr><td class="i-tabla__destacada">P-0417</td><td>Elena Navarro</td><td><span class="i-etiqueta i-etiqueta--gris">Cerrado</span></td><td class="i-tabla__numero">215,50 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+@use '@angular/material' as mat;
+html {
+  @include mat.card-overrides(
+    (
+      elevated-container-color: var(--mlt-sys-color-superficie),
+      elevated-container-elevation: var(--mlt-sys-shadow-2),
+    )
+  );
+}

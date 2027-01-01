@@ -12,11 +12,11 @@ describe('Mensajes', () => {
   }
 
   function panel(): HTMLElement | null {
-    return (fixture.nativeElement as HTMLElement).querySelector('.mensajes');
+    return (fixture.nativeElement as HTMLElement).querySelector('.c-mensajes');
   }
 
   function textos(): string[] {
-    return Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.mensajes__texto')).map(
+    return Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.c-mensajes__texto')).map(
       (e) => e.textContent?.trim() ?? '',
     );
   }
@@ -41,11 +41,11 @@ describe('Mensajes', () => {
       { severity: 'ERROR', message: 'Fallo' },
     ]);
 
-    const secciones = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.mensajes__seccion'));
+    const secciones = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.c-mensajes__seccion'));
     expect(secciones.map((s) => s.className)).toEqual([
-      'mensajes__seccion mensajes__seccion--error',
-      'mensajes__seccion mensajes__seccion--warning',
-      'mensajes__seccion mensajes__seccion--info',
+      'c-mensajes__seccion c-mensajes__seccion--error',
+      'c-mensajes__seccion c-mensajes__seccion--warning',
+      'c-mensajes__seccion c-mensajes__seccion--info',
     ]);
     expect(textos()).toEqual(['Fallo', 'Cuidado', 'Guardado']);
   });
@@ -53,7 +53,7 @@ describe('Mensajes', () => {
   it('un mensaje sin severity es un ERROR', () => {
     poner([{ message: 'Sin severity' }]);
 
-    expect(panel()?.querySelector('.mensajes__seccion--error')).not.toBeNull();
+    expect(panel()?.querySelector('.c-mensajes__seccion--error')).not.toBeNull();
     expect(panel()?.getAttribute('role')).toBe('alert');
   });
 
@@ -68,7 +68,7 @@ describe('Mensajes', () => {
   it('un string suelto es un ERROR con ese texto', () => {
     poner('Algo ha ido mal');
     expect(textos()).toEqual(['Algo ha ido mal']);
-    expect(panel()?.querySelector('.mensajes__seccion--error')).not.toBeNull();
+    expect(panel()?.querySelector('.c-mensajes__seccion--error')).not.toBeNull();
 
     poner(['Otro fallo', { severity: 'INFO', message: 'Dato' }]);
     expect(textos()).toEqual(['Otro fallo', 'Dato']);
@@ -80,15 +80,25 @@ describe('Mensajes', () => {
     expect(panel()?.getAttribute('role')).toBe('status');
   });
 
+  it('con un error y una información el panel es de error', () => {
+    poner([
+      { severity: 'INFO', message: 'Dato' },
+      { severity: 'ERROR', message: 'Fallo' },
+    ]);
+
+    expect(panel()?.classList).toContain('c-mensajes--error');
+    expect(panel()?.classList).not.toContain('c-mensajes--info');
+  });
+
   it('cada línea empieza por el nombre de su sección, oculto a la vista', () => {
     poner([{ severity: 'WARNING', message: 'Cuidado' }]);
 
-    expect(panel()?.querySelector('.mensajes__oculto')?.textContent).toBe('Aviso: ');
+    expect(panel()?.querySelector('.c-mensajes__oculto')?.textContent).toBe('Aviso: ');
   });
 
   it('la traza empieza plegada y se despliega y se pliega', () => {
     poner([{ severity: 'ERROR', message: 'Error interno', stacktrace: 'java.lang.Boom' }]);
-    const boton = () => panel()?.querySelector('.mensajes__traza-boton') as HTMLButtonElement;
+    const boton = () => panel()?.querySelector('.c-mensajes__boton--traza') as HTMLButtonElement;
 
     expect(panel()?.querySelector('textarea')).toBeNull();
 
@@ -105,7 +115,7 @@ describe('Mensajes', () => {
 
   it('cerrar oculta el panel y otra lista lo vuelve a sacar con las trazas plegadas', () => {
     poner([{ severity: 'ERROR', message: 'Error interno', stacktrace: 'Boom' }]);
-    (panel()?.querySelector('.mensajes__traza-boton') as HTMLButtonElement).click();
+    (panel()?.querySelector('.c-mensajes__boton--traza') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(panel()?.querySelector('textarea')).not.toBeNull();
 

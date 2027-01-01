@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.c-campo-lectura {
+  --campo-lectura-color-etiqueta: var(--mlt-sys-color-texto-secundario);
+  --campo-lectura-color-valor: var(--mlt-sys-color-texto);
+  --campo-lectura-font-size-etiqueta: var(--mlt-sys-font-size-1);
+  --campo-lectura-font-size-valor: var(--mlt-sys-font-size-3);
+  --campo-lectura-line-height-etiqueta: var(--mlt-sys-line-height-3);
+  --campo-lectura-line-height-valor: var(--mlt-sys-line-height-3);
+  --campo-lectura-gap: var(--mlt-sys-margin-1);
+
+  margin: 0;
+
+  &__etiqueta {
+    font-size: var(--campo-lectura-font-size-etiqueta);
+    line-height: var(--campo-lectura-line-height-etiqueta);
+    color: var(--campo-lectura-color-etiqueta);
+  }
+
+  &__valor {
+    margin: var(--campo-lectura-gap) 0 0;
+    font-size: var(--campo-lectura-font-size-valor);
+    line-height: var(--campo-lectura-line-height-valor);
+    color: var(--campo-lectura-color-valor);
+  }
+}

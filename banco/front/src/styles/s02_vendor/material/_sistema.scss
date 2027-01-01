@@ -1,23 +1,90 @@
-// Tema de Material 3 por defecto (System Tokens --mat-sys-*).
-@use '@angular/material' as mat;
-
-html {
-  height: 100%;
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
-      ),
-      typography: Roboto,
-      density: 0,
-    )
+@use 'sass:map';
+@function _c($n) {
+  @return var(--mlt-sys-color-#{$n});
+}
+@function _tipo($nombre, $size, $peso, $alto) {
+  $f: var(--mlt-sys-font-default);
+  $s: var(--mlt-sys-font-size-#{$size});
+  $w: var(--mlt-sys-font-weight-#{$peso});
+  $l: var(--mlt-sys-line-height-#{$alto});
+  @return (
+    '#{$nombre}': #{$w} #{$s} / #{$l} #{$f},
+    '#{$nombre}-font': $f,
+    '#{$nombre}-size': $s,
+    '#{$nombre}-weight': $w,
+    '#{$nombre}-line-height': $l,
+    '#{$nombre}-tracking': normal
   );
 }
-
-body {
-  color-scheme: light;
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
+$sistema-material: (
+  primary: _c('principal-5'),
+  on-primary: _c('texto-inverso'),
+  primary-container: _c('principal-blanco-6'),
+  on-primary-container: _c('principal-2'),
+  inverse-primary: _c('principal-9'),
+  secondary: _c('texto-secundario'),
+  on-secondary: _c('texto-inverso'),
+  secondary-container: _c('principal-blanco-6'),
+  on-secondary-container: _c('principal-2'),
+  tertiary: _c('alternativo-5'),
+  on-tertiary: _c('texto-inverso'),
+  tertiary-container: _c('alternativo-9'),
+  on-tertiary-container: _c('alternativo-2'),
+  error: _c('error-5'),
+  on-error: _c('texto-inverso'),
+  error-container: _c('error-9'),
+  on-error-container: _c('error-2'),
+  background: _c('fondo'),
+  on-background: _c('texto'),
+  surface: _c('superficie'),
+  on-surface: _c('texto'),
+  surface-variant: _c('gris-8'),
+  on-surface-variant: _c('texto-secundario'),
+  surface-container-lowest: _c('superficie'),
+  surface-container-low: _c('fondo'),
+  surface-container: _c('superficie'),
+  surface-container-high: _c('superficie'),
+  surface-container-highest: _c('gris-8'),
+  surface-bright: _c('superficie'),
+  surface-dim: _c('gris-8'),
+  surface-tint: _c('principal-5'),
+  outline: _c('borde-campo'),
+  outline-variant: _c('borde'),
+  inverse-surface: _c('gris-1'),
+  inverse-on-surface: _c('gris-9'),
+  level0: none,
+  level1: var(--mlt-sys-shadow-1),
+  level2: var(--mlt-sys-shadow-3),
+  level3: var(--mlt-sys-shadow-4),
+  level4: var(--mlt-sys-shadow-4),
+  level5: var(--mlt-sys-shadow-5),
+  corner-none: 0,
+  corner-extra-small: var(--mlt-sys-border-radius-1),
+  corner-extra-small-top: var(--mlt-sys-border-radius-1) var(--mlt-sys-border-radius-1) 0 0,
+  corner-small: var(--mlt-sys-border-radius-1),
+  corner-medium: var(--mlt-sys-border-radius-1),
+  corner-large: var(--mlt-sys-border-radius-1),
+  corner-extra-large: var(--mlt-sys-border-radius-1),
+  corner-full: var(--mlt-sys-border-radius-2),
+);
+@each $args
+  in (
+    (display-large 9 2 1),
+    (display-medium 8 2 1),
+    (display-small 7 2 1),
+    (headline-large 7 2 1),
+    (headline-medium 6 2 1),
+    (headline-small 5 2 2),
+    (title-large 5 2 2),
+    (title-medium 3 2 3),
+    (title-small 2 2 3),
+    (body-large 3 1 3),
+    (body-medium 2 1 3),
+    (body-small 1 1 3),
+    (label-large 2 2 3),
+    (label-medium 1 2 3),
+    (label-small 1 2 3)
+  )
+{
+  $sistema-material: map.merge($sistema-material, _tipo($args...));
 }

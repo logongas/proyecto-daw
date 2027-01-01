@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="imagenes.css" rel="stylesheet" />
+    <style>
+      .rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mlt-sys-margin-4); }
+      .producto { display: flex; flex-direction: column; gap: var(--mlt-sys-margin-2); padding: var(--mlt-sys-padding-4); }
+      .mal img { width: 100%; }
+      .foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--mlt-sys-border-radius-1); }
+      .foto img { width: 100%; height: 100%; object-fit: cover; }
+      .foto::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--mlt-sys-width-1) color-mix(in srgb, var(--mlt-sys-color-gris-1) 10%, transparent); }
+      .foto--vacia { display: flex; align-items: center; justify-content: center; background-color: var(--mlt-sys-color-fondo); color: var(--mlt-sys-color-icono); }
+      .foto--vacia::after { content: none; }
+    </style>
+  </head>
+  <body>
+    <div id="captura" class="i-comparacion">
+      <section class="i-comparacion__panel i-comparacion__panel--mal">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">cancel</span>Mal</p>
+        <div class="i-comparacion__lienzo">
+          <h3 class="g--font-size-5 g--font-weight-2 g--margin-bottom-4">Catálogo</h3>
+          <div class="rejilla">
+            <article class="i-tarjeta producto mal"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23ffffff'/%3E%3Crect x='130' y='120' width='18' height='150' rx='4' fill='%238a5a33'/%3E%3Crect x='252' y='120' width='18' height='150' rx='4' fill='%238a5a33'/%3E%3Crect x='140' y='135' width='120' height='30' rx='4' fill='%23a9713f'/%3E%3Crect x='140' y='185' width='120' height='22' rx='4' fill='%23a9713f'/%3E%3Crect x='115' y='260' width='170' height='28' rx='8' fill='%23a9713f'/%3E%3Crect x='128' y='288' width='18' height='100' rx='4' fill='%238a5a33'/%3E%3Crect x='254' y='288' width='18' height='100' rx='4' fill='%238a5a33'/%3E%3Crect x='146' y='340' width='108' height='10' rx='4' fill='%238a5a33'/%3E%3C/svg%3E" alt="Silla Olmo" /><p class="g--font-weight-2">Silla Olmo</p><p class="g--font-size-2 g--color-texto-secundario">49,00 €</p></article>
+            <article class="i-tarjeta producto mal"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23ffffff'/%3E%3Crect x='130' y='100' width='340' height='30' rx='8' fill='%23c08a52'/%3E%3Crect x='155' y='130' width='290' height='18' rx='4' fill='%23a9713f'/%3E%3Crect x='160' y='148' width='22' height='112' rx='4' fill='%238a5a33'/%3E%3Crect x='418' y='148' width='22' height='112' rx='4' fill='%238a5a33'/%3E%3Crect x='182' y='215' width='236' height='12' rx='4' fill='%23a9713f'/%3E%3C/svg%3E" alt="Mesa de centro Roble" /><p class="g--font-weight-2">Mesa de centro Roble</p><p class="g--font-size-2 g--color-texto-secundario">129,00 €</p></article>
+            <article class="i-tarjeta producto mal"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e9e2d8'/%3E%3Crect y='300' width='400' height='100' fill='%23c9b9a4'/%3E%3Crect x='70' y='130' width='260' height='110' rx='24' fill='%233f6f6a'/%3E%3Crect x='40' y='190' width='60' height='100' rx='20' fill='%23325955'/%3E%3Crect x='300' y='190' width='60' height='100' rx='20' fill='%23325955'/%3E%3Crect x='92' y='215' width='108' height='55' rx='12' fill='%234d857f'/%3E%3Crect x='202' y='215' width='106' height='55' rx='12' fill='%234d857f'/%3E%3Crect x='92' y='265' width='216' height='30' rx='4' fill='%233f6f6a'/%3E%3Crect x='70' y='290' width='16' height='28' rx='4' fill='%235a3d28'/%3E%3Crect x='314' y='290' width='16' height='28' rx='4' fill='%235a3d28'/%3E%3C/svg%3E" alt="Sofá Nogal" /><p class="g--font-weight-2">Sofá Nogal</p><p class="g--font-size-2 g--color-texto-secundario">449,00 €</p></article>
+            <article class="i-tarjeta producto mal"><p class="g--font-weight-2">Cómoda Pino</p><p class="g--font-size-2 g--color-texto-secundario">189,00 €</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="i-comparacion__panel i-comparacion__panel--bien">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">check_circle</span>Bien</p>
+        <div class="i-comparacion__lienzo">
+          <h3 class="g--font-size-5 g--font-weight-2 g--margin-bottom-4">Catálogo</h3>
+          <div class="rejilla">
+            <article class="i-tarjeta producto"><div class="foto"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23ffffff'/%3E%3Crect x='130' y='120' width='18' height='150' rx='4' fill='%238a5a33'/%3E%3Crect x='252' y='120' width='18' height='150' rx='4' fill='%238a5a33'/%3E%3Crect x='140' y='135' width='120' height='30' rx='4' fill='%23a9713f'/%3E%3Crect x='140' y='185' width='120' height='22' rx='4' fill='%23a9713f'/%3E%3Crect x='115' y='260' width='170' height='28' rx='8' fill='%23a9713f'/%3E%3Crect x='128' y='288' width='18' height='100' rx='4' fill='%238a5a33'/%3E%3Crect x='254' y='288' width='18' height='100' rx='4' fill='%238a5a33'/%3E%3Crect x='146' y='340' width='108' height='10' rx='4' fill='%238a5a33'/%3E%3C/svg%3E" alt="Silla Olmo" /></div><p class="g--font-weight-2">Silla Olmo</p><p class="g--font-size-2 g--color-texto-secundario">49,00 €</p></article>
+            <article class="i-tarjeta producto"><div class="foto"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23ffffff'/%3E%3Crect x='130' y='100' width='340' height='30' rx='8' fill='%23c08a52'/%3E%3Crect x='155' y='130' width='290' height='18' rx='4' fill='%23a9713f'/%3E%3Crect x='160' y='148' width='22' height='112' rx='4' fill='%238a5a33'/%3E%3Crect x='418' y='148' width='22' height='112' rx='4' fill='%238a5a33'/%3E%3Crect x='182' y='215' width='236' height='12' rx='4' fill='%23a9713f'/%3E%3C/svg%3E" alt="Mesa de centro Roble" /></div><p class="g--font-weight-2">Mesa de centro Roble</p><p class="g--font-size-2 g--color-texto-secundario">129,00 €</p></article>
+            <article class="i-tarjeta producto"><div class="foto"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e9e2d8'/%3E%3Crect y='300' width='400' height='100' fill='%23c9b9a4'/%3E%3Crect x='70' y='130' width='260' height='110' rx='24' fill='%233f6f6a'/%3E%3Crect x='40' y='190' width='60' height='100' rx='20' fill='%23325955'/%3E%3Crect x='300' y='190' width='60' height='100' rx='20' fill='%23325955'/%3E%3Crect x='92' y='215' width='108' height='55' rx='12' fill='%234d857f'/%3E%3Crect x='202' y='215' width='106' height='55' rx='12' fill='%234d857f'/%3E%3Crect x='92' y='265' width='216' height='30' rx='4' fill='%233f6f6a'/%3E%3Crect x='70' y='290' width='16' height='28' rx='4' fill='%235a3d28'/%3E%3Crect x='314' y='290' width='16' height='28' rx='4' fill='%235a3d28'/%3E%3C/svg%3E" alt="Sofá Nogal" /></div><p class="g--font-weight-2">Sofá Nogal</p><p class="g--font-size-2 g--color-texto-secundario">449,00 €</p></article>
+            <article class="i-tarjeta producto"><div class="foto foto--vacia" role="img" aria-label="Cómoda Pino"><span class="material-symbols-outlined" aria-hidden="true">chair</span></div><p class="g--font-weight-2">Cómoda Pino</p><p class="g--font-size-2 g--color-texto-secundario">189,00 €</p></article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

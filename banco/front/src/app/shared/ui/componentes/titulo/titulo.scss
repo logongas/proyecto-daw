@@ -1,18 +1,80 @@
-.titulo {
+:host {
+  display: block;
+  width: 100%;
+}
+
+.c-titulo {
+  --titulo-color: var(--mlt-sys-color-texto);
+  --titulo-color-icono: var(--mlt-sys-color-principal-5);
+  --titulo-color-fondo-icono: var(--mlt-sys-color-principal-blanco-6);
+  --titulo-color-fondo-icono-xl: var(--mlt-sys-color-superficie);
+  --titulo-color-descripcion: var(--mlt-sys-color-texto-secundario);
+  --titulo-font-weight: var(--mlt-sys-font-weight-2);
+  --titulo-font-size: var(--mlt-sys-font-size-5);
+  --titulo-font-size-xl: var(--mlt-sys-font-size-6);
+  --titulo-font-size-descripcion: var(--mlt-sys-font-size-2);
+  --titulo-line-height: var(--mlt-sys-line-height-2);
+  --titulo-line-height-xl: var(--mlt-sys-line-height-1);
+  --titulo-line-height-descripcion: var(--mlt-sys-line-height-3);
+  --titulo-size-icono: var(--mlt-sys-width-6);
+  --titulo-size-caja-icono: var(--mlt-sys-width-8);
+  --titulo-border-radius-icono: var(--mlt-sys-border-radius-1);
+  --titulo-shadow-icono-xl: var(--mlt-sys-shadow-1);
+  --titulo-gap: var(--mlt-sys-margin-4);
+  --titulo-gap-icono: var(--mlt-sys-margin-3);
+  --titulo-margin-top-descripcion: var(--mlt-sys-margin-1);
+  --titulo-privateState-font-size: var(--titulo-font-size);
+  --titulo-privateState-line-height: var(--titulo-line-height);
+  // Por defecto el título va en una tarjeta blanca: la caja del icono es teñida.
+  --titulo-privateState-background-color-icono: var(--titulo-color-fondo-icono);
+  --titulo-privateState-box-shadow-icono: none;
+
+  &--xl {
+    --titulo-privateState-font-size: var(--titulo-font-size-xl);
+    --titulo-privateState-line-height: var(--titulo-line-height-xl);
+    // El de página va sobre el fondo: la caja es blanca y con sombra.
+    --titulo-privateState-background-color-icono: var(--titulo-color-fondo-icono-xl);
+    --titulo-privateState-box-shadow-icono: var(--titulo-shadow-icono-xl);
+  }
+
+  // El título y, a su derecha, lo que se ponga dentro de mlt-titulo, centrados en vertical.
+  &__linea {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--titulo-gap);
+  }
+
   &__texto {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--titulo-gap-icono);
     margin: 0;
-    font: var(--mat-sys-title-large);
+    font-size: var(--titulo-privateState-font-size);
+    font-weight: var(--titulo-font-weight);
+    line-height: var(--titulo-privateState-line-height);
+    color: var(--titulo-color);
   }
 
-  &--xl &__texto {
-    font: var(--mat-sys-headline-medium);
+  &__icono {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--titulo-size-caja-icono);
+    height: var(--titulo-size-caja-icono);
+    border-radius: var(--titulo-border-radius-icono);
+    background-color: var(--titulo-privateState-background-color-icono);
+    box-shadow: var(--titulo-privateState-box-shadow-icono);
+    font-size: var(--titulo-size-icono);
+    color: var(--titulo-color-icono);
   }
 
   &__descripcion {
-    margin: 0.25rem 0 0;
-    color: var(--mat-sys-on-surface-variant);
+    margin: var(--titulo-margin-top-descripcion) 0 0;
+    font-size: var(--titulo-font-size-descripcion);
+    line-height: var(--titulo-line-height-descripcion);
+    color: var(--titulo-color-descripcion);
   }
 }

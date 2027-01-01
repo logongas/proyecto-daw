@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <style>
+      .rejilla {
+        display: grid;
+        grid-template-columns: repeat(4, max-content);
+        gap: var(--mlt-sys-margin-5) var(--mlt-sys-margin-6);
+        align-items: center;
+        justify-items: start;
+      }
+    </style>
+    <link href="imagenes.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="captura">
+      <div class="i-tarjeta rejilla">
+        <span></span>
+        <p class="g--font-size-2 g--font-weight-2">Normal</p>
+        <p class="g--font-size-2 g--font-weight-2">Alternativa</p>
+        <p class="g--font-size-2 g--font-weight-2">Peligrosa</p>
+        <div><p class="g--font-size-2 g--font-weight-2">Primaria</p><p class="g--font-size-1 g--color-texto-secundario">Fondo de color</p></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-primaria c-boton--size-m">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-alternativa c-boton--importancia-primaria c-boton--size-m">Pedido urgente</button></div>
+        <div><button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-primaria c-boton--size-m">Borrar</button></div>
+        <div><p class="g--font-size-2 g--font-weight-2">Secundaria</p><p class="g--font-size-1 g--color-texto-secundario">Borde y texto</p></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-m">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-alternativa c-boton--importancia-secundaria c-boton--size-m">Pedido urgente</button></div>
+        <div><button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-secundaria c-boton--size-m">Borrar</button></div>
+        <div><p class="g--font-size-2 g--font-weight-2">Terciaria</p><p class="g--font-size-1 g--color-texto-secundario">Solo texto</p></div>
+        <div><button class="c-boton c-boton--funcion-normal c-boton--importancia-terciaria c-boton--size-m">Guardar</button></div>
+        <div><button class="c-boton c-boton--funcion-alternativa c-boton--importancia-terciaria c-boton--size-m">Pedido urgente</button></div>
+        <div><button class="c-boton c-boton--funcion-peligrosa c-boton--importancia-terciaria c-boton--size-m">Borrar</button></div>
+      </div>
+    </div>
+  </body>
+</html>

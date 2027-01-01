@@ -1,28 +1,24 @@
 ---
-description: "Colores, tipografía, disposición y estilo de las pantallas"
+description: "El color principal del banco (cian) y la disposición de sus pantallas: portada, entrada al panel, marco del panel, listado, detalle y confirmación"
 ---
 
 # Diseño gráfico
 
-El diseño gráfico propio del banco está **pendiente**: hoy es un prototipo con el tema de Material 3 por defecto, y esta página cuenta cómo se ve ahora. Cuando se haga, seguirá la estructura de estilos de la [arquitectura común del front](../../comun/front/arquitectura.md). Cómo están repartidos los estilos en `banco/front/src/styles/` lo cuenta la [arquitectura del front](arquitectura.md#diseño-gráfico).
+El banco se ve como dicen el tema común [Diseño gráfico](../../comun/front/diseno-grafico/TEMA.md), y sus estilos se escriben como dice el tema [Estilos](../../comun/front/estilos/TEMA.md). Cómo están repartidos en `banco/front/src/styles/` lo cuenta la [arquitectura del front](arquitectura.md#diseño-gráfico). Aquí está solo lo propio del banco.
 
-## Colores y tipografía
+## Color principal
 
-- Tema claro (`color-scheme: light`) de `mat.theme` en `src/styles/s02_vendor/material/_sistema.scss`: paleta `azure` como primaria y `blue` como terciaria, densidad `0`. No hay `*-overrides`: los colores son los que genera Material.
-- El fondo de la página es `--mat-sys-surface` y el texto `--mat-sys-on-surface`, con la tipografía `body-medium`.
-- Letra Roboto (300, 400 y 500) e iconos Material Symbols Outlined, cargados de Google Fonts en `src/index.html`.
-- Los títulos de página (`mlt-titulo tamanyo-xl`) usan `headline-medium`; el título de la cabecera del panel, `title-large`. Las notas de ayuda (la de la contraseña en el detalle del trabajador) van en `body-small` y `--mat-sys-on-surface-variant`.
+Cian: `principal` apunta a la gama `cian` y `principal-blanco` a `cian-blanco`, en `banco/front/src/styles/s01_utilities/_variables.scss`.
 
-## Disposición
+## Disposición de las pantallas
 
-- **Páginas** (`mlt-pagina`): todo en una columna, alineado a la izquierda, con `1.5rem` de margen y `1rem` entre bloques. Lo mismo vale para la portada, el login y las pantallas del panel.
-- **Panel**: la cabecera (`mat-toolbar`) arriba a todo el ancho y, debajo, el menú lateral de `14rem`, siempre visible, y la zona central. Ocupa toda la altura de la ventana. No hay versión móvil.
-- **Login**: el formulario tiene como mucho `28rem` de ancho.
-- **Diálogos**: el detalle de un CRUD mide `32rem` de ancho y la confirmación `480px`, los dos con un máximo de `90vw`. El título y la × van en la misma línea.
-- **Tablas** (`mlt-tabla`): a todo el ancho; la columna destacada (en trabajadores, el nombre) va en negrita `500` y las filas que se pueden pulsar se marcan con `--mat-sys-surface-container-low` al pasar el ratón.
-- **Mensajes** (`mlt-mensajes`): un recuadro con esquinas de `8px` y fondo `--mat-sys-surface-container`; el icono de cada mensaje es del color de error, terciario o primario según sea un error, un aviso o una información.
+No hay versión móvil.
 
-## Botones y opciones desactivadas
-
-- Todos los botones son `<button boton>` y se ven igual, también «Cancelar»: una píldora de `40px` de alto y radio `20px` con el color primario y el texto en `label-large` (`src/styles/s04_components/_boton.scss`). Desactivados (como «Hazte cliente» y «Entrar» de la portada) son grises, con los porcentajes de Material (12 % de fondo y 38 % de texto).
-- Las opciones desactivadas del menú lateral se ven con opacidad `0.38` y no reaccionan al ratón.
+| Pantalla | Disposición |
+|---|---|
+| Portada (`features/portada/`) | Columna centrada de ancho `--mlt-sys-max-width-4`. «Banco Mislata» con el enlace «Acceso de trabajadores» a la derecha del título; debajo, el texto y los botones «Hazte cliente» (primario) y «Entrar» (secundario), de tamaño `l` y desactivados |
+| Entrar al panel (`shared/common/login/`) | Tarjeta centrada de ancho `--mlt-sys-max-width-1`: título, los dos campos, los mensajes y, a la derecha, «Cancelar» y «Entrar» |
+| Panel (`shared/common/main-layout/`) | Ocupa la altura de la ventana. Cabecera a todo el ancho, con el logotipo (el icono de un banco, blanco sobre cian), «Panel de Banco Mislata» y a la derecha el icono de usuario y el nombre del trabajador, y debajo el menú lateral fijo, siempre visible, los dos en blanco, y la zona central, sobre el color de fondo. La opción en la que se está va en cian, teñida y con una franja a la izquierda |
+| Listado de trabajadores | El título con «Nuevo trabajador» a la derecha y debajo la tabla a todo el ancho, con el nombre como columna destacada |
+| Detalle de un trabajador | Diálogo de ancho `--mlt-sys-max-width-2`, con los campos en una columna: la fecha de alta arriba y la nota bajo la contraseña, solo al editar. Abajo, los mensajes y los botones, con «Borrar» separado a la izquierda |
+| Confirmación del borrado | Diálogo de ancho `--mlt-sys-max-width-1` |

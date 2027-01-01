@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="imagenes.css" rel="stylesheet" />
+    <style>
+      .prov__titulo { font-size: var(--mlt-sys-font-size-3); font-weight: var(--mlt-sys-font-weight-2); }
+      .prov { display: grid; grid-template-columns: 1fr auto auto; gap: var(--mlt-sys-margin-4); align-items: center; font-size: var(--mlt-sys-font-size-2); }
+      .prov__nombre, .prov__precio { font-weight: var(--mlt-sys-font-weight-2); }
+      .prov__precio { font-variant-numeric: tabular-nums; }
+      .prov__detalle { color: var(--mlt-sys-color-texto-secundario); font-size: var(--mlt-sys-font-size-1); }
+      .caja { display: flex; flex-direction: column; gap: var(--mlt-sys-margin-3); }
+      .lineas, .lineas .prov__titulo, .lineas .prov, .lineas .prov > *:not(button), .lineas .prov__nombre { border: var(--mlt-sys-width-1) solid var(--mlt-sys-color-borde-campo); }
+      .lineas { padding: var(--mlt-sys-padding-3); border-radius: var(--mlt-sys-border-radius-1); background-color: var(--mlt-sys-color-superficie); }
+      .lineas .prov__titulo { padding: var(--mlt-sys-padding-2); border-radius: var(--mlt-sys-border-radius-1); }
+      .lineas .prov { padding: var(--mlt-sys-padding-2); gap: var(--mlt-sys-margin-2); border-radius: var(--mlt-sys-border-radius-1); }
+      .lineas .prov > *:not(button) { align-self: stretch; padding: var(--mlt-sys-padding-1); border-radius: var(--mlt-sys-border-radius-1); }
+      .lineas .prov__nombre { border-width: 0 0 var(--mlt-sys-width-1); }
+    </style>
+  </head>
+  <body>
+    <div id="captura" class="i-comparacion" style="--i-comparacion-ancho: var(--mlt-sys-max-width-2)">
+      <section class="i-comparacion__panel i-comparacion__panel--mal">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">cancel</span>Mal</p>
+        <div class="i-comparacion__lienzo">
+          <div class="caja lineas">
+            <h3 class="prov__titulo">Elegir proveedor de tablero de roble</h3>
+            <div class="prov ">
+              <div><p class="prov__nombre">Maderas Sierra</p><p class="prov__detalle">Entrega en 5 días · Mínimo 20 tableros</p></div>
+              <p class="prov__precio">38,50 €</p>
+              <button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-s">Elegir</button>
+            </div>
+            <div class="prov ">
+              <div><p class="prov__nombre">Tableros del Turia</p><p class="prov__detalle">Entrega en 3 días · Mínimo 50 tableros</p></div>
+              <p class="prov__precio">41,20 €</p>
+              <button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-s">Elegir</button>
+            </div>
+            <div class="prov ">
+              <div><p class="prov__nombre">Aserradero Ruiz</p><p class="prov__detalle">Entrega en 9 días · Mínimo 10 tableros</p></div>
+              <p class="prov__precio">36,90 €</p>
+              <button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-s">Elegir</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="i-comparacion__panel i-comparacion__panel--bien">
+        <p class="i-comparacion__rotulo"><span class="material-symbols-outlined i-icono--m" aria-hidden="true">check_circle</span>Bien</p>
+        <div class="i-comparacion__lienzo">
+          <div class="i-tarjeta caja">
+            <h3 class="prov__titulo">Elegir proveedor de tablero de roble</h3>
+            <div class="prov i-tarjeta__hundido">
+              <div><p class="prov__nombre">Maderas Sierra</p><p class="prov__detalle">Entrega en 5 días · Mínimo 20 tableros</p></div>
+              <p class="prov__precio">38,50 €</p>
+              <button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-s">Elegir</button>
+            </div>
+            <div class="prov i-tarjeta__hundido">
+              <div><p class="prov__nombre">Tableros del Turia</p><p class="prov__detalle">Entrega en 3 días · Mínimo 50 tableros</p></div>
+              <p class="prov__precio">41,20 €</p>
+              <button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-s">Elegir</button>
+            </div>
+            <div class="prov i-tarjeta__hundido">
+              <div><p class="prov__nombre">Aserradero Ruiz</p><p class="prov__detalle">Entrega en 9 días · Mínimo 10 tableros</p></div>
+              <p class="prov__precio">36,90 €</p>
+              <button class="c-boton c-boton--funcion-normal c-boton--importancia-secundaria c-boton--size-s">Elegir</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

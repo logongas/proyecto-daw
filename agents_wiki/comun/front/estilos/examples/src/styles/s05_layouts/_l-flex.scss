@@ -1,0 +1,22 @@
+.l-flex {
+  display: flex;
+  gap: var(--mlt-sys-margin-3);
+  align-items: center;
+  &--direction-column {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  &--justify-content-flex-end {
+    justify-content: flex-end;
+  }
+  &--justify-content-space-between {
+    justify-content: space-between;
+  }
+  // Áreas más pegadas, como los botones de una fila.
+  &--gap-2 {
+    gap: var(--mlt-sys-margin-2);
+  }
+  &__area--margin-right-auto {
+    margin-right: auto;
+  }
+}

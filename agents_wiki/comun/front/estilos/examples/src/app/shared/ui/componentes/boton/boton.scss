@@ -1,0 +1,150 @@
+.c-boton {
+  --boton-color-normal: var(--mlt-sys-color-principal-5);
+  --boton-color-normal-hover: var(--mlt-sys-color-principal-4);
+  --boton-color-normal-activo: var(--mlt-sys-color-principal-3);
+  --boton-color-normal-tinte: var(--mlt-sys-color-principal-blanco-6);
+  --boton-color-alternativa: var(--mlt-sys-color-alternativo-5);
+  --boton-color-alternativa-hover: var(--mlt-sys-color-alternativo-4);
+  --boton-color-alternativa-activo: var(--mlt-sys-color-alternativo-3);
+  --boton-color-alternativa-tinte: var(--mlt-sys-color-alternativo-9);
+  --boton-color-peligrosa: var(--mlt-sys-color-peligroso-5);
+  --boton-color-peligrosa-hover: var(--mlt-sys-color-peligroso-4);
+  --boton-color-peligrosa-activo: var(--mlt-sys-color-peligroso-3);
+  --boton-color-peligrosa-tinte: var(--mlt-sys-color-peligroso-9);
+  --boton-color-texto-primaria: var(--mlt-sys-color-texto-inverso);
+  --boton-color-deshabilitado: var(--mlt-sys-color-fondo-deshabilitado);
+  --boton-color-texto-deshabilitado: var(--mlt-sys-color-texto-deshabilitado);
+  --boton-font-weight: var(--mlt-sys-font-weight-2);
+  --boton-border-width: var(--mlt-sys-width-1);
+  --boton-border-radius: var(--mlt-sys-border-radius-1);
+  --boton-shadow: var(--mlt-sys-shadow-1);
+  --boton-font-size-s: var(--mlt-sys-font-size-1);
+  --boton-padding-vertical-s: var(--mlt-sys-padding-1);
+  --boton-padding-horizontal-s: var(--mlt-sys-padding-2);
+  --boton-font-size-m: var(--mlt-sys-font-size-2);
+  --boton-padding-vertical-m: var(--mlt-sys-padding-2);
+  --boton-padding-horizontal-m: var(--mlt-sys-padding-4);
+  --boton-font-size-l: var(--mlt-sys-font-size-3);
+  --boton-padding-vertical-l: var(--mlt-sys-padding-3);
+  --boton-padding-horizontal-l: var(--mlt-sys-padding-6);
+  --boton-gap: var(--mlt-sys-margin-2);
+  --boton-line-height: var(--mlt-sys-line-height-3);
+  --boton-duration: var(--mlt-sys-duration-1);
+  --boton-width-foco: var(--mlt-sys-width-2);
+  --boton-separacion-foco: var(--mlt-sys-width-2);
+
+  // Por defecto: función normal, importancia primaria, tamaño m y sin foco
+  --boton-privateState-color: var(--boton-color-normal);
+  --boton-privateState-color-hover: var(--boton-color-normal-hover);
+  --boton-privateState-color-activo: var(--boton-color-normal-activo);
+  --boton-privateState-color-tinte: var(--boton-color-normal-tinte);
+  --boton-privateState-background-color: var(--boton-privateState-color);
+  --boton-privateState-border-color: var(--boton-privateState-color);
+  --boton-privateState-text-color: var(--boton-color-texto-primaria);
+  --boton-privateState-shadow: var(--boton-shadow);
+  --boton-privateState-font-size: var(--boton-font-size-m);
+  --boton-privateState-padding-vertical: var(--boton-padding-vertical-m);
+  --boton-privateState-padding-horizontal: var(--boton-padding-horizontal-m);
+  --boton-privateState-outline-style: none;
+  --boton-privateState-cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--boton-gap);
+  font-family: inherit;
+  font-weight: var(--boton-font-weight);
+  font-size: var(--boton-privateState-font-size);
+  line-height: var(--boton-line-height);
+  padding: var(--boton-privateState-padding-vertical) var(--boton-privateState-padding-horizontal);
+  border: var(--boton-border-width) solid var(--boton-privateState-border-color);
+  border-radius: var(--boton-border-radius);
+  background-color: var(--boton-privateState-background-color);
+  color: var(--boton-privateState-text-color);
+  box-shadow: var(--boton-privateState-shadow);
+  text-decoration: none;
+  white-space: nowrap;
+  outline: var(--boton-width-foco) var(--boton-privateState-outline-style) var(--boton-privateState-color);
+  outline-offset: var(--boton-separacion-foco);
+  cursor: var(--boton-privateState-cursor);
+  transition:
+    background-color var(--boton-duration),
+    border-color var(--boton-duration),
+    color var(--boton-duration);
+  &--funcion-normal {
+    --boton-privateState-color: var(--boton-color-normal);
+    --boton-privateState-color-hover: var(--boton-color-normal-hover);
+    --boton-privateState-color-activo: var(--boton-color-normal-activo);
+    --boton-privateState-color-tinte: var(--boton-color-normal-tinte);
+  }
+  &--funcion-alternativa {
+    --boton-privateState-color: var(--boton-color-alternativa);
+    --boton-privateState-color-hover: var(--boton-color-alternativa-hover);
+    --boton-privateState-color-activo: var(--boton-color-alternativa-activo);
+    --boton-privateState-color-tinte: var(--boton-color-alternativa-tinte);
+  }
+  &--funcion-peligrosa {
+    --boton-privateState-color: var(--boton-color-peligrosa);
+    --boton-privateState-color-hover: var(--boton-color-peligrosa-hover);
+    --boton-privateState-color-activo: var(--boton-color-peligrosa-activo);
+    --boton-privateState-color-tinte: var(--boton-color-peligrosa-tinte);
+  }
+  &--importancia-primaria {
+    --boton-privateState-background-color: var(--boton-privateState-color);
+    --boton-privateState-border-color: var(--boton-privateState-color);
+    --boton-privateState-text-color: var(--boton-color-texto-primaria);
+    --boton-privateState-shadow: var(--boton-shadow);
+  }
+  &--importancia-secundaria {
+    --boton-privateState-background-color: transparent;
+    --boton-privateState-border-color: var(--boton-privateState-color);
+    --boton-privateState-text-color: var(--boton-privateState-color);
+    --boton-privateState-shadow: none;
+  }
+  &--importancia-terciaria {
+    --boton-privateState-background-color: transparent;
+    --boton-privateState-border-color: transparent;
+    --boton-privateState-text-color: var(--boton-privateState-color);
+    --boton-privateState-shadow: none;
+  }
+  &--size-s {
+    --boton-privateState-font-size: var(--boton-font-size-s);
+    --boton-privateState-padding-vertical: var(--boton-padding-vertical-s);
+    --boton-privateState-padding-horizontal: var(--boton-padding-horizontal-s);
+  }
+  &--size-m {
+    --boton-privateState-font-size: var(--boton-font-size-m);
+    --boton-privateState-padding-vertical: var(--boton-padding-vertical-m);
+    --boton-privateState-padding-horizontal: var(--boton-padding-horizontal-m);
+  }
+  &--size-l {
+    --boton-privateState-font-size: var(--boton-font-size-l);
+    --boton-privateState-padding-vertical: var(--boton-padding-vertical-l);
+    --boton-privateState-padding-horizontal: var(--boton-padding-horizontal-l);
+  }
+  &:hover {
+    --boton-privateState-color: var(--boton-privateState-color-hover);
+  }
+  &--importancia-secundaria:hover,
+  &--importancia-terciaria:hover {
+    --boton-privateState-background-color: var(--boton-privateState-color-tinte);
+  }
+  &:active {
+    --boton-privateState-color: var(--boton-privateState-color-activo);
+    --boton-privateState-shadow: none;
+  }
+  &:focus-visible {
+    --boton-privateState-outline-style: solid;
+  }
+  &:disabled {
+    --boton-privateState-background-color: var(--boton-color-deshabilitado);
+    --boton-privateState-border-color: var(--boton-color-deshabilitado);
+    --boton-privateState-text-color: var(--boton-color-texto-deshabilitado);
+    --boton-privateState-shadow: none;
+    --boton-privateState-cursor: default;
+  }
+  &--importancia-terciaria:disabled {
+    --boton-privateState-background-color: transparent;
+    --boton-privateState-border-color: transparent;
+  }
+}

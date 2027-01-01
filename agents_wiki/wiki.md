@@ -10,6 +10,8 @@ Cuenta cómo es ahora cada aplicación del proyecto y por qué. Su fuente es el 
 
 La carpeta `comun/` de la raíz tiene lo técnico que vale para todas las aplicaciones: lo de front y back a la vez, directamente en ella, y lo de cada parte, en `front/` y `back/`. Las páginas de una aplicación enlazan a ella y solo cuentan lo propio.
 
+El diseño gráfico es común: cómo se ven las pantallas está en el tema [Diseño gráfico](comun/front/diseno-grafico/TEMA.md) y cómo se escribe el SASS/CSS, en el tema [Estilos](comun/front/estilos/TEMA.md). El `front/diseno-grafico.md` de cada aplicación solo tiene su color principal y la disposición de sus pantallas.
+
 ## Una carpeta por aplicación
 
 Cada aplicación tiene su carpeta (`banco/`) y **todas tienen la misma estructura**:
@@ -34,7 +36,7 @@ Cada aplicación tiene su carpeta (`banco/`) y **todas tienen la misma estructur
 ├─ front/
 │  ├─ ADR.md
 │  ├─ arquitectura.md
-│  ├─ diseno-grafico.md
+│  ├─ diseno-grafico.md      su color principal y la disposición de sus pantallas
 │  ├─ glosario.md
 │  ├─ componente/            tema: TEMA.md, templates/, examples/
 │  └─ dialogo/               tema: TEMA.md, examples/

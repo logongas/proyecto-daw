@@ -16,7 +16,7 @@ import { Mensajes } from '../mensajes/mensajes';
   selector: 'mlt-recurso',
   imports: [Cargando, Mensajes],
   templateUrl: './recurso.html',
-  styles: ':host { display: block; width: 100%; }',
+  styleUrl: './recurso.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Recurso {

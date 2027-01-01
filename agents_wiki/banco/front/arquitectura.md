@@ -1,5 +1,5 @@
 ---
-description: "Lo propio del front del banco: versiones y cómo se creó el proyecto, proxy de /api, tema de Material por defecto, componentes de shared/ui que existen, árbol de rutas con sus zonas públicas y privadas, core/auth con GET /api/Sesion, marco del panel, menú lateral y login"
+description: "Lo propio del front del banco: versiones y cómo se creó el proyecto, proxy de /api, cómo están repartidos sus estilos, componentes de shared/ui que existen, árbol de rutas con sus zonas públicas y privadas, core/auth con GET /api/Sesion, marco del panel, menú lateral y login"
 ---
 
 # Arquitectura del front
@@ -8,7 +8,9 @@ La estructura de carpetas, las rutas y las reglas de dependencia son las [comune
 
 ## Versiones y proyecto
 
-Angular 22 con Angular Material y CDK 22, sin SSR, `zoneless` (sin `zone.js`), Signal Forms, Vitest para los tests y el prefijo `mlt`. La raíz, `shared/`, la portada y la bienvenida usan `OnPush`; los componentes del CRUD de trabajadores, generados con las plantillas, no lo declaran. Se creó con la orden de [crear el proyecto](../../comun/front/arquitectura.md#crear-el-proyecto). Las fuentes (Roboto y Material Symbols) se cargan de Google Fonts en `src/index.html`.
+Angular 22 con Angular Material y CDK 22, sin SSR, `zoneless` (sin `zone.js`), Signal Forms, Vitest para los tests y el prefijo `mlt`. La raíz, `shared/`, la portada y la bienvenida usan `OnPush`; los componentes del CRUD de trabajadores, generados con las plantillas, no lo declaran. Se creó con la orden de [crear el proyecto](../../comun/front/arquitectura.md#crear-el-proyecto). Las fuentes (Inter y Material Symbols) se cargan de Google Fonts en `src/index.html`.
+
+Los estilos los vigila stylelint, dentro de `just test-offline-fast`, con las reglas comunes a todas las aplicaciones, que están en `comun/front/stylelint/`. `banco/front/stylelint.config.mjs` solo extiende la configuración común; el banco no tiene excepciones propias. Qué comprueban lo cuenta el tema común [Estilos](../../comun/front/estilos/TEMA.md).
 
 ## Proxy de la API
 
@@ -16,17 +18,20 @@ El front llama a `/api` en su propio origen. En desarrollo lo atiende `ng serve`
 
 ## Diseño gráfico
 
-Es el tema de Material 3 por defecto, sin diseño propio: lo cuenta [diseño gráfico](diseno-grafico.md). Tiene las capas de `styles/` de la arquitectura común, pero el diseño gráfico propio aún no está hecho, así que todavía no tiene todo lo que esa página describe:
+Cómo se ve lo cuenta [diseño gráfico](diseno-grafico.md). Los estilos siguen el tema común [Estilos](../../comun/front/estilos/TEMA.md): `src/styles.scss` aplica el tema de Material y carga las seis carpetas de `src/styles/`:
 
-- `s01_utilities/_variables.scss` solo tiene la escala de espacios (`$espacio-1` a `$espacio-6`).
-- `s02_vendor/material/` solo tiene `_sistema.scss`, con `mat.theme` y sin ningún `*-overrides`.
-- `s03_base/` solo tiene el reset: no hay tokens `--mlt-sys-*`, así que los estilos usan directamente los `--mat-sys-*` de Material.
-- `s04_components/` tiene `_boton.scss`, el estilo de `<button boton>`.
-- `s05_layouts/_flex.scss` tiene `.l-flex` con `--columna`, `--final` y `--entre`, y `s06_global/` solo `.g--padding-4`.
+- `s01_utilities/_variables.scss`: las gamas de color, con `principal` en cian y `principal-blanco` en sus blancos manchados, la letra y las escalas.
+- `s02_vendor/material/`: `_sistema.scss`, que lleva nuestros tokens a Material, y los `*-overrides` de tarjeta, tabla, menú lateral, lista, diálogo y campo.
+- `s03_base/`: los tokens `--mlt-sys-*`, el reset y la letra del `body`.
+- `s04_components/`: vacía.
+- `s05_layouts/`: `l-flex` y `l-columns`.
+- `s06_global/`: las clases `g--` de color, espaciado y tipografía.
+
+Los estilos de cada componente van en su `.scss` (o en `styles`), dan a sus tokens de diseño los `--mlt-sys-*`, y sus clases BEM llevan el prefijo `c-` (`c-login`, `c-menu-lateral`, `c-trabajador-formulario`).
 
 ## `shared/ui`
 
-Están todos los componentes `mlt-*` de la [arquitectura común](../../comun/front/arquitectura.md#ui) que necesita un CRUD: `mlt-tabla` con `mlt-columna`, `mlt-campo-edicion`, `mlt-campo-lectura`, `mlt-cargando`, `mlt-recurso`, `mlt-pagina`, `mlt-dialogo`, `mlt-titulo`, `mlt-texto`, `mlt-mensajes`, la directiva `boton` y el diálogo de confirmación. Se consultan en `banco/front/src/app/shared/ui/`. `util/` tiene además `fecha.ts` con `formatearFecha()`. El CRUD de trabajadores (`features/trabajador/` y `api/trabajador/`) está generado con las plantillas de [CRUD en el front](../../comun/front/crud/TEMA.md#generar-un-crud-nuevo-con-las-plantillas): un CRUD nuevo del banco se genera igual con `generar-crud.sh` y se registra como hija de `/panel`.
+Están todos los componentes `mlt-*` de la [arquitectura común](../../comun/front/arquitectura.md#ui) que necesita un CRUD: `mlt-tabla` con `mlt-columna`, `mlt-campo-edicion`, `mlt-campo-lectura`, `mlt-cargando`, `mlt-recurso`, `mlt-pagina`, `mlt-dialogo`, `mlt-titulo`, `mlt-texto`, `mlt-mensajes`, el componente botón (`button[boton]`) y el diálogo de confirmación. Se consultan en `banco/front/src/app/shared/ui/`. `util/` tiene además `fecha.ts` con `formatearFecha()`. El CRUD de trabajadores (`features/trabajador/` y `api/trabajador/`) está generado con las plantillas de [CRUD en el front](../../comun/front/crud/TEMA.md#generar-un-crud-nuevo-con-las-plantillas): un CRUD nuevo del banco se genera igual con `generar-crud.sh` y se registra como hija de `/panel`.
 
 ## Rutas y marcos
 
@@ -57,6 +62,6 @@ La sesión del trabajador es una cookie `HttpOnly` que el front no puede leer (v
 ### Marco del panel y login (`shared/common/`)
 
 - `main-layout`: `mlt-cabecera` arriba a todo el ancho y debajo un `mat-sidenav-container` con el menú en un `mat-sidenav mode="side" opened disableClose` (fijo también en móvil, sin versión móvil: es un prototipo) y, en el contenido, el `<router-outlet />` y su `mlt-mensajes`.
-- `cabecera`: un `mat-toolbar` con el título «Panel de Banco Mislata» y, a la derecha, el `nombre` de `SesionService.sesion()` (sin los apellidos).
-- `menu-lateral`: un `mat-nav-list` con una entrada por opción, en el orden Clientes, Bloqueados, Límites, Bancos, Trabajadores, Mis datos y Salir. «Trabajadores» es un `<a mat-list-item routerLink>` con `routerLinkActive` y `[activated]` para marcar la opción actual; «Salir» es un `<button mat-list-item>` que llama a `SesionService.salir()` y no navega. Las opciones sin funcionalidad salen de dos constantes de `menu-lateral.ts` (las de antes y las de después de «Trabajadores») y son `<a mat-list-item [disabled]="true">` con la clase `menu-lateral__opcion--desactivada` (gris y sin ratón). Cada opción lleva su icono de Material Symbols.
-- `login`: un `mlt-pagina` con `mlt-titulo` («Entrar al panel»), un `<form novalidate>` con dos `mlt-campo-edicion` (`[formField]`) y los botones «Cancelar» (`routerLink="/"`) y «Entrar» (`type="submit"`); el `(submit)` hace `preventDefault`, para que Intro envíe. Los errores, de Angular (`required`) o de la API (`422` por campo), salen en `mlt-mensajes`, y las credenciales escritas no se tocan. No usa `mlt-tarjeta`, que no existe en `shared/ui`. Al entrar bien navega a `/panel`.
+- `cabecera`: un `mat-toolbar` con el logotipo (el icono `account_balance`), el título «Panel de Banco Mislata» y, a la derecha, el icono `person` y el `nombre` de `SesionService.sesion()` (sin los apellidos).
+- `menu-lateral`: un `mat-nav-list` con una entrada por opción, en el orden Clientes, Bloqueados, Límites, Bancos, Trabajadores, Mis datos y Salir. «Trabajadores» es un `<a mat-list-item routerLink>` con `routerLinkActive` y `[activated]` para marcar la opción actual; «Salir» es un `<button mat-list-item>` que llama a `SesionService.salir()` y no navega. Las opciones sin funcionalidad salen de dos constantes de `menu-lateral.ts` (las de antes y las de después de «Trabajadores») y son `<a mat-list-item [disabled]="true">` con la clase `c-menu-lateral__opcion--desactivada` (sin ratón; el gris lo pone `s02_vendor/material/_list.scss`). Cada opción lleva su icono de Material Symbols.
+- `login`: un `mlt-pagina` con la tarjeta `c-login`, que tiene un `mlt-titulo` («Entrar al panel»), un `<form novalidate>` con dos `mlt-campo-edicion` (`[formField]`) y los botones «Cancelar» (`routerLink="/"`) y «Entrar» (`type="submit"`); el `(submit)` hace `preventDefault`, para que Intro envíe. Los errores, de Angular (`required`) o de la API (`422` por campo), salen en `mlt-mensajes`, y las credenciales escritas no se tocan. No usa `mlt-tarjeta`, que no existe en `shared/ui`. Al entrar bien navega a `/panel`.

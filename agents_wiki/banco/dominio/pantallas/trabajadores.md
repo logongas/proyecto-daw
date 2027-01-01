@@ -22,7 +22,7 @@ Es un diálogo encima del listado, con una × arriba a la derecha que lo cierra 
 | Campos | Nombre, Apellidos, DNI, Email y Contraseña, vacíos | Los mismos con los datos del trabajador, menos la contraseña |
 | Fecha de alta | No sale | Arriba, de solo lectura |
 | Nota bajo la contraseña | No sale | «Déjala vacía para no cambiarla» |
-| Botones | Cancelar, Guardar | Cancelar, Guardar, Borrar |
+| Botones | Cancelar, Guardar | Borrar (separado a la izquierda, en rojo), Cancelar, Guardar |
 
 - **La contraseña sale siempre vacía**, también en modo edit: nunca se enseña la que hay. En modo edit, vacía conserva la anterior y, si se escribe, la sustituye.
 - «Cancelar» cierra el diálogo sin guardar lo escrito. «Guardar» da de alta (new) o guarda los cambios (edit) y, si va bien, cierra el diálogo y el listado sale al día, sin ningún mensaje.
@@ -64,6 +64,6 @@ El botón «Borrar» del detalle (modo edit) abre una confirmación encima del d
 
 - Título «¿Borrar a Carmen Soler?» (con el nombre y los apellidos del trabajador).
 - Texto «Se borrará el trabajador. Esto no se puede deshacer.»
-- Botones «Cancelar» y «Aceptar». Con «Aceptar» se borra, se cierra el detalle y el listado sale al día.
+- Botones «Cancelar» y «Aceptar», este en rojo. Con «Aceptar» se borra, se cierra el detalle y el listado sale al día.
 
 Si es el trabajador conectado, la confirmación se cierra y en el panel de mensajes del detalle, que sigue abierto, sale «No puedes borrarte a ti mismo». No se borra nada.

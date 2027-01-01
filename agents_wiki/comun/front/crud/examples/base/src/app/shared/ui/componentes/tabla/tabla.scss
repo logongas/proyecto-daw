@@ -3,31 +3,63 @@
   width: 100%;
 }
 
-.tabla {
+.c-tabla {
+  --tabla-font-weight-destacada: var(--mlt-sys-font-weight-2);
+  --tabla-color-fondo-hover: var(--mlt-sys-color-fondo);
+  --tabla-color-foco: var(--mlt-sys-color-principal-5);
+  --tabla-width-foco: var(--mlt-sys-width-2);
+
+  // Por defecto: celda alineada al principio y sin destacar; fila sin pulsar, sin fondo y sin foco
+  --tabla-privateState-text-align: start;
+  --tabla-privateState-font-variant-numeric: normal;
+  // initial deja la propiedad sin valor: el peso se hereda de la fila, también en la cabecera
+  --tabla-privateState-font-weight: initial;
+  --tabla-privateState-cursor: auto;
+  // initial activa el inherit de reserva: la fila conserva el fondo que le da Material
+  --tabla-privateState-background-color: initial;
+  --tabla-privateState-outline-style: none;
+
   overflow: auto;
 
-  &__numerico {
-    text-align: right;
+  &__datos {
+    width: 100%;
   }
 
-  &__destacada {
-    font-weight: 500;
-  }
+  &__celda {
+    font-weight: var(--tabla-privateState-font-weight);
+    font-variant-numeric: var(--tabla-privateState-font-variant-numeric);
+    text-align: var(--tabla-privateState-text-align);
 
-  &__fila--pulsable {
-    cursor: pointer;
-
-    &:hover {
-      background-color: var(--mat-sys-surface-container-low);
+    &--numerica {
+      --tabla-privateState-text-align: right;
+      --tabla-privateState-font-variant-numeric: tabular-nums;
     }
 
-    &:focus-visible {
-      outline: 2px solid var(--mat-sys-primary);
-      outline-offset: -2px;
+    &--destacada {
+      --tabla-privateState-font-weight: var(--tabla-font-weight-destacada);
     }
   }
-}
 
-table {
-  width: 100%;
+  &__fila {
+    background-color: var(--tabla-privateState-background-color, inherit);
+    outline: var(--tabla-width-foco) var(--tabla-privateState-outline-style) var(--tabla-color-foco);
+    outline-offset: calc(-1 * var(--tabla-width-foco));
+    cursor: var(--tabla-privateState-cursor);
+
+    &--pulsable {
+      --tabla-privateState-cursor: pointer;
+
+      &:hover {
+        --tabla-privateState-background-color: var(--tabla-color-fondo-hover);
+      }
+
+      &:focus-visible {
+        --tabla-privateState-outline-style: solid;
+      }
+    }
+  }
+
+  &__fila:last-child &__celda {
+    border-bottom-width: 0;
+  }
 }

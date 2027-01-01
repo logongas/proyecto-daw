@@ -190,9 +190,9 @@ describe('TrabajadorDetalle', () => {
   describe('modo edit', () => {
     beforeEach(async () => abrirEdit());
 
-    it('tiene el título «Editar trabajador» y los botones «Cancelar», «Guardar» y «Borrar»', () => {
+    it('tiene el título «Editar trabajador» y los botones «Borrar», «Cancelar» y «Guardar»', () => {
       expect((fixture.nativeElement as HTMLElement).textContent).toContain('Editar trabajador');
-      expect(botones()).toEqual(['Cancelar', 'Guardar', 'Borrar']);
+      expect(botones()).toEqual(['Borrar', 'Cancelar', 'Guardar']);
     });
 
     it('carga el trabajador de la API, también la fecha de alta, y la contraseña sale vacía', () => {
@@ -287,7 +287,7 @@ describe('TrabajadorDetalle', () => {
       await componente.borrar();
 
       expect(confirmacion.open).toHaveBeenCalledWith(
-        { titulo: '¿Borrar a Carmen Soler?' },
+        { titulo: '¿Borrar a Carmen Soler?', funcion: 'peligrosa' },
         'Se borrará el trabajador. Esto no se puede deshacer.',
       );
       expect(borrar).not.toHaveBeenCalled();

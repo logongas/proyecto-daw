@@ -1,0 +1,26 @@
+.c-login {
+  --login-color-fondo: var(--mlt-sys-color-superficie);
+  --login-max-width: var(--mlt-sys-max-width-1);
+  --login-padding: var(--mlt-sys-padding-6);
+  --login-border-radius: var(--mlt-sys-border-radius-1);
+  --login-shadow: var(--mlt-sys-shadow-2);
+  --login-gap: var(--mlt-sys-margin-5);
+  --login-gap-campos: var(--mlt-sys-margin-4);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--login-gap);
+  width: 100%;
+  max-width: var(--login-max-width);
+  margin: 0 auto;
+  padding: var(--login-padding);
+  border-radius: var(--login-border-radius);
+  background-color: var(--login-color-fondo);
+  box-shadow: var(--login-shadow);
+
+  &__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--login-gap-campos);
+  }
+}

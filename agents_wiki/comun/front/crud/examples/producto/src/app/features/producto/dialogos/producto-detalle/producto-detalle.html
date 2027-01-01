@@ -9,11 +9,11 @@
 
   <mlt-mensajes [mensajes]="mensajes()" />
 
-  <div class="l-flex">
-    <button boton type="button" (click)="cancelar()">Cancelar</button>
-    <button boton type="button" (click)="guardar()">Guardar</button>
+  <div class="l-flex l-flex--justify-content-flex-end l-flex--gap-2">
     @if (modo === 'edit') {
-      <button boton type="button" (click)="borrar()">Borrar</button>
+      <button boton type="button" class="l-flex__area--margin-right-auto" funcion="peligrosa" importancia="terciaria" (click)="borrar()">Borrar</button>
     }
+    <button boton type="button" importancia="terciaria" (click)="cancelar()">Cancelar</button>
+    <button boton type="button" importancia="primaria" (click)="guardar()">Guardar</button>
   </div>
 </mlt-dialogo>

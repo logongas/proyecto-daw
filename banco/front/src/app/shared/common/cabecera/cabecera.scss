@@ -1,8 +1,72 @@
-.cabecera__titulo {
-  margin: 0;
-  font: var(--mat-sys-title-large);
-}
+.c-cabecera {
+  --cabecera-color-fondo: var(--mlt-sys-color-superficie);
+  --cabecera-color-titulo: var(--mlt-sys-color-texto);
+  --cabecera-color-usuario: var(--mlt-sys-color-texto-secundario);
+  --cabecera-color-logotipo: var(--mlt-sys-color-texto-inverso);
+  --cabecera-color-fondo-logotipo: var(--mlt-sys-color-principal-5);
+  --cabecera-color-avatar: var(--mlt-sys-color-principal-5);
+  --cabecera-color-fondo-avatar: var(--mlt-sys-color-principal-blanco-6);
+  --cabecera-size-logotipo: var(--mlt-sys-width-8);
+  --cabecera-size-avatar: var(--mlt-sys-width-7);
+  --cabecera-size-icono: var(--mlt-sys-width-6);
+  --cabecera-size-icono-avatar: var(--mlt-sys-width-5);
+  --cabecera-border-radius-logotipo: var(--mlt-sys-border-radius-1);
+  --cabecera-border-radius-avatar: var(--mlt-sys-border-radius-2);
+  --cabecera-gap: var(--mlt-sys-margin-3);
+  --cabecera-font-size-titulo: var(--mlt-sys-font-size-5);
+  --cabecera-font-size-usuario: var(--mlt-sys-font-size-2);
+  --cabecera-font-weight-titulo: var(--mlt-sys-font-weight-2);
+  --cabecera-font-weight-usuario: var(--mlt-sys-font-weight-1);
+  --cabecera-line-height-titulo: var(--mlt-sys-line-height-2);
+  --cabecera-line-height-usuario: var(--mlt-sys-line-height-3);
+  --cabecera-shadow: var(--mlt-sys-shadow-1);
 
-.cabecera__usuario {
-  margin-left: auto;
+  // Por encima del contenido, para que su sombra se vea.
+  position: relative;
+  z-index: 1;
+  gap: var(--cabecera-gap);
+  background-color: var(--cabecera-color-fondo);
+  box-shadow: var(--cabecera-shadow);
+
+  &__logotipo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--cabecera-size-logotipo);
+    height: var(--cabecera-size-logotipo);
+    border-radius: var(--cabecera-border-radius-logotipo);
+    background-color: var(--cabecera-color-fondo-logotipo);
+    font-size: var(--cabecera-size-icono);
+    color: var(--cabecera-color-logotipo);
+  }
+
+  &__titulo {
+    margin: 0;
+    font-size: var(--cabecera-font-size-titulo);
+    font-weight: var(--cabecera-font-weight-titulo);
+    line-height: var(--cabecera-line-height-titulo);
+    color: var(--cabecera-color-titulo);
+  }
+
+  &__avatar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--cabecera-size-avatar);
+    height: var(--cabecera-size-avatar);
+    margin-left: auto;
+    border-radius: var(--cabecera-border-radius-avatar);
+    background-color: var(--cabecera-color-fondo-avatar);
+    font-size: var(--cabecera-size-icono-avatar);
+    color: var(--cabecera-color-avatar);
+  }
+
+  &__usuario {
+    font-size: var(--cabecera-font-size-usuario);
+    font-weight: var(--cabecera-font-weight-usuario);
+    line-height: var(--cabecera-line-height-usuario);
+    color: var(--cabecera-color-usuario);
+  }
 }

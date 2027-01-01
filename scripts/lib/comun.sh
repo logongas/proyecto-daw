@@ -69,11 +69,19 @@ servicios_json() {
 # --- Propio del banco ---
 raiz="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 run_dir="$raiz/.run"
-db_contenedor="proyecto-daw-banco-db"
+# Cada copia del proyecto (worktree) tiene su propia base de datos: el nombre lleva el número de issue, si la carpeta
+# es issue_<número>_..., para no heredar la de otro issue que usó el mismo puerto, y el puerto, para que al cambiar
+# DB_PORT no se arranque el contenedor que publica en el antiguo.
+db_issue=""
+if [[ "$(basename "$raiz")" =~ ^issue_([0-9]+)(_|$) ]]; then db_issue="-issue-${BASH_REMATCH[1]}"; fi
+db_contenedor="proyecto-daw-banco-db${db_issue}-${db_port}"
 db_imagen="mariadb:11"
 
-# Instala las dependencias del front, las del pnpm-lock.yaml. Se lanza en banco/front y no pregunta nada.
-instalar_front() { pnpm install --frozen-lockfile --config.confirmModulesPurge=false; }
+# Stylelint y sus reglas, que son los mismos para el front de todas las aplicaciones.
+stylelint_dir="$raiz/comun/front/stylelint"
+
+# Instala las dependencias del pnpm-lock.yaml de la carpeta actual (un front o stylelint_dir). No pregunta nada.
+instalar_pnpm() { pnpm install --frozen-lockfile --config.confirmModulesPurge=false; }
 
 # Ejecuta la sentencia SQL $1 en la base de datos del contenedor, sin cabeceras.
 db_sql() { docker exec "$db_contenedor" mariadb -u"$db_user" -p"$db_password" -N -B -e "$1"; }

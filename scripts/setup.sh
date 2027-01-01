@@ -27,9 +27,12 @@ fi
 echo "== back: dependencias de Maven =="
 (cd "$raiz/banco/back" && mvn -q -B dependency:go-offline)
 
+echo "== stylelint: dependencias =="
+(cd "$stylelint_dir" && instalar_pnpm)
+
 echo "== front: dependencias y Chromium de Playwright =="
 cd "$raiz/banco/front"
-instalar_front
+instalar_pnpm
 pnpm exec playwright install chromium
 # Chromium necesita librerías del sistema, que se instalan con sudo: se comprueba que arranca.
 node -e 'require("@playwright/test").chromium.launch().then(n => n.close()).catch(e => { console.error(e.message); process.exit(1); })' ||

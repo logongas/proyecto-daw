@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.c-__entidad__-formulario {
+  --__entidad__-formulario-gap: var(--mlt-sys-margin-4);
+  // CAMPOS: si hay una nota bajo un campo, descomentar estas variables y los dos elementos del final; si no, borrarlos.
+  // --__entidad__-formulario-gap-nota: var(--mlt-sys-margin-1);
+  // --__entidad__-formulario-color-nota: var(--mlt-sys-color-texto-secundario);
+  // --__entidad__-formulario-font-size-nota: var(--mlt-sys-font-size-1);
+  // --__entidad__-formulario-line-height-nota: var(--mlt-sys-line-height-3);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--__entidad__-formulario-gap);
+
+  // CAMPOS: los elementos de la nota: el campo con su ayuda debajo, y la ayuda.
+  // &__campo {
+  //   display: flex;
+  //   flex-direction: column;
+  //   gap: var(--__entidad__-formulario-gap-nota);
+  // }
+
+  // &__nota {
+  //   margin: 0;
+  //   font-size: var(--__entidad__-formulario-font-size-nota);
+  //   line-height: var(--__entidad__-formulario-line-height-nota);
+  //   color: var(--__entidad__-formulario-color-nota);
+  // }
+}

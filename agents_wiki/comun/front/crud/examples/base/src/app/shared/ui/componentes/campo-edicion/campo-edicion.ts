@@ -14,7 +14,7 @@ import { MatInput } from '@angular/material/input';
   selector: 'mlt-campo-edicion',
   imports: [MatFormField, MatLabel, MatSuffix, MatInput, MatIconButton, MatIcon],
   templateUrl: './campo-edicion.html',
-  styles: ':host { display: block; width: 100%; } mat-form-field { width: 100%; }',
+  styleUrl: './campo-edicion.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CampoEdicion implements FormValueControl<string> {

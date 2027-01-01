@@ -1,0 +1,11 @@
+@use '@angular/material' as mat;
+html {
+  @include mat.sidenav-overrides(
+    (
+      container-shape: 0,
+      container-width: var(--mlt-sys-width-10),
+      container-background-color: var(--mlt-sys-color-superficie),
+      container-divider-color: var(--mlt-sys-color-borde),
+    )
+  );
+}
